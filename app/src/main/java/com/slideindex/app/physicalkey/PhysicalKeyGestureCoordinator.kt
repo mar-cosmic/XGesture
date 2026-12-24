@@ -461,11 +461,15 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
     }
 
     /** Dispara a ação principal (estado atual) só para testar pelo menu de contexto. */
-    fun testGestureAction(gesture: PhysicalKeyGesture) {
+    fun testGestureAction(
+        gesture: PhysicalKeyGesture,
+        stateOverride: PhysicalKeyScreenState? = null,
+    ) {
         val entry = settingsStore.state.value.entries[gesture] ?: return
-        val action = entry.actionForState(currentScreenState())
+        val state = stateOverride ?: currentScreenState()
+        val action = entry.actionForState(state)
         if (action is GestureAction.None) return
-        Log.i(TAG, "test physical key gesture $gesture -> $action")
+        Log.i(TAG, "test physical key gesture $gesture state=$state -> $action")
         mainHandler.post { performAction(action) }
     }
 

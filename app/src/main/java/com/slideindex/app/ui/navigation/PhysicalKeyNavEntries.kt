@@ -77,7 +77,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
                     android.widget.Toast.LENGTH_SHORT,
                 ).show()
             },
-            onTestGesture = viewModel::testGesture,
+            onTestGesture = { gesture, state -> viewModel.testGesture(gesture, state) },
             onCopyActiveToOtherStates = viewModel::copyActiveToOtherStates,
             onRestoreDefaultGesture = viewModel::restoreDefaultGesture,
             onSetGestureEnabled = viewModel::setGestureEnabled,

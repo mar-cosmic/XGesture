@@ -29,6 +29,12 @@
     <string name="physical_key_locked_action">Phone locked (screen on)</string>
     <string name="physical_key_screen_off_action">Screen off</string>
     <string name="physical_key_action_unset">Not set</string>
+    <string name="physical_key_tab_title">Screen state</string>
+    <string name="physical_key_tab_unlocked">Unlocked</string>
+    <string name="physical_key_tab_locked">Locked</string>
+    <string name="physical_key_tab_screen_off">Screen off</string>
+    <string name="physical_key_tab_follow_active">Follows active-screen action</string>
+    <string name="physical_key_tab_disabled_badge">Disabled</string>
     <string name="physical_key_context_title">Actions for · %1$s</string>
     <string name="physical_key_menu_clear">Clear actions</string>
     <string name="physical_key_menu_clear_desc">Reset all three states for this key</string>

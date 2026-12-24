@@ -70,7 +70,8 @@ class PhysicalKeyViewModel @Inject constructor(
     fun copyActiveToOtherStates(gesture: PhysicalKeyGesture) =
         settingsStore.copyActiveToOtherStates(gesture)
 
-    fun testGesture(gesture: PhysicalKeyGesture) = coordinator.testGestureAction(gesture)
+    fun testGesture(gesture: PhysicalKeyGesture, state: com.slideindex.app.physicalkey.PhysicalKeyScreenState) =
+        coordinator.testGestureAction(gesture, state)
 
     fun setMediaPlaybackPrioritized(prioritized: Boolean) {
         settingsStore.setMediaPlaybackPrioritized(prioritized)

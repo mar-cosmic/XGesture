@@ -12,8 +12,10 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.slideindex.app.R
 import com.slideindex.app.gesture.GestureAction
 import com.slideindex.app.physicalkey.PhysicalKeyGesture
+import com.slideindex.app.physicalkey.PhysicalKeyScreenState
 import com.slideindex.app.physicalkey.PhysicalKeySettings
 import com.slideindex.app.physicalkey.PhysicalKeyStatus
 import com.slideindex.app.ui.miuix.CardSegment
@@ -31,6 +34,7 @@ import com.slideindex.app.ui.miuix.MiuixTopBarIconButton
 import com.slideindex.app.ui.miuix.at
 import com.slideindex.app.ui.miuix.groupedCardItems
 import com.slideindex.app.ui.settings.components.MiuixNavigationRow
+import com.slideindex.app.ui.settings.components.SettingSegmentedRow
 import com.slideindex.app.ui.settings.components.SettingSwitchRow
 import com.slideindex.app.ui.settings.components.SettingsCardScopeContent
 import com.slideindex.app.ui.settings.components.SettingsScreenScaffold
@@ -40,7 +44,6 @@ import com.slideindex.app.ui.settings.components.StatusTone
 import com.slideindex.app.ui.settings.components.settingsCardScopeItem
 import com.slideindex.app.ui.settings.components.settingsLazyHint
 import com.slideindex.app.ui.settings.components.settingsLazySmallTitle
-import com.slideindex.app.ui.settings.components.settingsLazyTipCard
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import top.yukonga.miuix.kmp.icon.MiuixIcons
@@ -64,7 +67,7 @@ fun PhysicalKeySettingsScreen(
     onClearGesture: (PhysicalKeyGesture) -> Unit = {},
     onCopyGesture: (PhysicalKeyGesture) -> Unit = {},
     onPasteGesture: (PhysicalKeyGesture) -> Unit = {},
-    onTestGesture: (PhysicalKeyGesture) -> Unit = {},
+    onTestGesture: (PhysicalKeyGesture, PhysicalKeyScreenState) -> Unit = { _, _ -> },
     onCopyActiveToOtherStates: (PhysicalKeyGesture) -> Unit = {},
     onRestoreDefaultGesture: (PhysicalKeyGesture) -> Unit = {},
     onSetGestureEnabled: (PhysicalKeyGesture, Boolean) -> Unit = { _, _ -> },
@@ -72,9 +75,16 @@ fun PhysicalKeySettingsScreen(
     onRetry: () -> Unit,
 ) {
     var showDiagnostics by remember { mutableStateOf(false) }
-    // 反馈 #2：点某个按键先弹「亮屏 / 熄屏」两行，再进动作选择。
-    var detailGesture by remember { mutableStateOf<PhysicalKeyGesture?>(null) }
     var contextGesture by remember { mutableStateOf<PhysicalKeyGesture?>(null) }
+    val stateOrder = remember {
+        listOf(
+            PhysicalKeyScreenState.UNLOCKED,
+            PhysicalKeyScreenState.LOCKED,
+            PhysicalKeyScreenState.SCREEN_OFF,
+        )
+    }
+    var selectedStateIndex by rememberSaveable { mutableIntStateOf(0) }
+    val selectedState = stateOrder[selectedStateIndex.coerceIn(stateOrder.indices)]
 
     LaunchedEffect(showDiagnostics) {
         if (showDiagnostics) {
@@ -83,7 +93,6 @@ fun PhysicalKeySettingsScreen(
     }
 
     val screenTitle = stringResource(R.string.physical_key_title)
-    val tipText = stringResource(R.string.physical_key_tip)
     val bottomHint = stringResource(R.string.physical_key_hint)
 
     val enableTitle = stringResource(R.string.physical_key_enable_title)
@@ -108,11 +117,12 @@ fun PhysicalKeySettingsScreen(
     val volBothTitle = stringResource(R.string.physical_key_gesture_vol_both_press)
 
     val followScreenOnLabel = stringResource(R.string.physical_key_follow_screen_on)
-    // 熄屏专用动作跟亮屏动作同一批按键，标题复用，顺序也保持一致。
-    val gestureDetailRows = listOf(
+    val powerGestureRows = listOf(
         PhysicalKeyGesture.POWER_SINGLE_PRESS to powerSingleTitle,
         PhysicalKeyGesture.POWER_DOUBLE_PRESS to powerDoubleTitle,
         PhysicalKeyGesture.POWER_LONG_PRESS to powerLongTitle,
+    )
+    val volumeGestureRows = listOf(
         PhysicalKeyGesture.VOLUME_UP_SINGLE_PRESS to volUpSingleTitle,
         PhysicalKeyGesture.VOLUME_UP_DOUBLE_PRESS to volUpDoubleTitle,
         PhysicalKeyGesture.VOLUME_UP_LONG_PRESS to volUpLongTitle,
@@ -121,6 +131,16 @@ fun PhysicalKeySettingsScreen(
         PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS to volDownLongTitle,
         PhysicalKeyGesture.VOLUME_BOTH_PRESS to volBothTitle,
     )
+    val gestureDetailRows = powerGestureRows + volumeGestureRows
+    val stateTabTitle = stringResource(R.string.physical_key_tab_title)
+    val tabUnlocked = stringResource(R.string.physical_key_tab_unlocked)
+    val tabLocked = stringResource(R.string.physical_key_tab_locked)
+    val tabScreenOff = stringResource(R.string.physical_key_tab_screen_off)
+    val stateTabLabels = remember(tabUnlocked, tabLocked, tabScreenOff) {
+        listOf(tabUnlocked, tabLocked, tabScreenOff)
+    }
+    val fallbackLabel = stringResource(R.string.physical_key_tab_follow_active)
+    val disabledBadge = stringResource(R.string.physical_key_tab_disabled_badge)
 
     val sectionAdvancedTitle = stringResource(R.string.physical_key_section_advanced)
     val interceptNativeTitle = stringResource(R.string.physical_key_intercept_native_title)
@@ -147,10 +167,6 @@ fun PhysicalKeySettingsScreen(
     val refreshDescription = stringResource(R.string.physical_key_refresh)
 
     SettingsScreenScaffold(title = screenTitle, onBack = onBack) {
-        settingsLazyTipCard(
-            key = "physicalkey-tip",
-            text = tipText,
-        )
 
         // 开关与状态
         groupedCardItems(
@@ -204,6 +220,23 @@ fun PhysicalKeySettingsScreen(
             }
         )
 
+        // Aba de estado (Desbloqueada / Bloqueada / Apagada)
+        groupedCardItems(
+            keyPrefix = "physicalkey-state-tab",
+            items = listOf(
+                settingsCardScopeItem("state-tab") {
+                    SettingSegmentedRow(
+                        title = stateTabTitle,
+                        subtitle = null,
+                        items = stateOrder,
+                        selected = selectedState,
+                        labels = stateTabLabels,
+                        onSelect = { selectedStateIndex = stateOrder.indexOf(it) },
+                    )
+                },
+            ),
+        )
+
         // 电源键手势
         settingsLazySmallTitle(
             key = "section-power",
@@ -211,38 +244,41 @@ fun PhysicalKeySettingsScreen(
         )
         groupedCardItems(
             keyPrefix = "physicalkey-power",
-            items = listOf(
-                settingsCardScopeItem("power-single") {
-                    val action = settings.entries[PhysicalKeyGesture.POWER_SINGLE_PRESS]?.action ?: GestureAction.None
+            items = powerGestureRows.map { (gesture, title) ->
+                settingsCardScopeItem("power-${gesture.ordinal}") {
+                    val entry = settings.entries[gesture]
+                    val specific = when (selectedState) {
+                        PhysicalKeyScreenState.UNLOCKED -> entry?.action
+                        PhysicalKeyScreenState.LOCKED -> entry?.lockedAction
+                        PhysicalKeyScreenState.SCREEN_OFF -> entry?.screenOffAction
+                    } ?: GestureAction.None
+                    val effective = entry?.actionForState(selectedState) ?: GestureAction.None
+                    val followsActive = selectedState != PhysicalKeyScreenState.UNLOCKED &&
+                        specific is GestureAction.None
+                    val summary = when {
+                        followsActive && entry?.action !is GestureAction.None -> fallbackLabel
+                        else -> gestureActionLabel(effective)
+                    }
+                    val badge = if (entry != null && entry.hasAnyAction && !entry.enabled) {
+                        " · $disabledBadge"
+                    } else {
+                        ""
+                    }
                     MiuixNavigationRow(
-                        title = powerSingleTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.POWER_SINGLE_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.POWER_SINGLE_PRESS },
+                        title = title,
+                        summary = summary + badge,
+                        enabled = true,
+                        onClick = {
+                            onOpenActionPick(
+                                gesture,
+                                selectedState == PhysicalKeyScreenState.SCREEN_OFF,
+                                selectedState == PhysicalKeyScreenState.LOCKED,
+                            )
+                        },
+                        onLongClick = { contextGesture = gesture },
                     )
-                },
-                settingsCardScopeItem("power-double") {
-                    val action = settings.entries[PhysicalKeyGesture.POWER_DOUBLE_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = powerDoubleTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.POWER_DOUBLE_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.POWER_DOUBLE_PRESS },
-                    )
-                },
-                settingsCardScopeItem("power-long") {
-                    val action = settings.entries[PhysicalKeyGesture.POWER_LONG_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = powerLongTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.POWER_LONG_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.POWER_LONG_PRESS },
-                    )
-                },
-            )
+                }
+            },
         )
 
         // 音量键手势
@@ -252,78 +288,41 @@ fun PhysicalKeySettingsScreen(
         )
         groupedCardItems(
             keyPrefix = "physicalkey-volume",
-            items = listOf(
-                settingsCardScopeItem("vol-up-single") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_UP_SINGLE_PRESS]?.action ?: GestureAction.None
+            items = volumeGestureRows.map { (gesture, title) ->
+                settingsCardScopeItem("vol-${gesture.ordinal}") {
+                    val entry = settings.entries[gesture]
+                    val specific = when (selectedState) {
+                        PhysicalKeyScreenState.UNLOCKED -> entry?.action
+                        PhysicalKeyScreenState.LOCKED -> entry?.lockedAction
+                        PhysicalKeyScreenState.SCREEN_OFF -> entry?.screenOffAction
+                    } ?: GestureAction.None
+                    val effective = entry?.actionForState(selectedState) ?: GestureAction.None
+                    val followsActive = selectedState != PhysicalKeyScreenState.UNLOCKED &&
+                        specific is GestureAction.None
+                    val summary = when {
+                        followsActive && entry?.action !is GestureAction.None -> fallbackLabel
+                        else -> gestureActionLabel(effective)
+                    }
+                    val badge = if (entry != null && entry.hasAnyAction && !entry.enabled) {
+                        " · $disabledBadge"
+                    } else {
+                        ""
+                    }
                     MiuixNavigationRow(
-                        title = volUpSingleTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_UP_SINGLE_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_UP_SINGLE_PRESS },
+                        title = title,
+                        summary = summary + badge,
+                        enabled = true,
+                        onClick = {
+                            onOpenActionPick(
+                                gesture,
+                                selectedState == PhysicalKeyScreenState.SCREEN_OFF,
+                                selectedState == PhysicalKeyScreenState.LOCKED,
+                            )
+                        },
+                        onLongClick = { contextGesture = gesture },
                     )
-                },
-                settingsCardScopeItem("vol-up-double") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_UP_DOUBLE_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = volUpDoubleTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_UP_DOUBLE_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_UP_DOUBLE_PRESS },
-                    )
-                },
-                settingsCardScopeItem("vol-up-long") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_UP_LONG_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = volUpLongTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_UP_LONG_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_UP_LONG_PRESS },
-                    )
-                },
-                settingsCardScopeItem("vol-down-single") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = volDownSingleTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS },
-                    )
-                },
-                settingsCardScopeItem("vol-down-double") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = volDownDoubleTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS },
-                    )
-                },
-                settingsCardScopeItem("vol-down-long") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = volDownLongTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS },
-                    )
-                },
-                settingsCardScopeItem("vol-both-press") {
-                    val action = settings.entries[PhysicalKeyGesture.VOLUME_BOTH_PRESS]?.action ?: GestureAction.None
-                    MiuixNavigationRow(
-                        title = volBothTitle,
-                        summary = gestureActionLabel(action),
-                        enabled = settings.enabled,
-                        onClick = { detailGesture = PhysicalKeyGesture.VOLUME_BOTH_PRESS },
-                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_BOTH_PRESS },
-                    )
-                },
-            )
+                }
+            },
         )
 
         // 高级与灵敏度
@@ -391,89 +390,6 @@ fun PhysicalKeySettingsScreen(
         settingsLazyHint(key = "bottom-hint", text = bottomHint)
     }
 
-    // 按键详情：亮屏 / 熄屏两套动作放一起（反馈 #2）。
-    val detail = detailGesture
-    if (detail != null) {
-        val entry = settings.entries[detail]
-        val screenOnAction = entry?.action ?: GestureAction.None
-        val lockedAction = entry?.lockedAction ?: GestureAction.None
-        val screenOffAction = entry?.screenOffAction ?: GestureAction.None
-        MiuixBottomSheet(
-            show = true,
-            title = stringResource(
-                R.string.physical_key_gesture_detail_title,
-                gestureDetailRows.firstOrNull { it.first == detail }?.second.orEmpty(),
-            ),
-            onDismissRequest = { detailGesture = null },
-        ) {
-            Column(modifier = Modifier.padding(bottom = 16.dp)) {
-                CardSegment(
-                    isFirst = true,
-                    isLast = false,
-                    outerHorizontalPadding = 0.dp,
-                ) {
-                    SettingsCardScopeContent {
-                        MiuixNavigationRow(
-                            title = stringResource(R.string.physical_key_screen_on_action),
-                            summary = if (screenOnAction is GestureAction.None) {
-                                stringResource(R.string.physical_key_action_unset)
-                            } else {
-                                gestureActionLabel(screenOnAction)
-                            },
-                            enabled = settings.enabled,
-                            onClick = {
-                                detailGesture = null
-                                onOpenActionPick(detail, false, false)
-                            },
-                        )
-                    }
-                }
-                CardSegment(
-                    isFirst = false,
-                    isLast = false,
-                    outerHorizontalPadding = 0.dp,
-                ) {
-                    SettingsCardScopeContent {
-                        MiuixNavigationRow(
-                            title = stringResource(R.string.physical_key_locked_action),
-                            summary = if (lockedAction is GestureAction.None) {
-                                followScreenOnLabel
-                            } else {
-                                gestureActionLabel(lockedAction)
-                            },
-                            enabled = settings.enabled,
-                            onClick = {
-                                detailGesture = null
-                                onOpenActionPick(detail, false, true)
-                            },
-                        )
-                    }
-                }
-                CardSegment(
-                    isFirst = false,
-                    isLast = true,
-                    outerHorizontalPadding = 0.dp,
-                ) {
-                    SettingsCardScopeContent {
-                        MiuixNavigationRow(
-                            title = stringResource(R.string.physical_key_screen_off_action),
-                            summary = if (screenOffAction is GestureAction.None) {
-                                followScreenOnLabel
-                            } else {
-                                gestureActionLabel(screenOffAction)
-                            },
-                            enabled = settings.enabled,
-                            onClick = {
-                                detailGesture = null
-                                onOpenActionPick(detail, true, false)
-                            },
-                        )
-                    }
-                }
-            }
-        }
-    }
-
     // Menu de contexto (toque longo em um gesto).
     val ctxGesture = contextGesture
     if (ctxGesture != null) {
@@ -533,7 +449,7 @@ fun PhysicalKeySettingsScreen(
                             enabled = ctxHasActions && settings.enabled,
                             onClick = {
                                 contextGesture = null
-                                onTestGesture(ctxGesture)
+                                onTestGesture(ctxGesture, selectedState)
                             },
                         )
                     }

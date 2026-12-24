@@ -27,6 +27,12 @@
     <string name="physical_key_locked_action">Telefone bloqueado (tela ligada)</string>
     <string name="physical_key_screen_off_action">Tela apagada</string>
     <string name="physical_key_action_unset">Não definido</string>
+    <string name="physical_key_tab_title">Estado da tela</string>
+    <string name="physical_key_tab_unlocked">Desbloqueada</string>
+    <string name="physical_key_tab_locked">Bloqueada</string>
+    <string name="physical_key_tab_screen_off">Apagada</string>
+    <string name="physical_key_tab_follow_active">Segue a ação da tela ativa</string>
+    <string name="physical_key_tab_disabled_badge">Desativado</string>
     <string name="physical_key_context_title">Ações de · %1$s</string>
     <string name="physical_key_menu_clear">Limpar ações</string>
     <string name="physical_key_menu_clear_desc">Zerar os três estados deste gesto</string>
