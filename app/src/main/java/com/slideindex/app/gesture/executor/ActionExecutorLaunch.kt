@@ -279,28 +279,29 @@ internal class ActionExecutorLaunch(
     fun toggleFreeWindowCurrentApp(settings: AppSettings) {
         if (!TaskManagerUtil.hasPermission()) return
         val packageName = TaskManagerUtil.restartableForegroundPackage() ?: return
-        val wasFreeform = com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage == packageName
         Thread {
-            if (wasFreeform) {
-                val taskId = TaskManagerUtil.getFrontTaskId()
-                if (taskId != null) TaskManagerUtil.moveTaskToFullscreen(taskId)
-                com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage = null
-                mainHandler.post {
-                    launchApp(
-                        packageName = packageName,
-                        settings = settings,
-                        longPressArmed = false,
-                        windowMode = LaunchWindowMode.ALWAYS_FULLSCREEN,
-                    )
-                }
+            // Estado real: o LMO cria um display virtual para cada janela livre.
+            val inFreeWindow = com.slideindex.app.util.LmoFreeformDetector
+                .isPackageInFreeWindow(packageName)
+            EdgeDiag.log("ToggleFreeWindow", "pkg=$packageName inFreeWindow=$inFreeWindow")
+            if (inFreeWindow) {
+                TaskManagerUtil.removeTaskByPackage(packageName)
+                mainHandler.postDelayed(
+                    {
+                        launchApp(
+                            packageName = packageName,
+                            settings = settings,
+                            longPressArmed = false,
+                            windowMode = LaunchWindowMode.ALWAYS_FULLSCREEN,
+                        )
+                    },
+                    300L,
+                )
             } else {
                 val effective = settings.copy(
                     freeWindow = settings.freeWindow.copy(freeWindowEnabled = true),
                 )
-                val ok = FreeWindowLauncher.launchPackageInFreeWindow(context, packageName, effective)
-                if (ok) {
-                    com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage = packageName
-                }
+                FreeWindowLauncher.launchPackageInFreeWindow(context, packageName, effective)
             }
         }.start()
     }
