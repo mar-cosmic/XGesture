@@ -13,25 +13,42 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
+enum class PhysicalKeyScreenState {
+    SCREEN_OFF,
+    LOCKED,
+    UNLOCKED,
+}
+
 data class PhysicalKeyEntry(
     val gesture: PhysicalKeyGesture,
     val enabled: Boolean = true,
+    /** Tela ativa e desbloqueada. Também é o fallback dos outros dois estados. */
     val action: GestureAction = GestureAction.None,
-    /**
-     * 熄屏时的动作（反馈 #395）。
-     *
-     * [GestureAction.None] = 沿用 [action]（老数据即如此，行为不变）；
-     * 只有用户显式配了"熄屏专用动作"才会在屏幕熄灭时改跑这一个。
-     */
+    /** Tela apagada. None = usa [action]. */
     val screenOffAction: GestureAction = GestureAction.None,
+    /** Telefone bloqueado com a tela ligada. None = usa [action]. */
+    val lockedAction: GestureAction = GestureAction.None,
 ) {
-    /** 亮屏或熄屏任一动作有效，就算这个按键"有映射"（注册/拦截判定用）。 */
+    /** Qualquer um dos três estados com ação efetiva conta como mapeado. */
     val hasAnyAction: Boolean
-        get() = action !is GestureAction.None || screenOffAction !is GestureAction.None
+        get() = action !is GestureAction.None ||
+            screenOffAction !is GestureAction.None ||
+            lockedAction !is GestureAction.None
 
-    /** 按当前屏幕状态取实际要执行的动作。 */
+    /** Ação efetiva para o estado da tela no início do gesto. */
+    fun actionForState(state: PhysicalKeyScreenState): GestureAction = when (state) {
+        PhysicalKeyScreenState.SCREEN_OFF ->
+            screenOffAction.takeIf { it !is GestureAction.None } ?: action
+        PhysicalKeyScreenState.LOCKED ->
+            lockedAction.takeIf { it !is GestureAction.None } ?: action
+        PhysicalKeyScreenState.UNLOCKED -> action
+    }
+
+    /** Compatibilidade: tela ligada (bloqueada ou não) usa [action]. */
     fun actionFor(screenInteractive: Boolean): GestureAction =
-        if (!screenInteractive && screenOffAction !is GestureAction.None) screenOffAction else action
+        actionForState(
+            if (screenInteractive) PhysicalKeyScreenState.UNLOCKED else PhysicalKeyScreenState.SCREEN_OFF,
+        )
 }
 
 data class PhysicalKeySettings(
@@ -157,16 +174,18 @@ class PhysicalKeySettingsStore @Inject constructor(
         gesture: PhysicalKeyGesture,
         enabled: Boolean,
         action: GestureAction,
-        /** true = 写「熄屏时动作」，false = 写「亮屏动作」。 */
+        /** true = escreve em [screenOffAction], false = tela ativa ([action]). */
         screenOff: Boolean = false,
+        /** true (com screenOff=false) = escreve em [lockedAction]. */
+        locked: Boolean = false,
     ) {
         val currentEntries = _state.value.entries.toMutableMap()
         val existing = currentEntries[gesture]
             ?: PhysicalKeyEntry(gesture = gesture, enabled = false)
-        val updated = if (screenOff) {
-            existing.copy(screenOffAction = action)
-        } else {
-            existing.copy(action = action)
+        val updated = when {
+            screenOff -> existing.copy(screenOffAction = action)
+            locked -> existing.copy(lockedAction = action)
+            else -> existing.copy(action = action)
         }.let { entry ->
             // 只要有任一侧配了动作就算"启用"，否则停用（与历史语义一致）。
             entry.copy(enabled = entry.hasAnyAction)
@@ -218,6 +237,9 @@ class PhysicalKeySettingsStore @Inject constructor(
             if (entry.screenOffAction !is GestureAction.None) {
                 obj.put("screenOffAction", encodeAction(entry.screenOffAction))
             }
+            if (entry.lockedAction !is GestureAction.None) {
+                obj.put("lockedAction", encodeAction(entry.lockedAction))
+            }
             array.put(obj)
         }
         return array.toString()
@@ -234,12 +256,18 @@ class PhysicalKeySettingsStore @Inject constructor(
             val screenOffAction = decodeAction(
                 obj.optString("screenOffAction").ifBlank { null },
             ) ?: GestureAction.None
-            val enabled = action !is GestureAction.None || screenOffAction !is GestureAction.None
+            val lockedAction = decodeAction(
+                obj.optString("lockedAction").ifBlank { null },
+            ) ?: GestureAction.None
+            val enabled = action !is GestureAction.None ||
+                screenOffAction !is GestureAction.None ||
+                lockedAction !is GestureAction.None
             map[gesture] = PhysicalKeyEntry(
                 gesture = gesture,
                 enabled = enabled,
                 action = action,
                 screenOffAction = screenOffAction,
+                lockedAction = lockedAction,
             )
         }
         map

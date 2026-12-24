@@ -20,10 +20,17 @@ import com.slideindex.app.ui.viewmodel.ExtensionSettingsViewModel
 import com.slideindex.app.ui.viewmodel.PhysicalKeyViewModel
 import top.yukonga.miuix.kmp.nav.core.NavEntryBuilder
 
-/** 取当前路由要对齐的那一侧动作：熄屏路由看 screenOffAction，否则看亮屏动作。 */
-private fun PhysicalKeyEntry?.actionForRoute(screenOff: Boolean): GestureAction {
+/** Ação correspondente ao estado escolhido na rota (tela apagada / bloqueada / ativa). */
+private fun PhysicalKeyEntry?.actionForRoute(
+    screenOff: Boolean,
+    locked: Boolean = false,
+): GestureAction {
     if (this == null) return GestureAction.None
-    return if (screenOff) screenOffAction else action
+    return when {
+        screenOff -> screenOffAction
+        locked -> lockedAction
+        else -> action
+    }
 }
 
 /** 实体按键助手相关路由注册。 */
@@ -49,8 +56,8 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
             onMediaPlaybackPrioritizedChange = viewModel::setMediaPlaybackPrioritized,
             onLongPressTimeoutChange = viewModel::setLongPressTimeout,
             onDoubleClickTimeoutChange = viewModel::setDoubleClickTimeout,
-            onOpenActionPick = { gesture, screenOff ->
-                ctx.navigate(AppNavKey.PhysicalKeyActionPick(gesture.ordinal, screenOff))
+            onOpenActionPick = { gesture, screenOff, locked ->
+                ctx.navigate(AppNavKey.PhysicalKeyActionPick(gesture.ordinal, screenOff, locked))
             },
             onRefreshDiagnostics = viewModel::refreshDiagnostics,
             onRetry = viewModel::retry,
@@ -62,7 +69,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
         val settings by viewModel.settings.collectAsStateWithLifecycle()
         val gesture = PhysicalKeyGesture.fromOrdinal(key.gestureOrdinal)
             ?: PhysicalKeyGesture.POWER_LONG_PRESS
-        val current = settings.entries[gesture].actionForRoute(key.screenOff)
+        val current = settings.entries[gesture].actionForRoute(key.screenOff, key.locked)
 
         GestureActionPickerScreen(
             trigger = GestureTriggerType.SHORT_SINGLE_TAP,
@@ -70,22 +77,22 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
             catalogPolicy = ActionPickerCatalogPolicy.EdgeGesture,
             onDismiss = { ctx.navigateBackTo(AppNavKey.PhysicalKeySettings) },
             onSelect = { action ->
-                viewModel.setGestureAction(gesture, action, key.screenOff)
+                viewModel.setGestureAction(gesture, action, key.screenOff, key.locked)
                 ctx.navigateBackTo(AppNavKey.PhysicalKeySettings)
             },
             onOpenMyShortcuts = {
                 ctx.navigate(
-                    AppNavKey.PhysicalKeyActionMyShortcuts(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionMyShortcuts(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             onOpenPresetShortcuts = {
                 ctx.navigate(
-                    AppNavKey.PhysicalKeyActionPresetShortcuts(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionPresetShortcuts(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             onOpenPickApp = {
                 ctx.navigate(
-                    AppNavKey.PhysicalKeyActionPickApp(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionPickApp(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             onOpenExecuteShellCommand = { command ->
@@ -94,6 +101,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
                         key.gestureOrdinal,
                         command,
                         key.screenOff,
+                        key.locked,
                     ),
                 )
             },
@@ -107,23 +115,23 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
         val settings by viewModel.settings.collectAsStateWithLifecycle()
         val gesture = PhysicalKeyGesture.fromOrdinal(key.gestureOrdinal)
             ?: PhysicalKeyGesture.POWER_LONG_PRESS
-        val current = settings.entries[gesture].actionForRoute(key.screenOff)
+        val current = settings.entries[gesture].actionForRoute(key.screenOff, key.locked)
 
         MyShortcutsFolderScreen(
             activityShortcuts = appSettings.activityShortcuts,
             onBack = {
                 ctx.navigateBackTo(
-                    AppNavKey.PhysicalKeyActionPick(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionPick(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             onBrowseNewShortcut = {
                 ctx.navigate(
-                    AppNavKey.PhysicalKeyActionPickApp(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionPickApp(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             currentAction = current,
             onSelectRadio = { action ->
-                viewModel.setGestureAction(gesture, action, key.screenOff)
+                viewModel.setGestureAction(gesture, action, key.screenOff, key.locked)
                 ctx.navigateBackTo(AppNavKey.PhysicalKeySettings)
             },
         )
@@ -134,17 +142,17 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
         val settings by viewModel.settings.collectAsStateWithLifecycle()
         val gesture = PhysicalKeyGesture.fromOrdinal(key.gestureOrdinal)
             ?: PhysicalKeyGesture.POWER_LONG_PRESS
-        val current = settings.entries[gesture].actionForRoute(key.screenOff)
+        val current = settings.entries[gesture].actionForRoute(key.screenOff, key.locked)
 
         PresetShortcutsFolderScreen(
             onBack = {
                 ctx.navigateBackTo(
-                    AppNavKey.PhysicalKeyActionPick(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionPick(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             currentAction = current,
             onSelectRadio = { action ->
-                viewModel.setGestureAction(gesture, action, key.screenOff)
+                viewModel.setGestureAction(gesture, action, key.screenOff, key.locked)
                 ctx.navigateBackTo(AppNavKey.PhysicalKeySettings)
             },
         )
@@ -154,7 +162,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
         ActivityShortcutPickAppScreen(
             onBack = {
                 ctx.navigateBackTo(
-                    AppNavKey.PhysicalKeyActionPick(key.gestureOrdinal, key.screenOff),
+                    AppNavKey.PhysicalKeyActionPick(key.gestureOrdinal, key.screenOff, key.locked),
                 )
             },
             onSelectApp = { app ->
@@ -163,6 +171,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
                         gestureOrdinal = key.gestureOrdinal,
                         appPackageName = app.packageName,
                         screenOff = key.screenOff,
+                        locked = key.locked,
                     ),
                 )
             },
@@ -185,6 +194,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
                         activity.label,
                     ),
                     key.screenOff,
+                    key.locked,
                 )
                 ctx.navigateBackTo(AppNavKey.PhysicalKeySettings)
             },
@@ -207,6 +217,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
                     gesture,
                     GestureAction.ExecuteShellCommand(command),
                     key.screenOff,
+                    key.locked,
                 )
                 ctx.navigateBackTo(AppNavKey.PhysicalKeySettings)
             },

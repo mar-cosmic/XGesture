@@ -43,9 +43,16 @@ class PhysicalKeyViewModel @Inject constructor(
         gesture: PhysicalKeyGesture,
         action: GestureAction,
         screenOff: Boolean = false,
+        locked: Boolean = false,
     ) {
         val enabled = action !is GestureAction.None
-        settingsStore.updateEntry(gesture, enabled = enabled, action = action, screenOff = screenOff)
+        settingsStore.updateEntry(
+            gesture,
+            enabled = enabled,
+            action = action,
+            screenOff = screenOff,
+            locked = locked,
+        )
     }
 
     fun setMediaPlaybackPrioritized(prioritized: Boolean) {

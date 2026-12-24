@@ -60,7 +60,7 @@ fun PhysicalKeySettingsScreen(
     onMediaPlaybackPrioritizedChange: (Boolean) -> Unit,
     onLongPressTimeoutChange: (Long) -> Unit,
     onDoubleClickTimeoutChange: (Long) -> Unit,
-    onOpenActionPick: (PhysicalKeyGesture, Boolean) -> Unit,
+    onOpenActionPick: (PhysicalKeyGesture, Boolean, Boolean) -> Unit,
     onRefreshDiagnostics: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -378,6 +378,7 @@ fun PhysicalKeySettingsScreen(
     if (detail != null) {
         val entry = settings.entries[detail]
         val screenOnAction = entry?.action ?: GestureAction.None
+        val lockedAction = entry?.lockedAction ?: GestureAction.None
         val screenOffAction = entry?.screenOffAction ?: GestureAction.None
         MiuixBottomSheet(
             show = true,
@@ -404,7 +405,28 @@ fun PhysicalKeySettingsScreen(
                             enabled = settings.enabled,
                             onClick = {
                                 detailGesture = null
-                                onOpenActionPick(detail, false)
+                                onOpenActionPick(detail, false, false)
+                            },
+                        )
+                    }
+                }
+                CardSegment(
+                    isFirst = false,
+                    isLast = false,
+                    outerHorizontalPadding = 0.dp,
+                ) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_locked_action),
+                            summary = if (lockedAction is GestureAction.None) {
+                                followScreenOnLabel
+                            } else {
+                                gestureActionLabel(lockedAction)
+                            },
+                            enabled = settings.enabled,
+                            onClick = {
+                                detailGesture = null
+                                onOpenActionPick(detail, false, true)
                             },
                         )
                     }
@@ -425,7 +447,7 @@ fun PhysicalKeySettingsScreen(
                             enabled = settings.enabled,
                             onClick = {
                                 detailGesture = null
-                                onOpenActionPick(detail, true)
+                                onOpenActionPick(detail, true, false)
                             },
                         )
                     }

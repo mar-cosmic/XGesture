@@ -21,10 +21,11 @@
     <string name="physical_key_section_volume">Teclas de volume</string>
     <string name="physical_key_section_advanced">Avançado e sensibilidade</string>
     <string name="physical_key_section_screen_off_actions">Ações com a tela desligada</string>
-    <string name="physical_key_follow_screen_on">Seguir a ação com a tela ligada</string>
+    <string name="physical_key_follow_screen_on">Seguir a ação da tela ativa</string>
     <string name="physical_key_gesture_detail_title">Opções da tecla física · %1$s</string>
-    <string name="physical_key_screen_on_action">Ação com a tela ligada</string>
-    <string name="physical_key_screen_off_action">Ação com a tela desligada</string>
+    <string name="physical_key_screen_on_action">Tela ativa (desbloqueada)</string>
+    <string name="physical_key_locked_action">Telefone bloqueado (tela ligada)</string>
+    <string name="physical_key_screen_off_action">Tela apagada</string>
     <string name="physical_key_action_unset">Não definido</string>
     <string name="physical_key_screen_off_expand">Expandir ações com a tela desligada</string>
     <string name="physical_key_screen_off_collapse">Recolher ações com a tela desligada</string>

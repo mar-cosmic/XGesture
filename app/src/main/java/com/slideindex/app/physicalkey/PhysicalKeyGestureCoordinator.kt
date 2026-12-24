@@ -1,6 +1,7 @@
 package com.slideindex.app.physicalkey
 
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -448,14 +449,27 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
         }
     }
 
+    private fun currentScreenState(): PhysicalKeyScreenState {
+        val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        if (powerManager?.isInteractive == false) return PhysicalKeyScreenState.SCREEN_OFF
+        val keyguardManager = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        return if (keyguardManager?.isKeyguardLocked == true) {
+            PhysicalKeyScreenState.LOCKED
+        } else {
+            PhysicalKeyScreenState.UNLOCKED
+        }
+    }
+
     private fun dispatchGesture(gesture: PhysicalKeyGesture) {
         val entry = settingsStore.state.value.entries[gesture] ?: return
-        // 反馈 #395：亮屏 / 熄屏各一套动作（没配熄屏动作时沿用亮屏动作）。
-        val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-        val entryAction = entry.actionFor(powerManager?.isInteractive ?: true)
+        // Três estados: tela apagada, bloqueada com tela ligada e ativa desbloqueada.
+        // State específico sem ação cai na ação da tela ativa (compatível com dados antigos).
+        val state = currentScreenState()
+        val entryAction = entry.actionForState(state)
         if (entryAction == GestureAction.None) {
             return
         }
+        Log.i(TAG, "physical key state=$state gesture=$gesture action=$entryAction")
 
         // 若是电源键长按手势且映射了有效动作，通过特权广播 CLOSE_SYSTEM_DIALOGS 压制关机弹窗
         if (gesture == PhysicalKeyGesture.POWER_LONG_PRESS) {
