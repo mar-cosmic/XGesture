@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -484,25 +486,37 @@ fun SettingsCardScope.MiuixNavigationRow(
     summary: String,
     enabled: Boolean = true,
     onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
     rowKey: Any = title,
 ) {
     val deferredClick = rememberDeferredNavigationClick(onClick)
+    val longPressModifier = if (onLongClick != null) {
+        Modifier.pointerInput(rowKey, enabled) {
+            if (enabled) {
+                detectTapGestures(onLongPress = { onLongClick() })
+            }
+        }
+    } else {
+        Modifier
+    }
     SettingsCardRow(key = rowKey) { position ->
-        if (LocalSettingsCardSegmentMode.current) {
-            MiuixArrowRow(
-                title = title,
-                summary = summary,
-                enabled = enabled,
-                onClick = deferredClick,
-            )
-        } else {
-            MiuixGroupedCard(index = position.index, count = position.count) {
+        Box(modifier = longPressModifier) {
+            if (LocalSettingsCardSegmentMode.current) {
                 MiuixArrowRow(
                     title = title,
                     summary = summary,
                     enabled = enabled,
                     onClick = deferredClick,
                 )
+            } else {
+                MiuixGroupedCard(index = position.index, count = position.count) {
+                    MiuixArrowRow(
+                        title = title,
+                        summary = summary,
+                        enabled = enabled,
+                        onClick = deferredClick,
+                    )
+                }
             }
         }
     }

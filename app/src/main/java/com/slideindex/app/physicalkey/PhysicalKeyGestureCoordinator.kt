@@ -460,8 +460,18 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
         }
     }
 
+    /** Dispara a ação principal (estado atual) só para testar pelo menu de contexto. */
+    fun testGestureAction(gesture: PhysicalKeyGesture) {
+        val entry = settingsStore.state.value.entries[gesture] ?: return
+        val action = entry.actionForState(currentScreenState())
+        if (action is GestureAction.None) return
+        Log.i(TAG, "test physical key gesture $gesture -> $action")
+        mainHandler.post { performAction(action) }
+    }
+
     private fun dispatchGesture(gesture: PhysicalKeyGesture) {
         val entry = settingsStore.state.value.entries[gesture] ?: return
+        if (!entry.enabled) return
         // Três estados: tela apagada, bloqueada com tela ligada e ativa desbloqueada.
         // State específico sem ação cai na ação da tela ativa (compatível com dados antigos).
         val state = currentScreenState()

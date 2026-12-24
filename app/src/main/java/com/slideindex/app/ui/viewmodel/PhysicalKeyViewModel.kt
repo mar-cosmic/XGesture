@@ -55,6 +55,23 @@ class PhysicalKeyViewModel @Inject constructor(
         )
     }
 
+    fun clearGesture(gesture: PhysicalKeyGesture) = settingsStore.clearEntry(gesture)
+
+    fun copyGesture(gesture: PhysicalKeyGesture): Boolean = settingsStore.copyEntry(gesture)
+
+    fun pasteGesture(gesture: PhysicalKeyGesture): Boolean = settingsStore.pasteEntry(gesture)
+
+    fun restoreDefaultGesture(gesture: PhysicalKeyGesture): Boolean =
+        settingsStore.restoreDefaultEntry(gesture)
+
+    fun setGestureEnabled(gesture: PhysicalKeyGesture, enabled: Boolean) =
+        settingsStore.setEntryEnabled(gesture, enabled)
+
+    fun copyActiveToOtherStates(gesture: PhysicalKeyGesture) =
+        settingsStore.copyActiveToOtherStates(gesture)
+
+    fun testGesture(gesture: PhysicalKeyGesture) = coordinator.testGestureAction(gesture)
+
     fun setMediaPlaybackPrioritized(prioritized: Boolean) {
         settingsStore.setMediaPlaybackPrioritized(prioritized)
     }

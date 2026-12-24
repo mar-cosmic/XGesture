@@ -190,7 +190,69 @@ class PhysicalKeySettingsStore @Inject constructor(
             // 只要有任一侧配了动作就算"启用"，否则停用（与历史语义一致）。
             entry.copy(enabled = entry.hasAnyAction)
         }
-        currentEntries[gesture] = updated
+        saveEntry(gesture, updated)
+    }
+
+    // —— Menu de contexto: operações em lote sobre um gesto ——
+
+    private var copiedEntry: PhysicalKeyEntry? = null
+
+    fun clearEntry(gesture: PhysicalKeyGesture) {
+        saveEntry(
+            gesture,
+            PhysicalKeyEntry(
+                gesture = gesture,
+                enabled = false,
+                action = GestureAction.None,
+                screenOffAction = GestureAction.None,
+                lockedAction = GestureAction.None,
+            ),
+        )
+    }
+
+    fun copyEntry(gesture: PhysicalKeyGesture): Boolean {
+        copiedEntry = _state.value.entries[gesture] ?: return false
+        return true
+    }
+
+    fun pasteEntry(gesture: PhysicalKeyGesture): Boolean {
+        val source = copiedEntry ?: return false
+        val pasted = source.copy(gesture = gesture)
+            .let { it.copy(enabled = it.hasAnyAction) }
+        saveEntry(gesture, pasted)
+        return true
+    }
+
+    fun hasCopiedEntry(): Boolean = copiedEntry != null
+
+    fun restoreDefaultEntry(gesture: PhysicalKeyGesture): Boolean {
+        val default = PhysicalKeySettings.defaultEntries()[gesture] ?: return false
+        saveEntry(gesture, default)
+        return true
+    }
+
+    fun setEntryEnabled(gesture: PhysicalKeyGesture, enabled: Boolean) {
+        val existing = _state.value.entries[gesture] ?: return
+        if (!existing.hasAnyAction && enabled) return
+        saveEntry(gesture, existing.copy(enabled = enabled))
+    }
+
+    /** Copia a ação da tela ativa para os estados bloqueado e tela apagada. */
+    fun copyActiveToOtherStates(gesture: PhysicalKeyGesture) {
+        val existing = _state.value.entries[gesture] ?: return
+        saveEntry(
+            gesture,
+            existing.copy(
+                lockedAction = existing.action,
+                screenOffAction = existing.action,
+                enabled = existing.hasAnyAction,
+            ),
+        )
+    }
+
+    private fun saveEntry(gesture: PhysicalKeyGesture, entry: PhysicalKeyEntry) {
+        val currentEntries = _state.value.entries.toMutableMap()
+        currentEntries[gesture] = entry
         val serialized = serialize(currentEntries)
         prefs.edit().putString(KEY_ENTRIES, serialized).apply()
         _state.value = _state.value.copy(entries = currentEntries)

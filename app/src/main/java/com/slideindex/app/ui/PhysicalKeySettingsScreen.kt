@@ -61,12 +61,20 @@ fun PhysicalKeySettingsScreen(
     onLongPressTimeoutChange: (Long) -> Unit,
     onDoubleClickTimeoutChange: (Long) -> Unit,
     onOpenActionPick: (PhysicalKeyGesture, Boolean, Boolean) -> Unit,
+    onClearGesture: (PhysicalKeyGesture) -> Unit = {},
+    onCopyGesture: (PhysicalKeyGesture) -> Unit = {},
+    onPasteGesture: (PhysicalKeyGesture) -> Unit = {},
+    onTestGesture: (PhysicalKeyGesture) -> Unit = {},
+    onCopyActiveToOtherStates: (PhysicalKeyGesture) -> Unit = {},
+    onRestoreDefaultGesture: (PhysicalKeyGesture) -> Unit = {},
+    onSetGestureEnabled: (PhysicalKeyGesture, Boolean) -> Unit = { _, _ -> },
     onRefreshDiagnostics: () -> Unit,
     onRetry: () -> Unit,
 ) {
     var showDiagnostics by remember { mutableStateOf(false) }
     // 反馈 #2：点某个按键先弹「亮屏 / 熄屏」两行，再进动作选择。
     var detailGesture by remember { mutableStateOf<PhysicalKeyGesture?>(null) }
+    var contextGesture by remember { mutableStateOf<PhysicalKeyGesture?>(null) }
 
     LaunchedEffect(showDiagnostics) {
         if (showDiagnostics) {
@@ -211,6 +219,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.POWER_SINGLE_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.POWER_SINGLE_PRESS },
                     )
                 },
                 settingsCardScopeItem("power-double") {
@@ -220,6 +229,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.POWER_DOUBLE_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.POWER_DOUBLE_PRESS },
                     )
                 },
                 settingsCardScopeItem("power-long") {
@@ -229,6 +239,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.POWER_LONG_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.POWER_LONG_PRESS },
                     )
                 },
             )
@@ -249,6 +260,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_UP_SINGLE_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_UP_SINGLE_PRESS },
                     )
                 },
                 settingsCardScopeItem("vol-up-double") {
@@ -258,6 +270,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_UP_DOUBLE_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_UP_DOUBLE_PRESS },
                     )
                 },
                 settingsCardScopeItem("vol-up-long") {
@@ -267,6 +280,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_UP_LONG_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_UP_LONG_PRESS },
                     )
                 },
                 settingsCardScopeItem("vol-down-single") {
@@ -276,6 +290,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS },
                     )
                 },
                 settingsCardScopeItem("vol-down-double") {
@@ -285,6 +300,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS },
                     )
                 },
                 settingsCardScopeItem("vol-down-long") {
@@ -294,6 +310,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS },
                     )
                 },
                 settingsCardScopeItem("vol-both-press") {
@@ -303,6 +320,7 @@ fun PhysicalKeySettingsScreen(
                         summary = gestureActionLabel(action),
                         enabled = settings.enabled,
                         onClick = { detailGesture = PhysicalKeyGesture.VOLUME_BOTH_PRESS },
+                        onLongClick = { contextGesture = PhysicalKeyGesture.VOLUME_BOTH_PRESS },
                     )
                 },
             )
@@ -448,6 +466,118 @@ fun PhysicalKeySettingsScreen(
                             onClick = {
                                 detailGesture = null
                                 onOpenActionPick(detail, true, false)
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    // Menu de contexto (toque longo em um gesto).
+    val ctxGesture = contextGesture
+    if (ctxGesture != null) {
+        val ctxEntry = settings.entries[ctxGesture]
+        val ctxEnabled = ctxEntry?.enabled == true
+        val ctxHasActions = ctxEntry?.hasAnyAction == true
+        val ctxTitle = gestureDetailRows.firstOrNull { it.first == ctxGesture }?.second.orEmpty()
+        MiuixBottomSheet(
+            show = true,
+            title = stringResource(R.string.physical_key_context_title, ctxTitle),
+            onDismissRequest = { contextGesture = null },
+        ) {
+            Column(modifier = Modifier.padding(bottom = 16.dp)) {
+                CardSegment(isFirst = true, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_menu_clear),
+                            summary = stringResource(R.string.physical_key_menu_clear_desc),
+                            enabled = ctxHasActions,
+                            onClick = {
+                                contextGesture = null
+                                onClearGesture(ctxGesture)
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_menu_copy),
+                            summary = stringResource(R.string.physical_key_menu_copy_desc),
+                            enabled = ctxHasActions,
+                            onClick = {
+                                contextGesture = null
+                                onCopyGesture(ctxGesture)
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_menu_paste),
+                            summary = stringResource(R.string.physical_key_menu_paste_desc),
+                            onClick = {
+                                contextGesture = null
+                                onPasteGesture(ctxGesture)
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_menu_test),
+                            summary = stringResource(R.string.physical_key_menu_test_desc),
+                            enabled = ctxHasActions && settings.enabled,
+                            onClick = {
+                                contextGesture = null
+                                onTestGesture(ctxGesture)
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_menu_copy_active),
+                            summary = stringResource(R.string.physical_key_menu_copy_active_desc),
+                            enabled = ctxHasActions,
+                            onClick = {
+                                contextGesture = null
+                                onCopyActiveToOtherStates(ctxGesture)
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.physical_key_menu_restore),
+                            summary = stringResource(R.string.physical_key_menu_restore_desc),
+                            onClick = {
+                                contextGesture = null
+                                onRestoreDefaultGesture(ctxGesture)
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = true, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(
+                                if (ctxEnabled) R.string.physical_key_menu_disable
+                                else R.string.physical_key_menu_enable,
+                            ),
+                            summary = stringResource(
+                                if (ctxEnabled) R.string.physical_key_menu_disable_desc
+                                else R.string.physical_key_menu_enable_desc,
+                            ),
+                            enabled = ctxHasActions,
+                            onClick = {
+                                contextGesture = null
+                                onSetGestureEnabled(ctxGesture, !ctxEnabled)
                             },
                         )
                     }

@@ -59,6 +59,27 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
             onOpenActionPick = { gesture, screenOff, locked ->
                 ctx.navigate(AppNavKey.PhysicalKeyActionPick(gesture.ordinal, screenOff, locked))
             },
+            onClearGesture = viewModel::clearGesture,
+            onCopyGesture = { gesture ->
+                viewModel.copyGesture(gesture)
+                android.widget.Toast.makeText(
+                    ctx.activity,
+                    R.string.physical_key_menu_copied,
+                    android.widget.Toast.LENGTH_SHORT,
+                ).show()
+            },
+            onPasteGesture = { gesture ->
+                val ok = viewModel.pasteGesture(gesture)
+                android.widget.Toast.makeText(
+                    ctx.activity,
+                    if (ok) R.string.physical_key_menu_pasted else R.string.physical_key_menu_nothing_copied,
+                    android.widget.Toast.LENGTH_SHORT,
+                ).show()
+            },
+            onTestGesture = viewModel::testGesture,
+            onCopyActiveToOtherStates = viewModel::copyActiveToOtherStates,
+            onRestoreDefaultGesture = viewModel::restoreDefaultGesture,
+            onSetGestureEnabled = viewModel::setGestureEnabled,
             onRefreshDiagnostics = viewModel::refreshDiagnostics,
             onRetry = viewModel::retry,
         )
