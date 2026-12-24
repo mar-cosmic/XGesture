@@ -2733,6 +2733,11 @@
     <string name="side_gestures_tab_compound">Composto</string>
     <string name="side_gestures_swipe_directions_section">Gestos de deslize</string>
     <string name="side_gestures_slot_copy">Copiar este gesto</string>
+    <string name="side_gestures_slot_clear">Limpar ação</string>
+    <string name="side_gestures_slot_restore_default">Restaurar padrão</string>
+    <string name="side_gestures_slot_cleared">Ação limpa</string>
+    <string name="side_gestures_slot_restored">Padrão restaurado</string>
+    <string name="side_gestures_slot_current_action">Ação atual: %1$s</string>
     <string name="side_gestures_slot_paste">Colar neste gesto</string>
     <string name="side_gestures_slot_copy_done">Copiado para a área de transferência</string>
     <string name="side_gestures_slot_paste_done">Colado</string>

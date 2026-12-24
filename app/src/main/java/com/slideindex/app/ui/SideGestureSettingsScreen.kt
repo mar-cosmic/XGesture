@@ -43,6 +43,7 @@ import com.slideindex.app.ui.miuix.MiuixAdaptiveDialog
 import com.slideindex.app.R
 import com.slideindex.app.gesture.GestureAction
 import com.slideindex.app.gesture.GestureSlotClipboardCodec
+import com.slideindex.app.gesture.SideGestureDefaults
 import com.slideindex.app.gesture.GestureTriggerMode
 import com.slideindex.app.gesture.GestureTriggerType
 import com.slideindex.app.gesture.SwipeDirectionFamily
@@ -493,10 +494,42 @@ fun SideGestureSettingsScreen(
         },
     )
 
+    val slotMenuAction = slotMenuTrigger?.let { settings.slotAction(slotSide, it, handleId) } ?: GestureAction.None
+    val slotMenuDefaultAction = slotMenuTrigger?.let { trigger ->
+        SideGestureDefaults.rulesFor(side).firstOrNull { it.trigger == trigger }?.action
+    } ?: GestureAction.None
     SlotClipboardDialog(
         show = slotMenuTrigger != null,
         title = slotMenuTrigger?.let { triggerLabel(side, it) }.orEmpty(),
+        actionSummary = stringResource(R.string.side_gestures_slot_current_action, gestureActionLabel(slotMenuAction)),
         clipboardAvailable = slotClipboardAvailable,
+        canClear = slotMenuAction !is GestureAction.None,
+        canRestoreDefault = slotMenuDefaultAction !is GestureAction.None &&
+            slotMenuAction != slotMenuDefaultAction,
+        onClear = {
+            val trigger = slotMenuTrigger
+            if (trigger != null) {
+                onApplySlotConfig(
+                    trigger,
+                    GestureAction.None,
+                    defaultTriggerModeFor(slotSide),
+                )
+                Toast.makeText(context, R.string.side_gestures_slot_cleared, Toast.LENGTH_SHORT).show()
+            }
+            slotMenuTrigger = null
+        },
+        onRestoreDefault = {
+            val trigger = slotMenuTrigger
+            if (trigger != null && slotMenuDefaultAction !is GestureAction.None) {
+                onApplySlotConfig(
+                    trigger,
+                    slotMenuDefaultAction,
+                    defaultTriggerModeFor(slotSide),
+                )
+                Toast.makeText(context, R.string.side_gestures_slot_restored, Toast.LENGTH_SHORT).show()
+            }
+            slotMenuTrigger = null
+        },
         onCopy = {
             val trigger = slotMenuTrigger
             if (trigger != null) {
@@ -548,7 +581,12 @@ fun SideGestureSettingsScreen(
 private fun SlotClipboardDialog(
     show: Boolean,
     title: String,
+    actionSummary: String,
     clipboardAvailable: Boolean,
+    canClear: Boolean,
+    canRestoreDefault: Boolean,
+    onClear: () -> Unit,
+    onRestoreDefault: () -> Unit,
     onCopy: () -> Unit,
     onPaste: () -> Unit,
     onDismiss: () -> Unit,
@@ -557,7 +595,7 @@ private fun SlotClipboardDialog(
         show = show,
         title = title,
         onDismissRequest = onDismiss,
-        summary = stringResource(R.string.side_gestures_slot_clipboard_summary),
+        summary = actionSummary,
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -575,6 +613,18 @@ private fun SlotClipboardDialog(
                 onClick = onPaste,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = clipboardAvailable,
+            )
+            MiuixDialogActionButton(
+                text = stringResource(R.string.side_gestures_slot_clear),
+                onClick = onClear,
+                modifier = Modifier.fillMaxWidth(),
+                enabled = canClear,
+            )
+            MiuixDialogActionButton(
+                text = stringResource(R.string.side_gestures_slot_restore_default),
+                onClick = onRestoreDefault,
+                modifier = Modifier.fillMaxWidth(),
+                enabled = canRestoreDefault,
             )
             MiuixDialogActionButton(
                 text = stringResource(android.R.string.cancel),

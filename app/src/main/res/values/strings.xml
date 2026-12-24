@@ -2734,6 +2734,11 @@
     <string name="side_gestures_tab_compound">Compound</string>
     <string name="side_gestures_swipe_directions_section">Swipe gestures</string>
     <string name="side_gestures_slot_copy">Copy this gesture</string>
+    <string name="side_gestures_slot_clear">Clear action</string>
+    <string name="side_gestures_slot_restore_default">Restore default</string>
+    <string name="side_gestures_slot_cleared">Action cleared</string>
+    <string name="side_gestures_slot_restored">Default restored</string>
+    <string name="side_gestures_slot_current_action">Current action: %1$s</string>
     <string name="side_gestures_slot_paste">Paste into this gesture</string>
     <string name="side_gestures_slot_copy_done">Copied to clipboard</string>
     <string name="side_gestures_slot_paste_done">Pasted</string>
