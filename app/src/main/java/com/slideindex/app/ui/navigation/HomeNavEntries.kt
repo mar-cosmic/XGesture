@@ -533,6 +533,26 @@ fun NavEntryBuilder.homeNavEntries(ctx: MainNavContext) {
             onFollowTriggerSideChange = viewModel::setFreeWindowFollowTriggerSide,
             onOpenMode = { ctx.navigate(AppNavKey.HomeFreeWindowMode) },
             onOpenLayoutEditor = { FreeWindowLayoutEditorSession.open() },
+            onApplyLmoSizePreset = { index ->
+                if (!com.slideindex.app.util.TaskManagerUtil.hasPrivilegedAccess()) {
+                    android.widget.Toast.makeText(
+                        ctx.activity,
+                        R.string.settings_nav_bar_permission,
+                        android.widget.Toast.LENGTH_SHORT,
+                    ).show()
+                } else {
+                    Thread {
+                        val ok = com.slideindex.app.util.LmoFreeformConfigurator.applyPreset(index)
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            android.widget.Toast.makeText(
+                                ctx.activity,
+                                if (ok) R.string.lmo_size_applied else R.string.lmo_size_apply_failed,
+                                android.widget.Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                    }.start()
+                }
+            },
         )
     }
 

@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import com.slideindex.app.R
 import com.slideindex.app.settings.AppLaunchPolicy
 import com.slideindex.app.settings.AppSettings
+import com.slideindex.app.settings.FreeWindowMode
 import com.slideindex.app.settings.effectiveLongPressDurationMs
 import com.slideindex.app.settings.ignoresLaunchBounds
 import com.slideindex.app.settings.resolvedFreeWindowMode
@@ -39,7 +40,8 @@ fun FreeWindowSettingsScreen(
     onLaunchPolicyChange: (Int) -> Unit,
     onFollowTriggerSideChange: (Boolean) -> Unit,
     onOpenMode: () -> Unit,
-    onOpenLayoutEditor: () -> Unit
+    onOpenLayoutEditor: () -> Unit,
+    onApplyLmoSizePreset: (Int) -> Unit = {},
 ) {
     val selectedMode = settings.resolvedFreeWindowMode()
     // 米窗这类模式自己决定窗口几何，尺寸 / 位置 / 跟随对它无效 → 一并灰掉并说明原因。
@@ -154,6 +156,27 @@ fun FreeWindowSettingsScreen(
                         )
                     }
                 )
+                if (selectedMode == FreeWindowMode.LMO) {
+                    val lmoPresetTitles = listOf(
+                        R.string.lmo_size_preset_small,
+                        R.string.lmo_size_preset_medium,
+                        R.string.lmo_size_preset_large,
+                        R.string.lmo_size_preset_landscape,
+                    )
+                    lmoPresetTitles.forEachIndexed { index, titleRes ->
+                        add(
+                            settingsCardScopeItem("lmo-size-preset-$index") {
+                                SettingNavigationRow(
+                                    icon = { label -> SymbolsIcon("AspectRatio", contentDescription = label) },
+                                    title = stringResource(titleRes),
+                                    subtitle = stringResource(R.string.lmo_size_preset_desc),
+                                    enabled = settings.freeWindowEnabled,
+                                    onClick = { onApplyLmoSizePreset(index) },
+                                )
+                            },
+                        )
+                    }
+                }
                 add(
                     settingsCardScopeItem("free-window-adjust-layout") {
                         SettingNavigationRow(

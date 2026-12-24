@@ -414,6 +414,12 @@ enum class GestureActionType(val id: Int) {
 
     /** Reinicia o app atual (leve): remove a tarefa + reabre sem matar o processo. */
     RESTART_CURRENT_APP_LIGHT(173),
+
+    /** Reinicia o app atual já abrindo em janela livre (LMO/OEM). */
+    RESTART_CURRENT_APP_FREEFORM(174),
+
+    /** Alterna o app atual entre tela cheia e janela livre. */
+    TOGGLE_FREEWINDOW_CURRENT_APP(175),
     ;
 
     companion object {
@@ -690,6 +696,18 @@ sealed class GestureAction {
     /** Reinicia o app atual (leve): remove a tarefa e reabre sem forçar parada do processo. */
     data object RestartCurrentAppLight : GestureAction() {
         override val type = GestureActionType.RESTART_CURRENT_APP_LIGHT
+        override val payload = ""
+    }
+
+    /** Reinicia o app atual abrindo-o em janela livre. */
+    data object RestartCurrentAppFreeform : GestureAction() {
+        override val type = GestureActionType.RESTART_CURRENT_APP_FREEFORM
+        override val payload = ""
+    }
+
+    /** Alterna o app atual entre tela cheia e janela livre. */
+    data object ToggleFreeWindowCurrentApp : GestureAction() {
+        override val type = GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP
         override val payload = ""
     }
 
@@ -1936,6 +1954,8 @@ sealed class GestureAction {
                 GestureActionType.FORCE_STOP_CURRENT_APP -> ForceStopCurrentApp
                 GestureActionType.RESTART_CURRENT_APP -> RestartCurrentApp
                 GestureActionType.RESTART_CURRENT_APP_LIGHT -> RestartCurrentAppLight
+                GestureActionType.RESTART_CURRENT_APP_FREEFORM -> RestartCurrentAppFreeform
+                GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> ToggleFreeWindowCurrentApp
                 GestureActionType.FREE_WINDOW_CURRENT_APP -> FreeWindowCurrentApp(payload == "1")
                 GestureActionType.XIAOMI_MINI_WINDOW ->
                     XiaomiMiniWindow(XiaomiMiniWindowPosition.fromId(payload.toIntOrNull() ?: 2))

@@ -308,12 +308,13 @@ fun gestureActionSearchAliases(context: Context, action: GestureAction): List<St
         "kill app",
         "kill",
     )
-    GestureActionType.RESTART_CURRENT_APP, GestureActionType.RESTART_CURRENT_APP_LIGHT -> listOf(
+    GestureActionType.RESTART_CURRENT_APP, GestureActionType.RESTART_CURRENT_APP_LIGHT,
+    GestureActionType.RESTART_CURRENT_APP_FREEFORM, GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> listOf(
         context.getString(R.string.gesture_action_restart_current_app),
         context.getString(R.string.gesture_action_restart_current_app_light),
-        "restart",
-        "reopen",
-        "reiniciar",
+        context.getString(R.string.gesture_action_restart_current_app_freeform),
+        context.getString(R.string.gesture_action_toggle_freewindow_current_app),
+        "restart", "reopen", "reiniciar", "freeform", "free window", "janela livre",
     )
     GestureActionType.SIMULATE_KEY_EVENT -> listOf(
         context.getString(R.string.gesture_search_keyevent_1),
@@ -493,6 +494,8 @@ fun gestureActionDescriptionText(context: Context, action: GestureAction): Strin
         GestureActionType.FORCE_STOP_CURRENT_APP -> context.getString(R.string.gesture_action_force_stop_current_app_desc)
         GestureActionType.RESTART_CURRENT_APP -> context.getString(R.string.gesture_action_restart_current_app_desc)
         GestureActionType.RESTART_CURRENT_APP_LIGHT -> context.getString(R.string.gesture_action_restart_current_app_light_desc)
+        GestureActionType.RESTART_CURRENT_APP_FREEFORM -> context.getString(R.string.gesture_action_restart_current_app_freeform_desc)
+        GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> context.getString(R.string.gesture_action_toggle_freewindow_current_app_desc)
         GestureActionType.CURRENT_APP_INFO -> context.getString(R.string.gesture_action_current_app_info_desc)
         GestureActionType.SIMULATE_KEY_EVENT -> context.getString(R.string.gesture_action_simulate_key_event_desc)
         GestureActionType.CYCLE_INPUT_METHOD -> context.getString(R.string.gesture_action_cycle_input_method_desc)
@@ -630,6 +633,8 @@ private fun gestureActionBaseLabelText(context: Context, action: GestureAction):
         GestureActionType.FORCE_STOP_CURRENT_APP -> context.getString(R.string.gesture_action_force_stop_current_app)
         GestureActionType.RESTART_CURRENT_APP -> context.getString(R.string.gesture_action_restart_current_app)
         GestureActionType.RESTART_CURRENT_APP_LIGHT -> context.getString(R.string.gesture_action_restart_current_app_light)
+        GestureActionType.RESTART_CURRENT_APP_FREEFORM -> context.getString(R.string.gesture_action_restart_current_app_freeform)
+        GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> context.getString(R.string.gesture_action_toggle_freewindow_current_app)
         GestureActionType.FREE_WINDOW_CURRENT_APP -> context.getString(R.string.gesture_action_free_window_current_app)
         GestureActionType.XIAOMI_MINI_WINDOW -> context.getString(R.string.gesture_action_xiaomi_mini_window)
         GestureActionType.LONG_SCREENSHOT -> context.getString(R.string.gesture_action_long_screenshot)
@@ -908,6 +913,8 @@ private fun gestureActionBaseLabel(action: GestureAction, settings: AppSettings?
         GestureActionType.FORCE_STOP_CURRENT_APP -> stringResource(R.string.gesture_action_force_stop_current_app)
         GestureActionType.RESTART_CURRENT_APP -> stringResource(R.string.gesture_action_restart_current_app)
         GestureActionType.RESTART_CURRENT_APP_LIGHT -> stringResource(R.string.gesture_action_restart_current_app_light)
+        GestureActionType.RESTART_CURRENT_APP_FREEFORM -> stringResource(R.string.gesture_action_restart_current_app_freeform)
+        GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> stringResource(R.string.gesture_action_toggle_freewindow_current_app)
         GestureActionType.FREE_WINDOW_CURRENT_APP -> stringResource(R.string.gesture_action_free_window_current_app)
         GestureActionType.XIAOMI_MINI_WINDOW -> stringResource(R.string.gesture_action_xiaomi_mini_window)
         GestureActionType.LONG_SCREENSHOT -> stringResource(R.string.gesture_action_long_screenshot)
@@ -1130,6 +1137,8 @@ fun gestureActionDescription(action: GestureAction): String? = when (action.type
     GestureActionType.FORCE_STOP_CURRENT_APP -> stringResource(R.string.gesture_action_force_stop_current_app_desc)
     GestureActionType.RESTART_CURRENT_APP -> stringResource(R.string.gesture_action_restart_current_app_desc)
     GestureActionType.RESTART_CURRENT_APP_LIGHT -> stringResource(R.string.gesture_action_restart_current_app_light_desc)
+    GestureActionType.RESTART_CURRENT_APP_FREEFORM -> stringResource(R.string.gesture_action_restart_current_app_freeform_desc)
+    GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> stringResource(R.string.gesture_action_toggle_freewindow_current_app_desc)
     GestureActionType.SCREEN_TRANSLATE -> stringResource(R.string.gesture_action_screen_translate_desc)
     GestureActionType.UNIVERSAL_COPY -> stringResource(R.string.gesture_action_universal_copy_desc)
     GestureActionType.SCREEN_SEARCH -> stringResource(R.string.gesture_action_screen_search_desc)
@@ -1354,6 +1363,8 @@ fun gestureActionPermissionHintText(
         GestureActionType.FORCE_STOP_CURRENT_APP,
         GestureActionType.RESTART_CURRENT_APP,
         GestureActionType.RESTART_CURRENT_APP_LIGHT,
+        GestureActionType.RESTART_CURRENT_APP_FREEFORM,
+        GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP,
         -> {
             if (TaskManagerUtil.hasPermission()) return null
             context.getString(PrivilegeUiStrings.shellActionPermissionRes())

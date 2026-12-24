@@ -116,6 +116,7 @@ private val NavigationGroups: List<Pair<Int, List<GestureActionType>>> = listOf(
         GestureActionType.FREE_WINDOW_CURRENT_APP, GestureActionType.XIAOMI_MINI_WINDOW,
         GestureActionType.CLOSE_CURRENT_APP, GestureActionType.FORCE_STOP_CURRENT_APP,
         GestureActionType.RESTART_CURRENT_APP, GestureActionType.RESTART_CURRENT_APP_LIGHT,
+        GestureActionType.RESTART_CURRENT_APP_FREEFORM, GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP,
         GestureActionType.CURRENT_APP_INFO,
     ),
     R.string.action_group_nav_system to listOf(

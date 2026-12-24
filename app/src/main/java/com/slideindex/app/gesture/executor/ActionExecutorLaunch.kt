@@ -235,7 +235,7 @@ internal class ActionExecutorLaunch(
      * [light] = false：force-stop（进程被杀）后再启动 Activity 启动器 → 真正的重启；
      * [light] = true：仅移除任务卡片再启动 → 进程保留，应用可能恢复已保存的状态。
      */
-    fun restartCurrentApp(settings: AppSettings, light: Boolean) {
+    fun restartCurrentApp(settings: AppSettings, light: Boolean, freeform: Boolean = false) {
         if (!TaskManagerUtil.hasPermission()) return
         val packageName = TaskManagerUtil.restartableForegroundPackage() ?: return
         Thread {
@@ -246,19 +246,62 @@ internal class ActionExecutorLaunch(
             }
             EdgeDiag.log(
                 "Restart",
-                "pkg=$packageName light=$light acted=$acted",
+                "pkg=$packageName light=$light freeform=$freeform acted=$acted",
             )
             mainHandler.postDelayed(
                 {
+                    if (freeform) {
+                        val effective = settings.copy(
+                            freeWindow = settings.freeWindow.copy(freeWindowEnabled = true),
+                        )
+                        val ok = FreeWindowLauncher.launchPackageInFreeWindow(
+                            context,
+                            packageName,
+                            effective,
+                        )
+                        if (ok) com.slideindex.app.util.LmoFreeformConfigurator
+                            .lastFreeformPackage = packageName
+                    } else {
+                        launchApp(
+                            packageName = packageName,
+                            settings = settings,
+                            longPressArmed = false,
+                            windowMode = LaunchWindowMode.ALWAYS_FULLSCREEN,
+                        )
+                    }
+                },
+                if (light) 250L else 450L,
+            )
+        }.start()
+    }
+
+    /** Alterna o app em primeiro plano entre tela cheia e janela livre (LMO no Halcyon). */
+    fun toggleFreeWindowCurrentApp(settings: AppSettings) {
+        if (!TaskManagerUtil.hasPermission()) return
+        val packageName = TaskManagerUtil.restartableForegroundPackage() ?: return
+        val wasFreeform = com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage == packageName
+        Thread {
+            if (wasFreeform) {
+                val taskId = TaskManagerUtil.getFrontTaskId()
+                if (taskId != null) TaskManagerUtil.moveTaskToFullscreen(taskId)
+                com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage = null
+                mainHandler.post {
                     launchApp(
                         packageName = packageName,
                         settings = settings,
                         longPressArmed = false,
                         windowMode = LaunchWindowMode.ALWAYS_FULLSCREEN,
                     )
-                },
-                if (light) 250L else 450L,
-            )
+                }
+            } else {
+                val effective = settings.copy(
+                    freeWindow = settings.freeWindow.copy(freeWindowEnabled = true),
+                )
+                val ok = FreeWindowLauncher.launchPackageInFreeWindow(context, packageName, effective)
+                if (ok) {
+                    com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage = packageName
+                }
+            }
         }.start()
     }
 

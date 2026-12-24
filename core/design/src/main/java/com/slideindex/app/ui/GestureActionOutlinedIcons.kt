@@ -107,6 +107,8 @@ fun gestureActionTypeOutlinedIcon(type: GestureActionType): ImageVector = when (
     GestureActionType.FORCE_STOP_CURRENT_APP -> ThinActionIcons.ForceStopApp
     GestureActionType.RESTART_CURRENT_APP -> ThinActionIcons.RestartApp
     GestureActionType.RESTART_CURRENT_APP_LIGHT -> ThinActionIcons.RestartApp
+    GestureActionType.RESTART_CURRENT_APP_FREEFORM -> ThinActionIcons.RestartApp
+    GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> ThinActionIcons.FreeWindow
     GestureActionType.FREE_WINDOW_CURRENT_APP -> ThinActionIcons.FreeWindow
     GestureActionType.XIAOMI_MINI_WINDOW -> ThinActionIcons.FreeWindow
     GestureActionType.DELAY -> ThinActionIcons.PlayCircle
@@ -273,6 +275,8 @@ fun gestureActionTypeThinIcon(type: GestureActionType): ImageVector = when (type
     GestureActionType.FORCE_STOP_CURRENT_APP -> ThinActionIcons.ForceStopApp
     GestureActionType.RESTART_CURRENT_APP -> ThinActionIcons.RestartApp
     GestureActionType.RESTART_CURRENT_APP_LIGHT -> ThinActionIcons.RestartApp
+    GestureActionType.RESTART_CURRENT_APP_FREEFORM -> ThinActionIcons.RestartApp
+    GestureActionType.TOGGLE_FREEWINDOW_CURRENT_APP -> ThinActionIcons.FreeWindow
     GestureActionType.FREE_WINDOW_CURRENT_APP -> ThinActionIcons.FreeWindow
     GestureActionType.XIAOMI_MINI_WINDOW -> ThinActionIcons.FreeWindow
     GestureActionType.DELAY -> ThinActionIcons.PlayCircle

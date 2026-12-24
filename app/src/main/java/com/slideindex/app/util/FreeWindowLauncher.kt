@@ -327,6 +327,7 @@ object FreeWindowLauncher {
             ?: resolveLauncherComponent(context, packageName)?.className
             ?: return false
         return runCatching {
+            com.slideindex.app.util.LmoFreeformConfigurator.lastFreeformPackage = packageName
             context.sendBroadcast(
                 Intent(ACTION_LMO_START_FREEFORM).apply {
                     component = ComponentName(LMO_FREEFORM_PACKAGE, LMO_FREEFORM_RECEIVER)

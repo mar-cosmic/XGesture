@@ -533,6 +533,7 @@ internal fun GestureSession.handleClassifiedGesture(
 
         GestureAction.CloseCurrentApp, GestureAction.ForceStopCurrentApp,
         GestureAction.RestartCurrentApp, GestureAction.RestartCurrentAppLight,
+        GestureAction.RestartCurrentAppFreeform, GestureAction.ToggleFreeWindowCurrentApp,
         is GestureAction.FreeWindowCurrentApp, is GestureAction.XiaomiMiniWindow,
         GestureAction.LongScreenshot -> {
             sessionCallbacks.hapticConfirmLaunch()

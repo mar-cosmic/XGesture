@@ -2663,6 +2663,13 @@
     <string name="free_window_mode_sunshine">Forma livre 7 (janela Sunshine / Mi)</string>
     <string name="free_window_mode_sunshine_desc">Abre de forma livre por meio do aplicativo Sunshine (é necessário com.sunshine.freeform); volta ao formato livre padrão quando não está instalado</string>
     <string name="free_window_mode_lmo">LMO Freeform 8 (Lineage / Halcyon)</string>
+    <string name="lmo_size_preset_small">Janela LMO: Pequena (300×450)</string>
+    <string name="lmo_size_preset_medium">Janela LMO: Média (450×600)</string>
+    <string name="lmo_size_preset_large">Janela LMO: Grande (600×600)</string>
+    <string name="lmo_size_preset_landscape">Janela LMO: Paisagem (600×450)</string>
+    <string name="lmo_size_preset_desc">Grava o tamanho no LMOFreeform e o reinicia para aplicar</string>
+    <string name="lmo_size_applied">Tamanho da janela aplicado</string>
+    <string name="lmo_size_apply_failed">Não foi possível aplicar o tamanho</string>
     <string name="free_window_mode_lmo_desc">Pede ao app nativo com.libremobileos.freeform para abrir a janela (LineageOS / LMODroid / Halcyon); volta ao formato livre padrão quando não está instalado</string>
     <string name="free_window_preview_title">Ajuste o tamanho da forma livre na posição &amp;</string>
     <string name="free_window_preview_save">Conclua a visualização e salve</string>
@@ -2888,6 +2895,10 @@
     <string name="gesture_action_restart_current_app_desc">Forçar a parada do app em primeiro plano e reabri-lo do zero (requer Shizuku ou root)</string>
     <string name="gesture_action_restart_current_app_light">Reiniciar app atual (leve)</string>
     <string name="gesture_action_restart_current_app_light_desc">Remover a tarefa atual e reabrir o app sem encerrar o processo (requer Shizuku ou root)</string>
+    <string name="gesture_action_restart_current_app_freeform">Reiniciar app atual em janela livre</string>
+    <string name="gesture_action_restart_current_app_freeform_desc">Forçar a parada do app em primeiro plano e reabri-lo em janela livre (requer Shizuku ou root)</string>
+    <string name="gesture_action_toggle_freewindow_current_app">Alternar tela cheia / janela livre</string>
+    <string name="gesture_action_toggle_freewindow_current_app_desc">Alternar o app atual entre tela cheia e janela livre (requer Shizuku ou root)</string>
     <string name="gesture_action_free_window_current_app">Abrir app atual em janela livre</string>
     <string name="gesture_action_click_passthrough">Toque atravessado</string>
     <string name="gesture_action_flashlight">Lanterna</string>

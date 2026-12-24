@@ -619,6 +619,14 @@ class ActionExecutor(
                 launchHelper.restartCurrentApp(settings, light = true)
                 true
             }
+            GestureAction.RestartCurrentAppFreeform -> {
+                launchHelper.restartCurrentApp(settings, light = false, freeform = true)
+                true
+            }
+            GestureAction.ToggleFreeWindowCurrentApp -> {
+                launchHelper.toggleFreeWindowCurrentApp(settings)
+                true
+            }
             is GestureAction.FreeWindowCurrentApp -> {
                 launchHelper.freeWindowForegroundApp(
                     settings,
