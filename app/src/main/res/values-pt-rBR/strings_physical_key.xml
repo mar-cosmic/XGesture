@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="physical_key_title">Assistente de teclas físicas</string>
+    <string name="physical_key_home_summary">Pressionar e segurar, toque duplo e combinações das teclas de liga/desliga e volume (Root / Shizuku, funciona com a tela desligada)</string>
+
+    
+    <string name="physical_key_tip">Lê diretamente os eventos de entrada subjacentes do Linux por canais privilegiados (Shizuku / Root).\nSuporta totalmente pressionar e segurar, toque duplo e combinações das teclas de liga/desliga e volume mesmo com a tela desligada.\nCliques simples normais são passados diretamente ao sistema sem atraso, preservando as funções nativas de liga/desliga e volume.</string>
+
+    
+    <string name="physical_key_enable_title">Ativar gestos com teclas físicas</string>
+    <string name="physical_key_enable_summary">Monitora eventos de baixo nível das teclas físicas e dispara ações personalizadas</string>
+    <string name="physical_key_status_title">Status</string>
+    <string name="physical_key_status_disabled">Desativado</string>
+    <string name="physical_key_status_running">Observando</string>
+    <string name="physical_key_status_stopped">Parado</string>
+    <string name="physical_key_status_channel_fallback">Canal privilegiado</string>
+    <string name="physical_key_status_channel_detail">Canal: %1$s · driver de baixo nível ouvindo</string>
+    <string name="physical_key_status_not_running">Não está em execução (%1$s). Toque para tentar novamente ou ver o diagnóstico.</string>
+
+    
+    <string name="physical_key_section_power">Tecla liga/desliga</string>
+    <string name="physical_key_section_volume">Teclas de volume</string>
+    <string name="physical_key_section_advanced">Avançado e sensibilidade</string>
+    <string name="physical_key_section_screen_off_actions">Ações com a tela desligada</string>
+    <string name="physical_key_follow_screen_on">Seguir a ação com a tela ligada</string>
+    <string name="physical_key_gesture_detail_title">Opções da tecla física · %1$s</string>
+    <string name="physical_key_screen_on_action">Ação com a tela ligada</string>
+    <string name="physical_key_screen_off_action">Ação com a tela desligada</string>
+    <string name="physical_key_action_unset">Não definido</string>
+    <string name="physical_key_screen_off_expand">Expandir ações com a tela desligada</string>
+    <string name="physical_key_screen_off_collapse">Recolher ações com a tela desligada</string>
+    <string name="physical_key_screen_off_configured">%1$d configuradas</string>
+
+    <string name="physical_key_gesture_power_single">Ligar/desligar: toque simples</string>
+    <string name="physical_key_gesture_power_long">Ligar/desligar: pressionar e segurar</string>
+    <string name="physical_key_gesture_power_double">Ligar/desligar: toque duplo</string>
+    <string name="physical_key_gesture_vol_up_single">Volume +: toque simples</string>
+    <string name="physical_key_gesture_vol_up_long">Volume +: pressionar e segurar</string>
+    <string name="physical_key_gesture_vol_up_double">Volume +: toque duplo</string>
+    <string name="physical_key_gesture_vol_down_single">Volume −: toque simples</string>
+    <string name="physical_key_gesture_vol_down_long">Volume −: pressionar e segurar</string>
+    <string name="physical_key_gesture_vol_down_double">Volume −: toque duplo</string>
+    <string name="physical_key_gesture_vol_both_press">Volume + e − combinados</string>
+
+    
+    <string name="physical_key_intercept_native_title">Interceptar eventos nativos de teclas</string>
+    <string name="physical_key_intercept_native_summary">Impede a resposta nativa do sistema (ex.: ocultar o painel de volume, suprimir o diálogo de liga/desliga) ao disparar gestos</string>
+    <string name="physical_key_screen_off_trigger_title">Permitir acionamento com a tela desligada</string>
+    <string name="physical_key_screen_off_trigger_summary">Responde a gestos com teclas físicas (ex.: pular música às cegas, alternar lanterna) mesmo com a tela desligada</string>
+    <string name="physical_key_media_priority_title">Trocar faixa de mídia ao segurar o volume</string>
+    <string name="physical_key_media_priority_summary">Quando há música ativa, segurar volume +/− pula/avança para a anterior (substitui a ação personalizada)</string>
+    <string name="physical_key_long_press_duration_title">Tempo de pressionar e segurar</string>
+    <string name="physical_key_double_tap_duration_title">Intervalo do toque duplo</string>
+    <string name="physical_key_diagnostics_title">Diagnóstico de dispositivo e privilégios</string>
+    <string name="physical_key_diagnostics_dialog_title">Diagnóstico de teclas físicas</string>
+    <string name="physical_key_diagnostics_summary">Veja os dispositivos de teclas físicas capturados e o status do processo privilegiado</string>
+    <string name="physical_key_diagnostics_driver_info">Informações do driver e do serviço</string>
+    <string name="physical_key_diagnostics_loading">Lendo diagnóstico, ou o serviço ainda não está conectado…</string>
+    <string name="physical_key_close">Fechar</string>
+    <string name="physical_key_refresh">Atualizar</string>
+
+    <string name="physical_key_hint">Dica: os serviços privilegiados se reconectam automaticamente e retomam a observação.\nCliques simples regulares passam imediatamente ao sistema.\nPara suprimir gestos com teclas físicas em apps específicos (ex.: câmera, jogos), configure escopos por app em Apps excluídos.</string>
+</resources>

@@ -1,0 +1,1203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- miuix-blur Manifest 声明 minSdk 33；应用保持 31，运行时用 isRuntimeShaderSupported 降级 -->
+    <uses-sdk tools:overrideLibrary="top.yukonga.miuix.kmp.blur" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- 「自动同步」动作：读写系统账号的自动同步总开关（普通权限，安装即得）。 -->
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- 闪念语音输入：overlay 在后台要拿麦克风，必须前台服务 + microphone 类型 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.READ_LOGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- 系统时钟的 SET_TIMER Activity 带 android:permission="com.android.alarm.permission.SET_ALARM"
+         （AOSP / HyperOS 同源）。缺这条时 startActivity 抛 SecurityException，系统倒计时永远调不起来。
+         普通权限，安装即授予，无运行时弹窗。 -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission
+        android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"
+        tools:ignore="HighSamplingRate" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 仅用于读 NFC 开关状态（开关本身走 Shizuku/Root 的 svc nfc）；普通权限，无运行时弹窗。 -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NOTIFICATION_POLICY"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission
+        android:name="android.permission.BIND_APPWIDGET"
+        tools:ignore="ProtectedPermissions" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <!-- 声明了 NFC 权限会被商店当成「必须有 NFC」，这里显式降为可选：无 NFC 机型照常可装。 -->
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.ASSIST" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VOICE_COMMAND" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VOICE_ASSIST" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND_MULTIPLE" />
+        </intent>
+        <!-- 「跳转翻译」要探测谁能接收取词文本（Android 11+ 的包可见性）。 -->
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.CREATE_SHORTCUT" />
+        </intent>
+        <intent>
+            <action android:name="android.appwidget.action.APPWIDGET_PICK" />
+        </intent>
+        <intent>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="moe.shizuku.manager" />
+        <package android:name="com.google.android.gms" />
+        <intent>
+            <action android:name="android.intent.action.REMOTE_COPY" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".SlideIndexApp"
+        tools:targetApi="33"
+        android:allowBackup="true"
+        android:enableOnBackInvokedCallback="true"
+        android:description="@string/xposed_module_description"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:localeConfig="@xml/locales_config"
+        android:theme="@style/Theme.SlideIndex">
+
+        <activity
+            android:name="com.slideindex.app.longshot.port.ui.EditActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_arm"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:launchMode="singleTop"
+            tools:targetApi="33"
+            android:theme="@style/Theme.SlideIndex.Icon.Arm"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="open"
+                    android:path="/notification-history"
+                    android:scheme="xgesture" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          动作链接：xgesture://open/action?type=<GestureActionType.name>[&payload=...]
+          必须独占这个 URI：MainActivity 一 onCreate 就 setContent 建整棵 UI，做不到“执行完不拉起界面”。
+          分流见 ActionLinkRoute：能执行就直接执行，不能执行才转发 MainActivity 打开动作页。
+        -->
+        <activity
+            android:name=".external.ActionLinkDispatchActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="open"
+                    android:path="/action"
+                    android:scheme="xgesture" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.slideindex.app.action.RUN_ACTION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 冰箱：仅通过手势 / Pin 快捷方式打开，不注册 LAUNCHER alias（避免 Flyme 假「卸载」图标） -->
+        <activity
+            android:name=".freezer.FreezerPanelActivity"
+            android:exported="true"
+            android:icon="@drawable/ic_freezer_launcher"
+            android:label="@string/freezer_shortcut_label"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.slideindex.app.freezer"
+            android:theme="@style/Theme.SlideIndex" />
+
+        <activity
+            android:name=".freezer.FreezerAppLaunchTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity="com.slideindex.app.freezer.launch"
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <!--
+          图标主题的桌面入口：每个主题一个真 Activity（继承 MainActivity 的空子类），各挂各的图标和 theme。
+          为什么不用 activity-alias —— 别名启动时系统解析到目标 Activity，用的是目标 Activity 的 theme，
+          别名上挂的 windowSplashScreenAnimatedIcon 不会被读，开屏就分不开。
+          这几个入口只负责「从桌面点开」，深链接仍然只挂在 MainActivity 上。
+        -->
+
+        <!-- 图标主题：青柠 -->
+        <activity
+            android:name=".MainActivityLime"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_lime"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Lime"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 图标主题：圆孔 -->
+        <activity
+            android:name=".MainActivityHole"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_hole"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Hole"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 旧版默认图标：短臂。保留用于升级时承接已选短臂的用户，切主题时会被 AppIconTheme 禁用。 -->
+        <activity
+            android:name=".MainActivityArm"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_arm"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Arm"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 图标主题：科技紫罗兰 -->
+        <activity
+            android:name=".MainActivityViolet"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_violet"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Violet"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 图标主题：深海湛蓝 -->
+        <activity
+            android:name=".MainActivityBlue"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_blue"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Blue"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 图标主题：极客青绿 -->
+        <activity
+            android:name=".MainActivityGreen"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_green"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Green"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 图标主题：Material 莫奈 -->
+        <activity
+            android:name=".MainActivityMonet"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_monet"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SlideIndex.Icon.Monet"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+<activity
+            android:name=".service.InputMethodPickerTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.LaunchTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <!--
+            vivo / OriginOS 小窗的启动壳。必须是**导出的、真正的系统分享目标**，并且独占一个任务：
+            系统的「小窗分享」只对这次分享的接收方生效，壳被开成小窗后立刻转发给目标应用。
+            - exported=true：拉起它的是系统分享流程（别的进程），非导出拉不起来，也不出现在分享目标里。
+            - singleInstance + clearTaskOnLaunch：小窗要对应一个独立任务，和调用方挤在一起不成立。
+            - 不能加 noHistory：一创建就销毁的话，小窗容器撑不到目标应用接手。
+            - 透明主题：这一帧不能被看见。
+        -->
+        <activity
+            android:name=".service.FreeWindowShareProxyActivity"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleInstance"
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".link.LinkDispatcherActivity"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="链接分发"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:taskAffinity=".trampoline"
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".link.BrowserSelectorActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:resizeableActivity="false"
+            android:taskAffinity=".browser_selector"
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".imageeditor.SlideIndexImageEditorActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.ImageEditor" />
+
+        <activity
+            android:name=".clipboardoverlay.ClipboardOverlayEditTextActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.ClipboardOverlay" />
+
+        <activity
+            android:name=".clipboardoverlay.ClipboardLinkOpenAllActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.CreateShortcutTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".activity.ShortcutImagePreviewActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".activity.ShortcutFileLaunchActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.CornerGestureSlotPickTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.RingLauncherSlotConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.QuickLauncherAddTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.SearchLibraryConfigTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".ui.actionconfig.ActionConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex" />
+
+        <activity
+            android:name=".service.ExpandPanelSlotEditActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex" />
+
+        <activity
+            android:name=".service.CloneLaunchTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.ShellCommandPanelTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.ShellCommandEditorTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".service.ShellCommandResultTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".service.WidgetBindTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name=".service.WidgetPickerTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.WidgetConfigureTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.PinImagePickerTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".widget.component.imagesearch.ImageSearchPickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/image_search_title"
+            android:taskAffinity=".image_search_picker"
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".service.GalleryImageEditTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.StashComposerImageTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.StashEditImageTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.IconLibraryPickerTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex" />
+
+        <activity
+            android:name=".service.IconPackPickerTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex" />
+
+        <activity
+            android:name=".service.ScreenCapturePermissionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.WebViewFileChooserTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".overlay.searchpanel.SearchPanelImagePickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <!--
+          「快捷菜单 → 识码解析 → 相机扫码」。
+          不透明主题（要显示相机预览），并在旋转时自行处理而不重建：重建会打断相机会话。
+        -->
+        <activity
+            android:name=".overlay.quickmenu.QuickMenuScanActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="" />
+
+        <!--
+          「快捷菜单 → 倒计时」的到点闹钟接收器：负责响铃通知 + 写计时历史。
+          专属 request code（7301）与提醒（4000 起）互不干扰，所以暂停/复位能精确撤销。
+        -->
+        <receiver
+            android:name=".overlay.quickmenu.QuickMenuTimerAlarmReceiver"
+            android:exported="false" />
+
+        <!-- 流转栏「保存」：临时保存的图片到点自动从相册删除。 -->
+        <receiver
+            android:name=".overlay.screenshot.SavedImageAutoDeleteReceiver"
+            android:exported="false" />
+
+
+        <!--
+          定时提醒到点：发一条通知（标题就是用户输入的提醒内容）。
+          与倒计时分开的 request code（7302），互不干扰。
+        -->
+        <receiver
+            android:name=".overlay.quickmenu.QuickMenuReminderAlarmReceiver"
+            android:exported="false" />
+
+        <activity
+            android:name=".overlay.searchpanel.ContactPermissionTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".overlay.searchpanel.FilePermissionTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".overlay.filebrowser.FileBrowserMediaPermissionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".overlay.filebrowser.FileBrowserMediaDeleteActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".overlay.searchpanel.CameraPermissionTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+<activity
+            android:name=".service.ToggleGestureTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.ToggleFloatBallTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <activity
+            android:name=".service.StashClipboardTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="open"
+                    android:path="/stash"
+                    android:scheme="xgesture" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="open"
+                    android:path="/clipboard"
+                    android:scheme="xgesture" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.slideindex.app.action.OPEN_STASH_PANEL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.slideindex.app.action.OPEN_CLIPBOARD_PANEL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".service.FileBrowserTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/file_browser_title"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="com.slideindex.app.action.OPEN_FILE_BROWSER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".service.SearchPanelTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="open"
+                    android:path="/search-panel"
+                    android:scheme="xgesture" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.slideindex.app.action.OPEN_SEARCH_PANEL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 分享 / 打开方式：外部交来的图片 → 取词面板（需无障碍 + OCR 模型 + 悬浮窗） -->
+        <activity
+            android:name=".service.ShareImageOcrTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_image_ocr_target_label"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <!-- 系统「打开方式」：相册/文件管理器里选 XGesture 取词。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- 分享图片到搜索面板：图片进面板后由面板决定用哪个图搜引擎 -->
+        <activity
+            android:name=".service.ShareImageSearchTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_image_search_target_label"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- 分享 / 打开方式：外部交来的图片 → 内置图片编辑器 -->
+        <activity
+            android:name=".service.ShareImageEditTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_image_edit_target_label"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <!-- 系统「打开方式」：相册/文件管理器里选 XGesture 图片编辑。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.GestureToggleTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_sidebar_tile"
+            android:label="@string/tile_gesture_switch"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.ShakeToggleTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_shake_tile"
+            android:label="@string/tile_shake_switch"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.CircleToSearchTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_sidebar_tile"
+            android:label="@string/gesture_action_circle_to_search"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="overlay_sidebar" />
+        </service>
+
+        <service
+            android:name=".service.HistoryFloatService"
+            android:enabled="true"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+
+        <service
+            android:name=".service.OverlayWatchdogJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
+            android:name=".service.ModuleGestureBridgeService"
+            android:exported="true"
+            tools:ignore="ExportedService" />
+
+        <service
+            android:name=".service.ScreenRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <service
+            android:name=".service.ScreenCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <service
+            android:name=".service.OcrModelDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".service.NativeEnginePackDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".service.EngineBootService"
+            android:exported="false"
+            android:stopWithTask="true" />
+
+        <service
+            android:name=".engine.EngineOcrService"
+            android:exported="false" />
+
+        <service
+            android:name=".service.MediaNotificationListener"
+            android:exported="true"
+            android:label="@string/media_notification_listener_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.SlideIndexAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <receiver
+            android:name=".receiver.OtpSmsBridgeReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.slideindex.app.action.OTP_SMS_CAPTURED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.OtpCodeCopyReceiver"
+            android:exported="false" />
+
+        <!-- 剪贴板链接胶囊：实时活动通知上的「进入选择 / 复制链接」按钮。 -->
+        <receiver
+            android:name=".receiver.ClipboardLinkCapsuleReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.ModuleHookBridgeReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.slideindex.app.xposed.action.CONFIG_SNAPSHOT_REQUEST" />
+                <action android:name="com.slideindex.app.xposed.action.MODULE_STATUS_RESPONSE" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+          按需初始化 WorkManager：SlideIndexApp 实现了 androidx.work.Configuration.Provider
+          （为了声明 JobScheduler 的编号范围，避免和自建的常驻巡检任务撞号），
+          因此必须移除 androidx.startup 默认的 WorkManagerInitializer，否则 WorkManager 会被初始化两次
+          （lint: RemoveWorkManagerInitializer）。
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <service
+            android:name=".clipboard.monitor.ClipboardMonitorForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="clipboard_monitor" />
+        </service>
+
+        <service
+            android:name=".clipboard.monitor.ClipboardMonitorUserService"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+
+        <service
+            android:name=".diagnostic.DiagnosticLogUserService"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+
+        <service
+            android:name=".shizuku.TaskManagerUserService"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+
+        <service
+            android:name=".update.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name=".receiver.PackageChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.PACKAGE_CHANGED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+<receiver
+            android:name=".receiver.NotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".remind.RemindAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".remind.RemindCancelReceiver"
+            android:exported="false" />
+
+        <!--
+          提醒补排：AlarmManager 的闹钟重启即丢，按 remind_pending 镜像重新排上。
+          数据源是 SharedPreferences，所以不需要 Hilt 就绪。
+        -->
+        <receiver
+            android:name=".remind.RemindBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.KeepScreenOnNotificationReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".stash.StashReminderReceiver"
+            android:exported="false" />
+
+        <!--
+          闪念提醒的补排入口：开机 / 应用更新 / 改系统时间或时区后，照着 StashReminderMirror
+          把未来的提醒重新排进 AlarmManager。数据源是 SharedPreferences，所以不需要 Hilt 就绪。
+        -->
+        <receiver
+            android:name=".stash.StashReminderBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".voice.StashVoicePermissionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SlideIndex.Transparent" />
+
+        <service
+            android:name=".voice.StashVoiceInputService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <receiver
+            android:name=".timeddnd.TempDndNotificationReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".remind.RemindAlarmService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <activity
+            android:name=".widget.component.HotNewsDetailActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <activity
+            android:name=".widget.component.carrier.CarrierLoginActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    </application>
+</manifest>

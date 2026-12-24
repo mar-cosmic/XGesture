@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="app_carousel_list_source_title">Fonte da lista</string>
+    <string name="app_carousel_list_source_recent">Tarefas recentes</string>
+    <string name="app_carousel_list_source_background">Tarefas em segundo plano</string>
+    <string name="app_carousel_list_source_recent_desc">Apps usados recentemente, até 8 cartões</string>
+    <string name="app_carousel_list_source_background_desc">Apenas tarefas do sistema em segundo plano; requer Shizuku ou root</string>
+    <string name="app_carousel_close_mode_title">Modo do botão fechar</string>
+    <string name="app_carousel_close_mode_desc">Ação ao soltar sobre “Fechar”</string>
+</resources>

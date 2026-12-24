@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlm_provider_dashscope_name">Alibaba Cloud DashScope</string>
+    <string name="vlm_provider_dashscope_desc">Qwen VL · Fast and cost-effective for formulas and charts</string>
+    <string name="vlm_provider_dashscope_hint">Get an API key (sk-…) from the DashScope console</string>
+    <string name="vlm_provider_zhipu_name">Zhipu GLM</string>
+    <string name="vlm_provider_zhipu_desc">GLM-4V · Strong Chinese understanding for long docs and complex formulas</string>
+    <string name="vlm_provider_zhipu_hint">Get an API key from the Zhipu Open Platform</string>
+    <string name="vlm_provider_siliconflow_name">SiliconFlow</string>
+    <string name="vlm_provider_siliconflow_desc">SiliconFlow · High-concurrency relay for open vision models</string>
+    <string name="vlm_provider_siliconflow_hint">Get an API key from the SiliconFlow platform</string>
+    <string name="vlm_provider_custom_name">Custom endpoint</string>
+    <string name="vlm_provider_custom_desc">Self-hosted OneAPI, reverse proxy, or OpenAI-compatible endpoint</string>
+    <string name="vlm_provider_custom_hint">Any standard OpenAI /chat/completions compatible endpoint</string>
+    <string name="vlm_provider_gemini_name">Gemini</string>
+    <string name="vlm_provider_gemini_desc">Google Gemini · Strong vision and a free tier, via the official OpenAI compatibility layer</string>
+    <string name="vlm_provider_gemini_hint">Get an API key from Google AI Studio</string>
+    <string name="vlm_provider_openai_name">OpenAI</string>
+    <string name="vlm_provider_openai_desc">GPT series · Versatile for both vision and translation, most mature ecosystem</string>
+    <string name="vlm_provider_openai_hint">Get an API key (sk-…) from the OpenAI platform</string>
+    <string name="vlm_provider_anthropic_name">Claude</string>
+    <string name="vlm_provider_anthropic_desc">Anthropic Claude · Top-tier recognition for long documents and complex formulas</string>
+    <string name="vlm_provider_anthropic_hint">Get an API key (sk-ant-…) from the Anthropic Console</string>
+    <string name="vlm_provider_deepseek_name">DeepSeek</string>
+    <string name="vlm_provider_deepseek_desc">DeepSeek · Low cost; deepseek-flash reads text straight from screenshots</string>
+    <string name="vlm_provider_deepseek_hint">Get an API key from the DeepSeek platform</string>
+    <string name="vlm_provider_groq_name">Groq</string>
+    <string name="vlm_provider_groq_desc">Groq · Extremely fast inference; qwen3.8-27b handles OCR and image recognition (not xAI’s Grok)</string>
+    <string name="vlm_provider_groq_hint">Get an API key (gsk_…) from the GroqCloud console</string>
+    <string name="vlm_provider_xai_name">Grok (xAI)</string>
+    <string name="vlm_provider_xai_desc">xAI Grok · Image understanding with strong reasoning (a different company from Groq)</string>
+    <string name="vlm_provider_xai_hint">Get an API key from the xAI console</string>
+
+    <string name="ocr_error_unknown_model">Unknown OCR model: %1$s</string>
+    <string name="ocr_error_model_not_installed">OCR model not installed</string>
+    <string name="ocr_error_native_engine_not_ready">OCR runtime not ready</string>
+    <string name="ocr_error_api_key_not_configured">API key not configured. Set it under OCR models → Cloud</string>
+    <string name="ocr_error_unsupported_engine">Unsupported OCR engine</string>
+    <string name="ocr_error_no_text_recognized">No text recognized</string>
+
+    <string name="vlm_error_cloud_http">Cloud recognition failed (HTTP %1$d): %2$s</string>
+    <string name="vlm_error_model_unavailable">Model unavailable (it may be retired). Change it in settings.</string>
+    <string name="vlm_error_cloud_empty">Cloud response invalid: no recognition result</string>
+    <string name="vlm_error_network">Network or API error: %1$s</string>
+    <string name="vlm_error_no_details">No details</string>
+    <string name="vlm_test_success">Connection successful! Authentication OK</string>
+    <string name="vlm_test_failed">Connection failed (HTTP %1$d): %2$s</string>
+    <string name="vlm_test_network_error">Network or URL error: %1$s</string>
+    <string name="vlm_error_api_key_empty">API key cannot be empty</string>
+    <string name="vlm_error_unknown">Unknown error</string>
+    <string name="vlm_user_recognition_prompt">Recognize all text and formulas in this image following the system formatting rules:</string>
+
+    <string name="ocr_error_paddle_not_initialized">PaddleOCR engine not initialized</string>
+
+    <string name="vlm_default_system_prompt">You are a professional OCR assistant for text and formulas. Extract content exactly as shown in the image, following these rules:\n\n1. Plain text and paragraphs:\n   - Output Chinese, ordinary English words, punctuation, and everyday numbers (indices, dates, times, amounts, IDs, etc.) as plain text. Never wrap them in $.\n   - Never wrap isolated letters, option labels (A, B, C or (1), (2)), or plain numbers in $.\n\n2. Math and science formulas:\n   - Use LaTeX only for real mathematical expressions (operators, fractions, roots, sums, calculus, Greek letters, or clear superscripts/subscripts).\n   - Inline math: single $ (e.g. $E = mc^2$).\n   - Display math: $$ (e.g. $$\\frac{a}{b}$$).\n   - Chinese inside a formula (subscripts, notes, etc.): wrap with \\text{...} in LaTeX.\n\n3. Output:\n   - Preserve original line breaks, paragraphs, and reading order.\n   - Output extraction only. No preamble, commentary, or outer Markdown code fences.</string>
+</resources>

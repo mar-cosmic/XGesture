@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="drag_drop_flow_title">Fluxo global de arrastar e soltar</string>
+
+    
+    <string name="drag_drop_flow_section_basic">Básico</string>
+    <string name="drag_drop_flow_enable_title">Ativar barra de fluxo</string>
+    <string name="drag_drop_flow_enable_summary">Pressione e arraste um texto ou imagem para abrir a barra de fluxo.</string>
+    <string name="drag_drop_flow_section_layout">Aparência e posição</string>
+    <string name="drag_drop_flow_position_title">Posição da barra de fluxo</string>
+    <string name="drag_drop_flow_position_summary">Escolha uma borda.</string>
+    <string name="drag_drop_flow_position_bottom">Borda inferior (padrão)</string>
+    <string name="drag_drop_flow_position_left">Borda esquerda, vertical</string>
+    <string name="drag_drop_flow_position_right">Borda direita, vertical</string>
+    <string name="drag_drop_flow_position_ring">Compasso em anel (centralizado)</string>
+    <string name="drag_drop_flow_position_auto">Automático (borda mais próxima)</string>
+    <string name="drag_drop_flow_auto_track">Acompanhamento dinâmico</string>
+    <string name="drag_drop_flow_transition_zone">Zona de transição</string>
+    <string name="drag_drop_flow_transition_zone_desc">Nenhuma barra é mostrada enquanto o dedo está entre duas bordas.</string>
+    <string name="drag_drop_flow_transition_ms">Tempo de transição</string>
+    <string name="drag_drop_flow_transition_ms_value">%1$d ms</string>
+    <string name="drag_drop_flow_auto_track_desc">Segue o dedo e troca para a barra mais próxima.</string>
+    <string name="drag_drop_flow_handle_length">Comprimento da alça</string>
+    <string name="drag_drop_flow_handle_offset">Deslocamento da alça</string>
+    <string name="drag_drop_flow_grid_columns">Itens por linha</string>
+    <string name="drag_drop_flow_max_columns">Máx. de colunas</string>
+    <string name="drag_drop_flow_grid_columns_vertical">Itens por coluna</string>
+    <string name="drag_drop_flow_expand_by_default">Expandir por padrão</string>
+    <string name="drag_drop_flow_expand_by_default_desc">Mostra a grade de várias linhas assim que a barra aparece.</string>
+    <string name="drag_drop_flow_grid_columns_value">%1$d</string>
+    <string name="drag_drop_flow_ring_plate_style">Base do anel</string>
+    <string name="drag_drop_flow_ring_count">Anéis</string>
+    <string name="drag_drop_flow_ring_count_value">%1$d anel(is)</string>
+    <string name="drag_drop_flow_ring1_capacity">Itens do anel interno</string>
+    <string name="drag_drop_flow_ring2_capacity">Itens do segundo anel</string>
+    <string name="drag_drop_flow_ring3_capacity">Itens do terceiro anel</string>
+    <string name="drag_drop_flow_ring_capacity_value">%1$d itens</string>
+    <string name="drag_drop_flow_show_labels">Mostrar rótulos de texto</string>
+    <string name="drag_drop_flow_item_animation">Animação de entrada dos itens</string>
+    <string name="drag_drop_flow_item_animation_desc">Desative para mostrar os itens instantaneamente, sem efeito de surgimento.</string>
+    <string name="drag_drop_flow_show_labels_desc">Desative para mostrar apenas ícones.</string>
+    <string name="drag_drop_flow_ring_plate_separate">Placas por ícone</string>
+    <string name="drag_drop_flow_ring_plate_unified">Um disco circular</string>
+    <string name="drag_drop_flow_ring_anchor_mode">Centro do anel</string>
+    <string name="drag_drop_flow_ring_anchor_center">Centro da tela</string>
+    <string name="drag_drop_flow_ring_anchor_follow">Seguir o toque</string>
+    <string name="drag_drop_flow_ring_offset_y">Deslocamento vertical</string>
+    <string name="drag_drop_flow_ring_spacing">Espaçamento dos anéis</string>
+    <string name="drag_drop_flow_ring_radius">Raio do compasso</string>
+    <string name="drag_drop_flow_ring_icon_size">Tamanho do ícone</string>
+    <string name="drag_drop_flow_haptic_title">Feedback tátil</string>
+    <string name="drag_drop_flow_haptic_summary">Uma vibração sutil em destinos, Cancelar ou Restaurar.</string>
+    <string name="drag_drop_flow_inline_actions_title">Mostrar ações integradas em linha</string>
+    <string name="drag_drop_flow_action_tint_title">Cor do ícone da ação</string>
+    <string name="drag_drop_flow_action_tint_theme">Seguir o tema</string>
+    <string name="drag_drop_flow_action_tint_multi">Colorido</string>
+    <string name="drag_drop_flow_action_tint_white">Branco</string>
+    <string name="drag_drop_flow_action_tint_gray">Cinza</string>
+    <string name="drag_drop_flow_action_tint_blue">Azul</string>
+    <string name="drag_drop_flow_action_tint_sky">Céu</string>
+    <string name="drag_drop_flow_action_tint_green">Verde</string>
+    <string name="drag_drop_flow_action_tint_orange">Laranja</string>
+    <string name="drag_drop_flow_action_tint_purple">Roxo</string>
+    <string name="drag_drop_flow_inline_actions_summary">Mostradas na barra em vez de dentro de Ações.</string>
+    <string name="drag_drop_flow_section_targets">Destinos do fluxo</string>
+    <string name="drag_drop_flow_text_engines_title">Mecanismos de busca de texto</string>
+    <string name="drag_drop_flow_text_engines_summary">A busca padrão, tradução e ações rápidas oferecidas ao arrastar texto.</string>
+    <string name="drag_drop_flow_image_engines_title">Mecanismos de busca de imagem</string>
+    <string name="drag_drop_flow_image_engines_summary">Busca reversa de imagem, compras e destinos de compartilhamento social oferecidos ao arrastar uma imagem.</string>
+    <string name="drag_drop_flow_file_engines_title">Mecanismos de compartilhamento de arquivos</string>
+    <string name="drag_drop_flow_file_engines_summary">Gerencie quais apps recebem áudio ou arquivos arrastados e em que ordem.</string>
+    <string name="drag_drop_flow_action_order_title">Ordem das ações integradas</string>
+    <string name="drag_drop_flow_action_save_image">Salvar imagem</string>
+    <string name="drag_drop_flow_action_edit_image">Editar imagem</string>
+    <string name="drag_drop_flow_guide">• Rolagem nas bordas: quando há muitos destinos na barra, arraste até uma borda para rolar suavemente.\n• Cancelar ou restaurar: solte em Cancelar para descartar este fluxo sem incomodar o app de origem; solte em Restaurar para manter tudo como estava.</string>
+
+    
+    <string name="drag_drop_flow_hub_status_bottom">Ativado — Pressione e arraste para abrir — Barra inferior</string>
+    <string name="drag_drop_flow_hub_status_left">Ativado — Pressione e arraste para abrir — Barra esquerda</string>
+    <string name="drag_drop_flow_hub_status_right">Ativado — Pressione e arraste para abrir — Barra direita</string>
+    <string name="drag_drop_flow_hub_status_ring">Ativado — Pressione e arraste para abrir — Compasso em anel</string>
+    <string name="drag_drop_flow_hub_status_off">Desativado — Pressione e arraste texto ou imagens para abrir a barra de fluxo</string>
+
+    
+    <string name="drag_drop_flow_trigger_hint">Pressione e arraste um texto ou imagem em um app compatível para abrir a barra de fluxo. Se o toque longo só abrir um menu, arrastar não é compatível.</string>
+    <string name="drag_drop_flow_enabled_toast">Ativado: pressione e arraste texto ou imagem em um app compatível para abrir a barra</string>
+    <string name="drag_drop_flow_demo_title">Experimente</string>
+    <string name="drag_drop_flow_demo_body">Pressione e segure o texto abaixo e arraste-o: a barra de fluxo deve deslizar a partir da borda da tela. Solte sobre um destino para enviar.</string>
+    <string name="drag_drop_flow_demo_sample">Pressione e segure aqui e arraste para a barra de fluxo</string>
+
+    
+    <string name="drag_drop_flow_restore">Restaurar</string>
+    <string name="drag_drop_flow_cancel">Cancelar</string>
+    <string name="drag_drop_flow_release_to_send">Solte para enviar</string>
+
+    
+    <string name="drag_drop_flow_hub">Ações</string>
+    <string name="drag_drop_flow_action_segment">Separar palavras</string>
+    <string name="drag_drop_flow_action_search">Pesquisar</string>
+    <string name="drag_drop_flow_action_pin">Fixar na tela</string>
+    <string name="drag_drop_flow_action_text_to_image">Converter em imagem</string>
+    <string name="drag_drop_flow_action_convert_to_text">Extrair texto</string>
+    <string name="drag_drop_flow_converting_to_text">Reconhecendo texto da imagem…</string>
+    <string name="drag_drop_flow_converting_to_image">Convertendo em imagem…</string>
+    <string name="drag_drop_flow_convert_failed">Falha na conversão</string>
+    <string name="drag_drop_flow_convert_empty">Nenhum texto reconhecido</string>
+
+    
+    <string name="drag_drop_flow_target_image_search">Buscar imagem</string>
+    <string name="drag_drop_flow_target_copy_image">Copiar imagem</string>
+    <string name="drag_drop_flow_target_share_image">Compartilhar imagem</string>
+    <string name="drag_drop_flow_target_share_file">Compartilhar arquivo</string>
+    <string name="drag_drop_flow_target_translate">Traduzir</string>
+    <string name="drag_drop_flow_target_copy_text">Copiar texto</string>
+    <string name="drag_drop_flow_target_share_text">Compartilhar texto</string>
+
+    
+    <string name="drag_drop_flow_toast_cancelled">Arrasto cancelado</string>
+    <string name="drag_drop_flow_toast_restored">Restaurado</string>
+    <string name="drag_drop_flow_toast_image_unreadable">Não foi possível ler a imagem arrastada</string>
+    <string name="drag_drop_flow_toast_file_unreadable">Não foi possível ler o arquivo arrastado</string>
+    <string name="drag_drop_flow_toast_launch_failed">Não foi possível abrir o app de destino</string>
+    <string name="drag_drop_flow_toast_target_missing">Esse destino não está mais na barra de fluxo</string>
+    <string name="drag_drop_flow_toast_text_copied">Texto copiado para a área de transferência</string>
+    <string name="drag_drop_flow_toast_text_unreadable">Não foi possível ler o texto arrastado</string>
+    <string name="drag_drop_flow_toast_share_failed">Falha no compartilhamento</string>
+    <string name="drag_drop_flow_toast_pinned">Fixado na tela</string>
+    <string name="drag_drop_flow_toast_no_text">Nenhum texto reconhecido na imagem</string>
+    <string name="drag_drop_flow_toast_ocr_unavailable">Nenhum mecanismo de OCR disponível</string>
+    <string name="drag_drop_flow_toast_image_generated">Imagem gerada e compartilhamento aberto</string>
+    <string name="drag_drop_flow_toast_image_generate_failed">Falha ao converter texto em imagem</string>
+    <string name="drag_drop_flow_toast_converted_to_text">Convertido em texto</string>
+    <string name="drag_drop_flow_toast_converted_to_image">Convertido em imagem</string>
+
+    
+    <string name="drag_drop_flow_section_global_press">Arrasto global com toque longo (Shizuku / Root)</string>
+    <string name="drag_drop_flow_global_press_title">Ativar arrasto global com toque longo</string>
+    <string name="drag_drop_flow_global_press_summary">Monitora o toque global pelo Shizuku, interrompe o app de origem ao segurar, captura o texto e abre a barra de fluxo</string>
+    <string name="drag_drop_flow_global_press_timeout_title">Duração do toque longo</string>
+    <string name="drag_drop_flow_global_press_timeout_summary">Duração necessária para travar o gesto de arrastar (atual: %1$d ms)</string>
+    <string name="drag_drop_flow_global_press_vibrate_title">Feedback tátil ao travar</string>
+    <string name="drag_drop_flow_global_press_vibrate_summary">Vibração sutil quando o gesto é travado</string>
+    <string name="drag_drop_flow_global_press_immediate_title">Acionar imediatamente ao segurar</string>
+    <string name="drag_drop_flow_global_press_immediate_summary">Inicia direto o reconhecimento e abre a barra de fluxo ao atingir o tempo de espera, sem exigir movimento do dedo</string>
+    <string name="drag_drop_flow_global_press_early_text_title">Pré-carregar texto do toque longo</string>
+    <string name="drag_drop_flow_global_press_early_text_summary">Pré-carrega o texto ao segurar para reduzir a perda de foco da janela por menus de contexto</string>
+    <string name="drag_drop_flow_global_press_whitelist_title">Apps permitidos</string>
+    <string name="drag_drop_flow_global_press_whitelist_all">Todos os apps (sem restrição)</string>
+    <string name="drag_drop_flow_global_press_whitelist_summary">%1$d apps ativados</string>
+    <string name="drag_drop_flow_global_press_need_shizuku">O arrasto global com toque longo requer permissão do Shizuku ou Root</string>
+    <string name="file_share_engine_add_target">Adicionar destino de compartilhamento</string>
+</resources>

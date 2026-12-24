@@ -1,0 +1,85 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+**/build/
+.kotlin/
+/captures
+.externalNativeBuild
+.cxx
+
+# --- 编译与产物过滤 ---
+*.apk
+*.ap_
+*.aab
+.apk-analysis/
+.apk_analysis/
+
+# --- IDE与本地临时任务 ---
+.vscode/
+.cursor/
+.tasks/
+.tmp/
+build-hilt.log
+test-regex.kts
+lint-baseline-out.txt
+.uploads/
+
+# --- 临时克隆 ---
+.paddle-ocr-tmp/
+
+# --- JVM 崩溃与回放日志 ---
+hs_err_pid*.log
+replay_pid*.log
+
+# --- 签名密钥（切勿提交） ---
+keystore.properties
+*.jks
+*.keystore
+
+# --- 本地临时目录 ---
+_lsposed_log/
+.apk-rev-base7/
+.tools/
+/tools/
+.tmp_gevo_apk8/
+.tmp_ai_clipboard/
+.tmp_aosp_clipboard/
+
+# --- 本地分析 / 构建日志 ---
+androguard.db
+androguard.db-*
+build_java_*.txt
+# 本地临时调试脚本（根目录 scratch，不入库）
+/check2_tmp.py
+/*_tmp.py
+
+# --- 本地草稿（不入库） ---
+# 统一用通配规则：这类本地文档只留本地，避免以后被顺手提交。
+docs/floatwidget-search-panel-reverse.md
+docs/*-reverse.md
+docs/*-analysis.md
+docs/macro-port-plan.md
+
+# --- Lint 临时报告 ---
+.lint-report-extract/
+.lint-report-tmp/
+
+# --- 发版本地临时文件 ---
+release-apk/
+release-apk-diag/
+release-notes-*.md
+
+# --- 构建时复制进 APK 的引擎 zip（勿提交） ---
+app/src/main/assets/bundled-native-engine/*.zip
+
+# --- Python 字节码缓存（scripts/ 下多个 py 工具） ---
+__pycache__/
+*.pyc
+.ohc_apk/
+.ohc_decompiled/
+.ohc_jadx.log
+PowerShell 7.6.6/
+null/

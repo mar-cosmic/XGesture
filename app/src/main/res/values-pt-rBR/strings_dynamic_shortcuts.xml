@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="dynamic_shortcuts_home_label">Assistente de atalhos do XGesture</string>
+    <string name="dynamic_shortcuts_title">Importar atalhos dinâmicos</string>
+    <string name="dynamic_shortcuts_permission_card_title">Permissão de tela inicial padrão</string>
+    <string name="dynamic_shortcuts_permission_needed_desc">Limitação do sistema Android: só o app de tela inicial padrão pode descobrir atalhos dinâmicos publicados por outros apps (como escanear/pagar no WeChat). Defina temporariamente o XGesture como tela inicial padrão, fixe os atalhos desejados e depois restaure seu lançador original.</string>
+    <string name="dynamic_shortcuts_permission_granted_desc">Permissão de tela inicial ativa! Toque em \"Escanear atalhos dinâmicos\" abaixo para descobri-los. Depois de fixados, o XGesture mantém a permissão para iniciá-los mesmo após restaurar sua tela inicial padrão.</string>
+    <string name="dynamic_shortcuts_grant_home">Definir como tela inicial temporária</string>
+    <string name="dynamic_shortcuts_restore_home">Restaurar tela inicial padrão</string>
+    <string name="dynamic_shortcuts_scan">Escanear atalhos dinâmicos</string>
+    <string name="dynamic_shortcuts_scanning">Escaneando atalhos dinâmicos do sistema…</string>
+    <string name="dynamic_shortcuts_import_selected">Importar e fixar selecionados (%1$d)</string>
+    <string name="dynamic_shortcuts_import_success">%1$d atalhos fixados e importados com sucesso</string>
+    <string name="dynamic_shortcuts_no_selection">Selecione pelo menos um atalho</string>
+    <string name="dynamic_shortcuts_empty">Nenhum atalho dinâmico encontrado</string>
+    <string name="dynamic_shortcuts_already_imported">Importado</string>
+    <string name="dynamic_shortcuts_home_unavailable">Não foi possível abrir as configurações de tela inicial do sistema</string>
+    <string name="activity_shortcut_add_from_dynamic">Importar atalhos dinâmicos</string>
+    <string name="activity_shortcut_add_from_dynamic_sub">Defina temporariamente como tela inicial para descobrir atalhos do WeChat/Alipay</string>
+    <string name="shortcut_test_mode_static">Estático</string>
+    <string name="shortcut_test_mode_privilege">Privilegiado</string>
+    <string name="shortcut_test_mode_dynamic">Fixado na tela inicial</string>
+    <string name="shortcut_test_save_to_direct">Salvar em Diretos</string>
+    <string name="shortcut_test_save_success">Salvo nos atalhos diretos</string>
+    <string name="shortcut_test_already_saved">Já existe nos atalhos diretos</string>
+    <string name="shortcut_test_dynamic_tip">Obtenha a função de tela inicial para descobrir atalhos dinâmicos. Depois de salvos em Diretos, eles ficam fixados permanentemente e podem ser iniciados mesmo após restaurar seu lançador.</string>
+</resources>

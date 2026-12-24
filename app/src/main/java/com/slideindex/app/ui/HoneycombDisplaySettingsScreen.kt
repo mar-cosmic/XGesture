@@ -1,0 +1,335 @@
+package com.slideindex.app.ui
+
+import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.slideindex.app.R
+import com.slideindex.app.gesture.SelectedHintMetrics
+import com.slideindex.app.overlay.layout.PanelIconShape
+import com.slideindex.app.settings.HoneycombDisplaySettings
+import com.slideindex.app.ui.miuix.groupedCardItems
+import com.slideindex.app.ui.settings.components.SETTINGS_SLIDER_PERCENT_KEY_POINTS_100
+import com.slideindex.app.ui.settings.components.SettingDropdownRow
+import com.slideindex.app.ui.settings.components.SettingsScreenScaffold
+import com.slideindex.app.ui.settings.components.settingsCardScopeItem
+import com.slideindex.app.ui.settings.components.settingsLazySmallTitle
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun HoneycombDisplaySettingsScreen(
+    display: HoneycombDisplaySettings,
+    onBack: () -> Unit,
+    onDisplayChange: (HoneycombDisplaySettings) -> Unit
+) {
+    val context = LocalContext.current
+    var localDisplay by remember { mutableStateOf(display) }
+    LaunchedEffect(display) { localDisplay = display }
+    fun updateDisplay(next: HoneycombDisplaySettings) {
+        localDisplay = next
+        onDisplayChange(next)
+    }
+
+    val positionSectionTitle = stringResource(R.string.honeycomb_display_section_position)
+    val layoutSectionTitle = stringResource(R.string.honeycomb_display_section_layout)
+    val animationSectionTitle = stringResource(R.string.honeycomb_display_section_animation)
+    val speedLabels = listOf(
+        stringResource(R.string.honeycomb_speed_very_fast),
+        stringResource(R.string.honeycomb_speed_fast),
+        stringResource(R.string.honeycomb_speed_normal),
+        stringResource(R.string.honeycomb_speed_soft),
+        stringResource(R.string.honeycomb_speed_slow)
+    )
+    val inertiaLabels = listOf(
+        stringResource(R.string.honeycomb_inertia_low),
+        stringResource(R.string.honeycomb_inertia_medium),
+        stringResource(R.string.honeycomb_inertia_high)
+    )
+
+    SettingsScreenScaffold(
+        title = stringResource(R.string.honeycomb_display_settings_entry),
+        pageHint = stringResource(R.string.honeycomb_display_settings_entry_desc),
+        onBack = onBack
+    ) {
+        groupedCardItems(
+            keyPrefix = "honeycomb-mode",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("empty-tap-close") {
+                        SettingToggleRow(
+                            icon = { label -> SymbolsIcon("TouchApp", contentDescription = label) },
+                            title = stringResource(R.string.honeycomb_empty_tap_close),
+                            subtitle = stringResource(R.string.honeycomb_empty_tap_close_desc),
+                            checked = localDisplay.emptyTapClose,
+                            onCheckedChange = { updateDisplay(localDisplay.copy(emptyTapClose = it)) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("show-selected-name") {
+                        SettingToggleRow(
+                            icon = { label -> SymbolsIcon("Tune", contentDescription = label) },
+                            title = stringResource(R.string.honeycomb_show_selected_name),
+                            subtitle = stringResource(R.string.honeycomb_show_selected_name_desc),
+                            checked = localDisplay.showSelectedName,
+                            onCheckedChange = { updateDisplay(localDisplay.copy(showSelectedName = it)) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("selected-hint-icon-size") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_selected_hint_icon_size),
+                            value = localDisplay.selectedHintIconSizeDp.toFloat(),
+                            valueRange = SelectedHintMetrics.MIN_ICON_SIZE_DP.toFloat()..
+                                SelectedHintMetrics.MAX_ICON_SIZE_DP.toFloat(),
+                            steps = SelectedHintMetrics.MAX_ICON_SIZE_DP - SelectedHintMetrics.MIN_ICON_SIZE_DP - 1,
+                            enabled = localDisplay.showSelectedName,
+                            label = stringResource(
+                                R.string.selected_hint_icon_size_value,
+                                localDisplay.selectedHintIconSizeDp
+                            ),
+                            onValueChange = {
+                                updateDisplay(localDisplay.copy(selectedHintIconSizeDp = it.roundToInt()))
+                            }
+                        )
+                    }
+                )
+            }
+        )
+        settingsLazySmallTitle(
+            key = "section-position",
+            title = positionSectionTitle
+        )
+        groupedCardItems(
+            keyPrefix = "honeycomb-position",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("follow-finger") {
+                        SettingToggleRow(
+                            icon = { label -> SymbolsIcon("TouchApp", contentDescription = label) },
+                            title = stringResource(R.string.honeycomb_follow_finger),
+                            subtitle = stringResource(R.string.honeycomb_follow_finger_desc),
+                            checked = localDisplay.followFinger,
+                            onCheckedChange = { updateDisplay(localDisplay.copy(followFinger = it)) }
+                        )
+                    }
+                )
+                if (!localDisplay.followFinger) {
+                    add(
+                        settingsCardScopeItem("fixed-x") {
+                            SettingsSliderRow(
+                                title = stringResource(R.string.honeycomb_fixed_x),
+                                value = localDisplay.fixedXPercent.toFloat(),
+                                valueRange = 0f..100f,
+                                enabled = true,
+                                label = stringResource(
+                                    R.string.floating_pointer_percent_value,
+                                    localDisplay.fixedXPercent
+                                ),
+                                keyPoints = SETTINGS_SLIDER_PERCENT_KEY_POINTS_100,
+                                onValueChange = {
+                                    updateDisplay(localDisplay.copy(fixedXPercent = it.roundToInt()))
+                                }
+                            )
+                        }
+                    )
+                    add(
+                        settingsCardScopeItem("fixed-y") {
+                            SettingsSliderRow(
+                                title = stringResource(R.string.honeycomb_fixed_y),
+                                value = localDisplay.fixedYPercent.toFloat(),
+                                valueRange = 0f..100f,
+                                enabled = true,
+                                label = stringResource(
+                                    R.string.floating_pointer_percent_value,
+                                    localDisplay.fixedYPercent
+                                ),
+                                keyPoints = SETTINGS_SLIDER_PERCENT_KEY_POINTS_100,
+                                onValueChange = {
+                                    updateDisplay(localDisplay.copy(fixedYPercent = it.roundToInt()))
+                                }
+                            )
+                        }
+                    )
+                }
+            }
+        )
+        settingsLazySmallTitle(
+            key = "section-layout",
+            title = layoutSectionTitle
+        )
+        groupedCardItems(
+            keyPrefix = "honeycomb-layout",
+            items = buildList {
+                val panelShapes = listOf(
+                    PanelIconShape.FOLLOW_GLOBAL,
+                    PanelIconShape.SQUIRCLE,
+                    PanelIconShape.CIRCLE,
+                    PanelIconShape.ROUNDED_RECT,
+                    PanelIconShape.ORIGINAL,
+                )
+                add(
+                    settingsCardScopeItem("icon-shape") {
+                        SettingDropdownRow(
+                            title = stringResource(R.string.quick_launcher_icon_shape_section),
+                            items = listOf(
+                                stringResource(R.string.icon_shape_follow_global),
+                                stringResource(R.string.fv_icon_shape_squircle),
+                                stringResource(R.string.fv_icon_shape_circle),
+                                stringResource(R.string.fv_icon_shape_rounded_rect),
+                                stringResource(R.string.fv_icon_shape_original),
+                            ),
+                            selectedIndex = panelShapes.indexOf(localDisplay.iconShape).coerceAtLeast(0),
+                            onSelectedIndexChange = { index ->
+                                updateDisplay(localDisplay.copy(iconShape = panelShapes[index]))
+                            }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("icon-size") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_icon_size),
+                            value = localDisplay.iconSizeDp.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_ICON_SIZE_DP.toFloat()..
+                                HoneycombDisplaySettings.MAX_ICON_SIZE_DP.toFloat(),
+                            steps = 16,
+                            enabled = true,
+                            label = stringResource(R.string.corner_gesture_zone_dp_value, localDisplay.iconSizeDp),
+                            onValueChange = { updateDisplay(localDisplay.copy(iconSizeDp = it.roundToInt())) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("spacing") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_spacing),
+                            value = localDisplay.spacingDp.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_SPACING_DP.toFloat()..
+                                HoneycombDisplaySettings.MAX_SPACING_DP.toFloat(),
+                            steps = 24,
+                            enabled = true,
+                            label = stringResource(R.string.corner_gesture_zone_dp_value, localDisplay.spacingDp),
+                            onValueChange = { updateDisplay(localDisplay.copy(spacingDp = it.roundToInt())) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("disc-size") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_disc_size),
+                            value = localDisplay.discSizePercent.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_DISC_SIZE_PERCENT.toFloat()..
+                                HoneycombDisplaySettings.MAX_DISC_SIZE_PERCENT.toFloat(),
+                            steps = 10,
+                            enabled = true,
+                            label = stringResource(
+                                R.string.floating_pointer_percent_value,
+                                localDisplay.discSizePercent
+                            ),
+                            onValueChange = { updateDisplay(localDisplay.copy(discSizePercent = it.roundToInt())) }
+                        )
+                    }
+                )
+            }
+        )
+        settingsLazySmallTitle(
+            key = "section-animation",
+            title = animationSectionTitle
+        )
+        groupedCardItems(
+            keyPrefix = "honeycomb-animation",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("animation-speed") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_animation_speed),
+                            value = localDisplay.animationSpeed.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_ANIMATION_SPEED.toFloat()..
+                                HoneycombDisplaySettings.MAX_ANIMATION_SPEED.toFloat(),
+                            steps = 4,
+                            enabled = true,
+                            label = speedLabels[localDisplay.animationSpeed.coerceIn(0, speedLabels.lastIndex)],
+                            onValueChange = { updateDisplay(localDisplay.copy(animationSpeed = it.roundToInt())) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("inertia") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_inertia),
+                            value = localDisplay.inertia.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_INERTIA.toFloat()..
+                                HoneycombDisplaySettings.MAX_INERTIA.toFloat(),
+                            steps = 2,
+                            enabled = true,
+                            label = inertiaLabels[localDisplay.inertia.coerceIn(0, inertiaLabels.lastIndex)],
+                            onValueChange = { updateDisplay(localDisplay.copy(inertia = it.roundToInt())) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("center-scale") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_center_scale),
+                            value = localDisplay.centerScale.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_CENTER_SCALE.toFloat()..
+                                HoneycombDisplaySettings.MAX_CENTER_SCALE.toFloat(),
+                            steps = 11,
+                            enabled = true,
+                            label = stringResource(
+                                R.string.floating_pointer_percent_value,
+                                localDisplay.centerScale
+                            ),
+                            onValueChange = { updateDisplay(localDisplay.copy(centerScale = it.roundToInt())) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("edge-scale") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_edge_scale),
+                            value = localDisplay.edgeScale.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_EDGE_SCALE.toFloat()..
+                                HoneycombDisplaySettings.MAX_EDGE_SCALE.toFloat(),
+                            steps = 10,
+                            enabled = true,
+                            label = stringResource(
+                                R.string.floating_pointer_percent_value,
+                                localDisplay.edgeScale
+                            ),
+                            onValueChange = { updateDisplay(localDisplay.copy(edgeScale = it.roundToInt())) }
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("selection-scale") {
+                        SettingsSliderRow(
+                            title = stringResource(R.string.honeycomb_selection_scale),
+                            value = localDisplay.selectionScale.toFloat(),
+                            valueRange = HoneycombDisplaySettings.MIN_SELECTION_SCALE.toFloat()..
+                                HoneycombDisplaySettings.MAX_SELECTION_SCALE.toFloat(),
+                            steps = 11,
+                            enabled = true,
+                            label = stringResource(
+                                R.string.floating_pointer_percent_value,
+                                localDisplay.selectionScale
+                            ),
+                            onValueChange = { updateDisplay(localDisplay.copy(selectionScale = it.roundToInt())) }
+                        )
+                    }
+                )
+            }
+        )
+    }
+}

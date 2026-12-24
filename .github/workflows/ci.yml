@@ -1,0 +1,263 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - '**.md'
+      - 'update.json'
+  pull_request:
+    branches: [main, master]
+    paths-ignore:
+      - '**.md'
+      - 'update.json'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
+    name: Static Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.7"
+
+      - name: Check dialog exit composition
+        run: python scripts/check-dialog-exit.py
+
+      # 卡片体系（AGENTS 第 5 节）过去只写在文档里，靠人肉 review；脚本存在但没接 CI。
+      # check-cards 扫全树，存量白名单在脚本内维护，新增裸 Card 会直接红。
+      - name: Check card usage rules
+        run: python scripts/check-cards.py
+
+      # 运行时钩子台账（AGENTS 4.4）：槽位只许减不许增。没有这条门锁时，
+      # 新功能顺手加一个 @Volatile 槽位不会被任何人拦下。
+      - name: Check runtime hook budget
+        run: python scripts/check-runtime-hooks.py
+
+      # 这条以前是假门锁：无参数运行时脚本走 `git status --porcelain`，CI 干净检出恒为
+      # 0 个文件，于是每天都打印"通过"却一个文件没扫（2026-12 审计发现时说它是全绿 job 里
+      # 唯一"永远通过"的一条，全树实扫当时有 22 处存量命中）。
+      # 现在改成全树 + 基线：存量钉在 scripts/ui-patterns-baseline.txt，新增命中直接红。
+      - name: Check UI patterns
+        run: python scripts/check-ui-patterns.py --all --baseline scripts/ui-patterns-baseline.txt --strict
+
+      # 两份第三方许可正文必须逐行一致（0.2 秒）。
+      - name: Check third-party notices consistency
+        run: python scripts/check-notices-sync.py
+
+      # 依赖审计文档是手写的：版本号/compileSdk/模块清单一旦和 gradle 脱节，
+      # 编译不会报错，但"要不要升级、有没有漏洞版本"的结论会建立在假数据上。
+      - name: Check dependency audit doc drift
+        run: python scripts/check-docs-drift.py
+
+      # material3 Text 读的是 material3 的 LocalContentColor，miuix 容器下发的是另一套：
+      # 不传 color 会静默变黑字，编译不报。2026-12 修正规则（material3 自己的容器算继承、
+      # 嵌套取最内层）并补完 15 处显式 color 之后，这里用 --max-warn 0 锁死。
+      - name: Check material3 text color inside miuix containers
+        run: python scripts/check-material-text-color.py --max-warn 0
+
+  build-release:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
+    name: Build (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: full
+            task: assembleFullRelease
+            debug_task: assembleFullDebug
+            artifact: release-apk-full
+            apk_path: app/build/outputs/apk/full/release/*.apk
+            debug_artifact: debug-apk-full
+            debug_apk_path: app/build/outputs/apk/full/debug/*.apk
+          - variant: lite
+            task: assembleLiteRelease
+            debug_task: assembleLiteDebug
+            artifact: release-apk-lite
+            apk_path: app/build/outputs/apk/lite/release/*.apk
+            debug_artifact: debug-apk-lite
+            debug_apk_path: app/build/outputs/apk/lite/debug/*.apk
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Setup Keystore & Build
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            mkdir -p app/keystore
+            echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > app/keystore/release.jks
+
+            cat > keystore.properties <<EOF
+          storeFile=app/keystore/release.jks
+          storePassword=${RELEASE_STORE_PASSWORD}
+          keyAlias=${RELEASE_KEY_ALIAS:-slideindex}
+          keyPassword=${RELEASE_KEY_PASSWORD}
+          EOF
+
+            echo "SIGN_RELEASE=true" >> "$GITHUB_ENV"
+            ./gradlew ${{ matrix.task }} --build-cache
+          else
+            if [ "${{ github.event_name }}" = "push" ]; then
+              echo "Release signing secrets not configured; building debug variant."
+            fi
+            echo "SIGN_RELEASE=false" >> "$GITHUB_ENV"
+            ./gradlew ${{ matrix.debug_task }} --build-cache
+          fi
+
+      - name: Verify release APK
+        if: env.SIGN_RELEASE == 'true'
+        run: bash scripts/verify-release-apk.sh ${{ matrix.variant }}
+
+      - name: Upload release APK
+        if: env.SIGN_RELEASE == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.apk_path }}
+          if-no-files-found: error
+
+      - name: Upload debug APK
+        if: env.SIGN_RELEASE != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.debug_artifact }}
+          path: ${{ matrix.debug_apk_path }}
+          if-no-files-found: error
+
+  unit-tests:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # 根工程的自定义聚合任务：:app 只跑 fullDebug，其余模块各跑 debug 单测。
+      # 不用 `./gradlew test`——AGP 会为 app 的 8 个变体各跑一遍同一套用例。
+      - name: Run unit tests
+        run: ./gradlew unitTests --build-cache --continue
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-reports
+          path: |
+            **/build/reports/tests/**
+            **/build/test-results/**
+          if-no-files-found: ignore
+
+  translations:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
+    name: Translation Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.7"
+
+      # No Gradle here on purpose: `lint` cannot cover this, because
+      # app/build.gradle.kts disables MissingTranslation / ExtraTranslation.
+      - name: Check locale completeness & values structure
+        run: python scripts/check-translations.py
+
+      # 守卫脚本自己也要有测试：占位符规则里「位置参数 / 裸 %d / %% / translatable=false」
+      # 这几条只要写错一处，要么漏掉真实崩溃，要么把合法译文报成错误。
+      - name: Run guard script tests
+        run: python -m unittest discover -s scripts/tests -v
+
+      # lint's HardcodedText only inspects XML layouts, and check-translations.py only sees
+      # resources that exist: a Compose literal that never became a resource was invisible to
+      # both. The baseline freezes the pre-existing ones; a new one fails on every run until it
+      # is extracted, and fixing one without dropping its baseline entry also fails. Scanning
+      # the whole tree (instead of a push diff) keeps an unfixed hit red on subsequent pushes.
+      - name: Check hardcoded Chinese against baseline
+        run: python scripts/check-hardcoded-strings.py --all --baseline scripts/hardcoded-strings-baseline.txt
+
+      # The settings search index is a hand-written table. A page that is registered but has
+      # no rows still opens from search, yet every setting on it is unsearchable — that cannot
+      # fail compilation, so it needs this explicit gate.
+      - name: Check settings search index coverage
+        run: python scripts/check-settings-search-index.py
+
+      # 备份登记：源码里新开一个 prefs / DataStore / 目录却没登记，不会编译失败，
+      # 只会让用户恢复备份后少几项设置（2026-12 漏了 3 个）。
+      - name: Check settings backup storage coverage
+        run: python scripts/check-backup-coverage.py
+
+  lint:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
+    name: Lint Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Lint
+        run: ./gradlew lintLiteDebug --build-cache
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-liteDebug.html
+          if-no-files-found: ignore

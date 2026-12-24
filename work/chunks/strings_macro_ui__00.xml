@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="macro_entry_title">Macros de gestos</string>
+    <string name="macro_entry_desc">Grave uma sequência de toques e deslizes em outro app e reproduza-a com um único gesto.</string>
+
+    
+    <string name="macro_list_title">Macros de gestos</string>
+    <string name="macro_list_hint">Uma macro é um script de toques, deslizes e esperas que roda dentro do app de destino. Toque em uma linha para editá-la, pressione e segure para excluí-la.</string>
+    <string name="macro_search_hint">Pesquisar macros…</string>
+    <string name="macro_list_empty">Nenhuma macro ainda</string>
+    <string name="macro_list_no_match">Nenhuma macro corresponde a esta pesquisa</string>
+    <string name="macro_create">Nova macro</string>
+    <string name="macro_row_summary">%1$s - %2$d ações</string>
+
+    
+    <string name="macro_delete_title">Excluir macro</string>
+    <string name="macro_delete_message">Excluir "%1$s"? Isso não pode ser desfeito.</string>
+    <string name="macro_delete_confirm">Excluir</string>
+
+    
+    <string name="macro_editor_title">Editar macro</string>
+    <string name="macro_section_basic">Básico</string>
+    <string name="macro_section_record">Gravação</string>
+    <string name="macro_name_label">Nome da macro</string>
+    <string name="macro_target_label">App de destino</string>
+    <string name="macro_step_key">Tecla pressionada</string>
+    <string name="macro_key_step_back">Voltar</string>
+    <string name="macro_key_step_home">Início</string>
+    <string name="macro_key_step_recents">Recentes</string>
+    <string name="macro_scope_global_title">Macro global (começa onde você está)</string>
+    <string name="macro_scope_global_desc">Nenhum app é aberto; a reprodução começa na tela atual. Adicione passos Voltar/Início/Recentes durante a gravação para navegar entre apps.</string>
+    <string name="macro_target_none">Não selecionado</string>
+    <string name="macro_target_none_optional">Não selecionado (começa da tela atual)</string>
+    <string name="macro_target_value">%1$s · %2$s</string>
+    <string name="macro_start_recording">Iniciar gravação</string>
+    <string name="macro_recording">Gravando</string>
+    <string name="macro_start_recording_desc">Abre primeiro o app de destino se selecionado; caso contrário, começa da tela atual.</string>
+    <string name="macro_save">Salvar</string>
+    <string name="macro_help_idle">Toque em Iniciar gravação: se você escolheu um app de destino, ele abre primeiro; caso contrário, a gravação começa aqui mesmo. Toque em Salvar na barra flutuante ao terminar.</string>
+    <string name="macro_help_recording">Gravando: opere em qualquer tela; toque em Salvar na barra flutuante ao terminar.</string>
+    <string name="macro_error_name_required">Digite um nome para a macro</string>
+
+    
+    <string name="macro_target_pick_title">App de destino</string>
+    <string name="macro_target_pick_subtitle">Somente apps que podem ser abertos da tela inicial são listados.</string>
+    <string name="macro_target_empty">Nenhum app que pode ser aberto encontrado</string>
+    <string name="macro_target_selected">Selecionado · %1$s</string>
+    <string name="macro_target_pick_none">Nenhum app</string>
+    <string name="macro_target_pick_none_desc">A gravação e a reprodução começam da tela atual</string>
+
+    
+    <string name="macro_recording_unavailable">A gravação ainda não está disponível nesta versão</string>
+    <string name="macro_recording_start_failed">Não foi possível iniciar a gravação</string>
+    <string name="macro_recording_saved">Gravação salva: %1$d passos</string>
+    <string name="macro_recording_empty">Nenhum passo foi gravado</string>
+</resources>

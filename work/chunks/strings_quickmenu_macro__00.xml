@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="quick_menu_macro_desc">Escolha uma macro gravada e execute-a</string>
+    <string name="quick_menu_macro_empty">Nenhuma macro ainda. Crie uma em Extensões → Gestos → Macros.</string>
+</resources>

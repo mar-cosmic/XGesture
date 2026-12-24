@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="page_scroll_action_name">Rolagem de página</string>
+    <string name="page_scroll_action_description">Abre uma barra flutuante que continua rolando a página suavemente até você pausar ou fechá-la.</string>
+
+    <string name="page_scroll_reverse_direction">Inverter direção da rolagem</string>
+    <string name="page_scroll_slower">Rolar mais devagar</string>
+    <string name="page_scroll_faster">Rolar mais rápido</string>
+    <string name="page_scroll_pause">Pausar rolagem</string>
+    <string name="page_scroll_resume">Retomar rolagem</string>
+    <string name="page_scroll_close">Fechar a barra de rolagem</string>
+
+    <string name="page_scroll_unavailable">Esta tela não expõe conteúdo rolável.</string>
+    <string name="page_scroll_service_unavailable">O serviço de acessibilidade não está em execução.</string>
+    <string name="page_scroll_requires_android_n">A rolagem suave requer Android 7.0 ou posterior.</string>
+
+    <string name="page_scroll_prefs_title">Rolagem de página</string>
+    <string name="page_scroll_prefs_behavior">Comportamento</string>
+    <string name="page_scroll_prefs_appearance">Aparência</string>
+    <string name="page_scroll_behavior_hint">Modo de gatilho “Contínuo”: segure o dedo e deslize para cima ou para baixo para rolar página a página; soltar interrompe e nenhuma barra aparece.\nOutros modos de gatilho: uma barra flutuante aparece e continua rolando; use seus botões para pausar, alterar a velocidade ou fechar.</string>
+    <string name="page_scroll_speed_title">Velocidade de rolagem padrão</string>
+    <string name="page_scroll_speed_value">Velocidade %1$d de %2$d</string>
+    <string name="page_scroll_bar_idle_alpha_title">Opacidade ociosa</string>
+    <string name="page_scroll_bar_idle_alpha_summary">Opacidade após 4 segundos sem tocar na barra. Arraste até o mínimo para ocultá-la completamente; o mesmo local ainda responde a toques.</string>
+</resources>

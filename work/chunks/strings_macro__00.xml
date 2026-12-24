@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="macro_run_requires_android_n">Macros requerem Android 7.0 ou posterior.</string>
+    <string name="macro_run_already_running">Uma macro já está em execução.</string>
+    <string name="macro_run_service_unavailable">O serviço de acessibilidade não está conectado.</string>
+    <string name="macro_run_target_not_found">Não foi possível abrir o app de destino.</string>
+    <string name="macro_run_app_timeout">O app de destino não veio para a frente a tempo.</string>
+    <string name="macro_run_foreground_changed">Macro interrompida: o app em primeiro plano mudou.</string>
+    <string name="macro_run_step_failed">Falha na etapa da macro: %1$s</string>
+    <string name="macro_run_completed">Macro concluída: %1$s</string>
+    <string name="macro_record_touch_unavailable">Gravação interrompida: a reprodução de toques não está disponível neste dispositivo.</string>
+    <string name="macro_record_stopped_screen_off">Gravação interrompida porque a tela apagou.</string>
+    <string name="macro_record_stopped_timeout">Gravação interrompida automaticamente (ficou aberta por muito tempo).</string>
+
+    
+    <string name="macro_step_wait">esperar</string>
+    <string name="macro_step_tap">tocar</string>
+    <string name="macro_step_swipe">deslizar</string>
+
+    
+    <string name="macro_action_run_macro">Macro de gesto</string>
+    <string name="macro_action_run_macro_named">Macro de gesto: %1$s</string>
+    <string name="macro_action_run_macro_missing">Macro de gesto (excluída)</string>
+    <string name="macro_pick_empty">Nenhuma macro de gesto ainda. Crie uma em Extensões → Macros de gesto primeiro.</string>
+    <string name="macro_test_run">Execução de teste</string>
+    <string name="macro_test_run_desc">Executa esta macro uma vez agora, sem vinculá-la a um gesto.</string>
+</resources>

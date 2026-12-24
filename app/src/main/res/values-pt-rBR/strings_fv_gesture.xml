@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="fv_custom_gesture_title">Gestos personalizados</string>
+    <string name="fv_custom_gesture_summary">Desenhe um traço na bola flutuante para executar uma ação</string>
+    <string name="fv_custom_gesture_section">Gestos personalizados</string>
+    <string name="fv_custom_gesture_add">Adicionar gesto</string>
+    <string name="fv_custom_gesture_empty">Nenhum gesto personalizado ainda — toque em “+” para desenhar um.</string>
+    <string name="fv_custom_gesture_edit">Editar</string>
+    <string name="fv_custom_gesture_delete">Excluir</string>
+    <string name="fv_custom_gesture_delete_title">Excluir gesto?</string>
+    <string name="fv_custom_gesture_delete_message">O gesto e seu correspondente espelhado serão removidos.</string>
+    <string name="fv_custom_gesture_mirror_badge">Gesto espelhado</string>
+    <string name="fv_custom_gesture_dialog_title">Gesto</string>
+    <string name="fv_custom_gesture_action_row">Ação</string>
+    <string name="fv_custom_gesture_action_none">Nenhuma</string>
+    <string name="fv_custom_gesture_mirror_row">Adicionar também o gesto espelhado</string>
+    <string name="fv_custom_gesture_conflict_message">Este gesto já está atribuído a \"%1$s\". Desenhe um formato diferente ou altere aquele primeiro.</string>
+    <string name="fv_custom_gesture_failed_title">Falha</string>
+    <string name="fv_custom_gesture_straight_line">Uma linha reta entra em conflito com os gestos de deslizar embutidos. Desenhe um canto ou uma curva.</string>
+    <string name="fv_custom_gesture_need_gesture">Desenhe um gesto primeiro.</string>
+    <string name="fv_custom_gesture_need_action">Escolha uma ação primeiro.</string>
+    <string name="fv_custom_gesture_save_failed">Não foi possível salvar o gesto.</string>
+    <string name="fv_hint_suffix_free_window">- Janela livre</string>
+    <string name="fv_hint_suffix_fullscreen">- Tela cheia</string>
+</resources>

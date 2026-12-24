@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面滚动（独立资源文件，避免改动现有 strings.xml）。 -->
+<resources>
+    <string name="page_scroll_action_name">页面滚动</string>
+    <string name="page_scroll_action_description">打开一个浮动控制条，让页面持续平滑滚动，直到你暂停或关闭。</string>
+
+    <string name="page_scroll_reverse_direction">反向滚动</string>
+    <string name="page_scroll_slower">减速</string>
+    <string name="page_scroll_faster">加速</string>
+    <string name="page_scroll_pause">暂停滚动</string>
+    <string name="page_scroll_resume">继续滚动</string>
+    <string name="page_scroll_close">关闭滚动控制条</string>
+
+    <string name="page_scroll_unavailable">当前界面没有可滚动的内容。</string>
+    <string name="page_scroll_service_unavailable">无障碍服务未在运行。</string>
+    <string name="page_scroll_requires_android_n">平滑滚动需要 Android 7.0 或更高版本。</string>
+
+    <string name="page_scroll_prefs_title">页面滚动</string>
+    <string name="page_scroll_prefs_behavior">行为</string>
+    <string name="page_scroll_prefs_appearance">外观</string>
+    <string name="page_scroll_behavior_hint">「持续」触发模式：按住不放上下滑，逐页滚动，松手即停，不出现控制条。\n其它触发模式：触发后弹出控制条，页面持续滚动，用条上的按钮暂停、调速或关闭。</string>
+    <string name="page_scroll_speed_title">默认滚动速度</string>
+    <string name="page_scroll_speed_value">速度 %1$d / %2$d</string>
+    <string name="page_scroll_bar_idle_alpha_title">闲置不透明度</string>
+    <string name="page_scroll_bar_idle_alpha_summary">4 秒没有触摸控制条后的不透明度。拖到最低即完全看不见，点原位置仍然有效。</string>
+</resources>

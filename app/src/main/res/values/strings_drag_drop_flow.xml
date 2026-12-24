@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 全局拖拽流转（独立资源文件，避免改动现有 strings.xml）。 -->
+<resources>
+    <string name="drag_drop_flow_title">Global drag &amp; drop flow</string>
+
+    <!-- 设置页 -->
+    <string name="drag_drop_flow_section_basic">Basics</string>
+    <string name="drag_drop_flow_enable_title">Enable flow bar</string>
+    <string name="drag_drop_flow_enable_summary">Long-press and drag text or an image to bring up the flow bar.</string>
+    <string name="drag_drop_flow_section_layout">Appearance and position</string>
+    <string name="drag_drop_flow_position_title">Flow bar position</string>
+    <string name="drag_drop_flow_position_summary">Pick an edge.</string>
+    <string name="drag_drop_flow_position_bottom">Bottom edge (default)</string>
+    <string name="drag_drop_flow_position_left">Left edge, vertical</string>
+    <string name="drag_drop_flow_position_right">Right edge, vertical</string>
+    <string name="drag_drop_flow_position_ring">Ring compass (centred)</string>
+    <string name="drag_drop_flow_position_auto">Auto (nearest edge)</string>
+    <string name="drag_drop_flow_auto_track">Dynamic tracking</string>
+    <string name="drag_drop_flow_transition_zone">Transition zone</string>
+    <string name="drag_drop_flow_transition_zone_desc">No bar is shown while the finger is between two edges.</string>
+    <string name="drag_drop_flow_transition_ms">Transition time</string>
+    <string name="drag_drop_flow_transition_ms_value">%1$d ms</string>
+    <string name="drag_drop_flow_auto_track_desc">Follow the finger and switch to whichever bar is nearest.</string>
+    <string name="drag_drop_flow_handle_length">Handle length</string>
+    <string name="drag_drop_flow_handle_offset">Handle offset</string>
+    <string name="drag_drop_flow_grid_columns">Items per row</string>
+    <string name="drag_drop_flow_max_columns">Max columns</string>
+    <string name="drag_drop_flow_grid_columns_vertical">Items per column</string>
+    <string name="drag_drop_flow_expand_by_default">Expand by default</string>
+    <string name="drag_drop_flow_expand_by_default_desc">Show the multi-row grid as soon as the bar appears.</string>
+    <string name="drag_drop_flow_grid_columns_value">%1$d</string>
+    <string name="drag_drop_flow_ring_plate_style">Ring base</string>
+    <string name="drag_drop_flow_ring_count">Rings</string>
+    <string name="drag_drop_flow_ring_count_value">%1$d ring(s)</string>
+    <string name="drag_drop_flow_ring1_capacity">Inner ring items</string>
+    <string name="drag_drop_flow_ring2_capacity">Second ring items</string>
+    <string name="drag_drop_flow_ring3_capacity">Third ring items</string>
+    <string name="drag_drop_flow_ring_capacity_value">%1$d items</string>
+    <string name="drag_drop_flow_show_labels">Show text labels</string>
+    <string name="drag_drop_flow_item_animation">Item entrance animation</string>
+    <string name="drag_drop_flow_item_animation_desc">Turn off to show items instantly, without pop-in effects.</string>
+    <string name="drag_drop_flow_show_labels_desc">Turn off to show icons only.</string>
+    <string name="drag_drop_flow_ring_plate_separate">Per-icon plates</string>
+    <string name="drag_drop_flow_ring_plate_unified">One circular disc</string>
+    <string name="drag_drop_flow_ring_anchor_mode">Ring centre</string>
+    <string name="drag_drop_flow_ring_anchor_center">Screen centre</string>
+    <string name="drag_drop_flow_ring_anchor_follow">Follow touch</string>
+    <string name="drag_drop_flow_ring_offset_y">Vertical offset</string>
+    <string name="drag_drop_flow_ring_spacing">Ring spacing</string>
+    <string name="drag_drop_flow_ring_radius">Compass radius</string>
+    <string name="drag_drop_flow_ring_icon_size">Icon size</string>
+    <string name="drag_drop_flow_haptic_title">Haptic feedback</string>
+    <string name="drag_drop_flow_haptic_summary">A subtle vibration on targets, Cancel or Restore.</string>
+    <string name="drag_drop_flow_inline_actions_title">Show built-in actions inline</string>
+    <string name="drag_drop_flow_action_tint_title">Action icon color</string>
+    <string name="drag_drop_flow_action_tint_theme">Follow theme</string>
+    <string name="drag_drop_flow_action_tint_multi">Colorful</string>
+    <string name="drag_drop_flow_action_tint_white">White</string>
+    <string name="drag_drop_flow_action_tint_gray">Gray</string>
+    <string name="drag_drop_flow_action_tint_blue">Blue</string>
+    <string name="drag_drop_flow_action_tint_sky">Sky</string>
+    <string name="drag_drop_flow_action_tint_green">Green</string>
+    <string name="drag_drop_flow_action_tint_orange">Orange</string>
+    <string name="drag_drop_flow_action_tint_purple">Purple</string>
+    <string name="drag_drop_flow_inline_actions_summary">Shown on the bar instead of inside Actions.</string>
+    <string name="drag_drop_flow_section_targets">Flow targets</string>
+    <string name="drag_drop_flow_text_engines_title">Text search engines</string>
+    <string name="drag_drop_flow_text_engines_summary">The default search, translation and quick actions offered when you drag text.</string>
+    <string name="drag_drop_flow_image_engines_title">Image search engines</string>
+    <string name="drag_drop_flow_image_engines_summary">Reverse image search, shopping and social sharing targets offered when you drag an image.</string>
+    <string name="drag_drop_flow_file_engines_title">File share engines</string>
+    <string name="drag_drop_flow_file_engines_summary">Manage which apps receive dragged audio or files, and in what order.</string>
+    <string name="drag_drop_flow_action_order_title">Built-in action order</string>
+    <string name="drag_drop_flow_action_save_image">Save image</string>
+    <string name="drag_drop_flow_action_edit_image">Edit image</string>
+    <string name="drag_drop_flow_guide">• Edge scrolling: when many targets are on the bar, drag to either edge to scroll smoothly.\n• Cancel or restore: drop on “Cancel” to discard this flow without disturbing the source app; drop on “Restore” to keep everything as it was.</string>
+
+    <!-- 扩展中心入口状态副标题 -->
+    <string name="drag_drop_flow_hub_status_bottom">On · Long-press and drag to summon · Bottom bar</string>
+    <string name="drag_drop_flow_hub_status_left">On · Long-press and drag to summon · Left bar</string>
+    <string name="drag_drop_flow_hub_status_right">On · Long-press and drag to summon · Right bar</string>
+    <string name="drag_drop_flow_hub_status_ring">On · Long-press and drag to summon · Ring compass</string>
+    <string name="drag_drop_flow_hub_status_off">Off · Long-press and drag text or images to summon the flow bar</string>
+
+    <!-- 触发引导与自检 -->
+    <string name="drag_drop_flow_trigger_hint">Long-press and drag text or an image in a supporting app to open the flow bar. If a long-press only opens a menu, drag is not supported.</string>
+    <string name="drag_drop_flow_enabled_toast">On: long-press and drag text or an image in a supported app to summon the bar</string>
+    <string name="drag_drop_flow_demo_title">Try it</string>
+    <string name="drag_drop_flow_demo_body">Press and hold the text below and drag it: the flow bar should slide in from the screen edge. Release over a target to send.</string>
+    <string name="drag_drop_flow_demo_sample">Press and hold me, then drag onto the flow bar</string>
+
+    <!-- 流转栏 -->
+    <string name="drag_drop_flow_restore">Restore</string>
+    <string name="drag_drop_flow_cancel">Cancel</string>
+    <string name="drag_drop_flow_release_to_send">Release to send</string>
+
+    <!-- 操作枢纽 -->
+    <string name="drag_drop_flow_hub">Actions</string>
+    <string name="drag_drop_flow_action_segment">Split words</string>
+    <string name="drag_drop_flow_action_search">Search</string>
+    <string name="drag_drop_flow_action_pin">Pin to screen</string>
+    <string name="drag_drop_flow_action_text_to_image">Convert to image</string>
+    <string name="drag_drop_flow_action_convert_to_text">Extract text</string>
+    <string name="drag_drop_flow_converting_to_text">Recognizing text from image…</string>
+    <string name="drag_drop_flow_converting_to_image">Converting to image…</string>
+    <string name="drag_drop_flow_convert_failed">Conversion failed</string>
+    <string name="drag_drop_flow_convert_empty">No text recognized</string>
+
+    <!-- 流转目标 -->
+    <string name="drag_drop_flow_target_image_search">Image search</string>
+    <string name="drag_drop_flow_target_copy_image">Copy image</string>
+    <string name="drag_drop_flow_target_share_image">Share image</string>
+    <string name="drag_drop_flow_target_share_file">Share file</string>
+    <string name="drag_drop_flow_target_translate">Translate</string>
+    <string name="drag_drop_flow_target_copy_text">Copy text</string>
+    <string name="drag_drop_flow_target_share_text">Share text</string>
+
+    <!-- 操作结果提示 -->
+    <string name="drag_drop_flow_toast_cancelled">Drag cancelled</string>
+    <string name="drag_drop_flow_toast_restored">Restored</string>
+    <string name="drag_drop_flow_toast_image_unreadable">Can\'t read the dragged image</string>
+    <string name="drag_drop_flow_toast_file_unreadable">Can\'t read the dragged file</string>
+    <string name="drag_drop_flow_toast_launch_failed">Can\'t open the target app</string>
+    <string name="drag_drop_flow_toast_target_missing">That target is no longer in the flow bar</string>
+    <string name="drag_drop_flow_toast_text_copied">Text copied to clipboard</string>
+    <string name="drag_drop_flow_toast_text_unreadable">Can\'t read the dragged text</string>
+    <string name="drag_drop_flow_toast_share_failed">Sharing failed</string>
+    <string name="drag_drop_flow_toast_pinned">Pinned to the screen</string>
+    <string name="drag_drop_flow_toast_no_text">No text recognised in the image</string>
+    <string name="drag_drop_flow_toast_ocr_unavailable">No OCR engine is available</string>
+    <string name="drag_drop_flow_toast_image_generated">Image generated and share opened</string>
+    <string name="drag_drop_flow_toast_image_generate_failed">Failed to convert text to image</string>
+    <string name="drag_drop_flow_toast_converted_to_text">Converted to text</string>
+    <string name="drag_drop_flow_toast_converted_to_image">Converted to image</string>
+
+    <!-- Global Press Forced Drag (Shizuku) -->
+    <string name="drag_drop_flow_section_global_press">Global Long-press Drag (Shizuku / Root)</string>
+    <string name="drag_drop_flow_global_press_title">Enable global long-press drag</string>
+    <string name="drag_drop_flow_global_press_summary">Monitors global touch via Shizuku, interrupts the source app upon hold, captures text, and opens the flow bar</string>
+    <string name="drag_drop_flow_global_press_timeout_title">Long-press hold duration</string>
+    <string name="drag_drop_flow_global_press_timeout_summary">Duration required to lock the drag gesture (current: %1$d ms)</string>
+    <string name="drag_drop_flow_global_press_vibrate_title">Haptic feedback on lock</string>
+    <string name="drag_drop_flow_global_press_vibrate_summary">Provide subtle vibration when the gesture is locked</string>
+    <string name="drag_drop_flow_global_press_immediate_title">Trigger immediately on hold</string>
+    <string name="drag_drop_flow_global_press_immediate_summary">Directly start recognition and open the flow bar on hold timeout without requiring finger movement</string>
+    <string name="drag_drop_flow_global_press_early_text_title">Prefetch long-press text</string>
+    <string name="drag_drop_flow_global_press_early_text_summary">Prefetch text upon hold to reduce window focus loss from context menus</string>
+    <string name="drag_drop_flow_global_press_whitelist_title">Allowed applications</string>
+    <string name="drag_drop_flow_global_press_whitelist_all">All applications (unrestricted)</string>
+    <string name="drag_drop_flow_global_press_whitelist_summary">%1$d apps enabled</string>
+    <string name="drag_drop_flow_global_press_need_shizuku">Global long-press drag requires Shizuku or Root permission</string>
+    <string name="file_share_engine_add_target">Add share target</string>
+</resources>

@@ -1,0 +1,77 @@
+#!/bin/sh
+# ─────────────────────────────────────────────────────────────────────────────
+# 提交前门锁：
+# 1. 设置搜索索引的生成文件必须与源码同步；
+# 2. 源码里新开的持久化存储必须出现在备份登记表里；
+# 3. 改了 res/values 的资源必须通过翻译检查（缺语言 / 结构 / 占位符）。
+#
+# 起因：
+# - 搜索索引的手写行一旦漏更新，用户只是"搜不到"，不会编译失败；
+#   2026-11-30 补过 44 页，12-02 三个功能提交又各漏一次。
+# - 备份漏登记同理：2026-12 审计发现移动屏幕 / 亮度面板 / 快捷轮盘提示三个
+#   独立 prefs 没进备份，恢复后设置直接丢。
+#
+# 只检查暂存区里 app/ / feature/ / core/ 的 .kt 改动：文档、资源、纯 Gradle 提交不受影响。
+# 跳过本 hook（不推荐）：git commit --no-verify
+# ─────────────────────────────────────────────────────────────────────────────
+
+changed=$(git diff --cached --name-only --diff-filter=ACMR -- 'app/*.kt' 'feature/*.kt' 'core/*.kt' | head -n 1)
+[ -z "$changed" ] && exit 0
+
+if command -v python >/dev/null 2>&1; then
+    py=python
+elif command -v python3 >/dev/null 2>&1; then
+    py=python3
+else
+    echo "跳过设置搜索索引 / 备份登记检查：找不到 python" >&2
+    exit 0
+fi
+
+if ! "$py" scripts/check-settings-search-index.py; then
+    echo "" >&2
+    echo "设置搜索索引检查未通过：" >&2
+    echo "  · 加 / 删 / 改了设置行 → python scripts/gen-settings-search-index.py，再把生成文件一起 git add" >&2
+    echo "  · 新增了设置页        → 在 SettingsSearchIndex.kt 的页面表里补一行" >&2
+    exit 1
+fi
+
+if ! "$py" scripts/check-backup-coverage.py; then
+    echo "" >&2
+    echo "备份登记检查未通过：" >&2
+    echo "  · 可备份的存储 → 加进 SettingsBackupExternalStore，并接上 SettingsBackupExternalStores 的 encode/apply" >&2
+    echo "  · 不备份的存储 → 加进 SettingsStorageAudit，写清可验证理由（设备相关 / 可重建 / 运行态）" >&2
+    exit 1
+fi
+
+# 改了资源字符串：语言缺失 / 占位符改坏不该等到 CI 才发现（约 2 秒）。
+# 只扫 values 目录下的 xml，纯 Kotlin / 文档提交不付这个开销。
+res_staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*src/main/res/values*/*.xml' | head -n 1)
+if [ -n "$res_staged" ]; then
+    if ! "$py" scripts/check-translations.py --quiet; then
+        echo "" >&2
+        echo "翻译检查未通过：缺语言 / values 结构 / 格式占位符不一致（见上方 ERROR）" >&2
+        exit 1
+    fi
+fi
+
+# UI 模式（裸 Card / AnimatedContent 冒充页面导航 / 空 summary / 只靠 remember(revision) 刷新）：
+# 只检查本次暂存的文件，存量噪声不进来。
+kt_staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.kt')
+if [ -n "$kt_staged" ]; then
+    printf '%s\n' "$kt_staged" | tr '\n' '\0' | xargs -0 "$py" scripts/check-ui-patterns.py --strict || {
+        echo "" >&2
+        echo "UI 模式检查未通过：对照 AGENTS.md 第 5 节与 docs/ui-page-review-checklist.md" >&2
+        exit 1
+    }
+fi
+
+# 钩子台账（AGENTS 4.4：槽位只许减不许增）。只有暂存里出现 Hooks/Access 文件时才跑，
+# 全仓扫描约 10s，没必要每次提交都付。
+if printf '%s\n' "$kt_staged" | grep -qE '(Hooks|Access)\.kt$'; then
+    if ! "$py" scripts/check-runtime-hooks.py; then
+        echo "" >&2
+        echo "运行时钩子检查未通过：AGENTS 4.4 规定槽位只许减不许增。" >&2
+        echo "  · 删了槽位 → python scripts/check-runtime-hooks.py --write-baseline" >&2
+        exit 1
+    fi
+fi

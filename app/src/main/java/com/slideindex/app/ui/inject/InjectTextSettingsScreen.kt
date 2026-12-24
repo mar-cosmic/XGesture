@@ -1,0 +1,1905 @@
+package com.slideindex.app.ui.inject
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BrightnessAuto
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import android.widget.Toast
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.slideindex.app.R
+import com.slideindex.app.inject.InjectTextEntry
+import com.slideindex.app.inject.InjectTextEntryType
+import com.slideindex.app.inject.InjectTextTag
+import com.slideindex.app.inject.InjectTextGroup
+import com.slideindex.app.inject.InjectTextLimits
+import com.slideindex.app.inject.InjectTextPanelLimits
+import com.slideindex.app.inject.InjectTextPanelContent
+import com.slideindex.app.inject.InjectTextOverlayWindow
+import com.slideindex.app.inject.InjectTextPanelSettings
+import com.slideindex.app.inject.InjectTextPlaceholders
+import com.slideindex.app.inject.InjectTextStore
+import com.slideindex.app.inject.InjectTextGroupChipsRow
+import com.slideindex.app.inject.InjectTextTagRow
+import com.slideindex.app.inject.InjectTextAddTile
+import com.slideindex.app.inject.InjectTextEntryTile
+import com.slideindex.app.inject.injectTextChildTags
+import com.slideindex.app.inject.injectTextEntriesForTag
+import com.slideindex.app.inject.injectTextTopLevelTags
+import com.slideindex.app.ui.SymbolsIcon
+import com.slideindex.app.ui.miuix.MiuixAdaptiveDialog
+import com.slideindex.app.ui.miuix.MiuixDialogActionsRow
+import com.slideindex.app.ui.miuix.MiuixDialogAction
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import sh.calvin.reorderable.ReorderableItem
+import sh.calvin.reorderable.rememberReorderableLazyListState
+import top.yukonga.miuix.kmp.basic.BasicComponent
+import top.yukonga.miuix.kmp.basic.Switch
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Edit
+import com.slideindex.app.ui.miuix.MiuixSymbolIcon
+import com.slideindex.app.ui.miuix.at
+import com.slideindex.app.ui.miuix.groupedCardItems
+import com.slideindex.app.ui.miuix.miuixGroupedCardItem
+import com.slideindex.app.ui.settings.components.SettingNavigationRow
+import com.slideindex.app.ui.settings.components.SettingsScreenScaffold
+import com.slideindex.app.ui.settings.components.settingsCardScopeItem
+import com.slideindex.app.ui.settings.components.settingsLazySmallTitle
+
+/**
+ * 「注入文本」管理页（扩展 → 工具 → 注入文本；库里的动作详情也有同一个入口）。
+ *
+ * 结构：预览 → 面板外观 → 分组 → 两层标签 → 条目。分组、标签、条目都在本页完成，
+ * 不再跳转到单独的条目页；布局与注入文本悬浮窗一致（分组芯片行 + 两层标签芯片行 + 条目按钮网格）。
+ */
+@Composable
+fun InjectTextSettingsScreen(
+    onBack: () -> Unit,
+    onOpenGroup: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    var groups by remember { mutableStateOf(InjectTextStore.loadGroups(context)) }
+    var entries by remember { mutableStateOf(InjectTextStore.loadEntries(context)) }
+    var panel by remember { mutableStateOf(InjectTextStore.loadPanelSettings(context)) }
+    var groupPrompt by remember { mutableStateOf<GroupPrompt?>(null) }
+    // 当前选中的分组及其两层标签 / 条目：都在本页直接展示与编辑。
+    var selectedGroupId by remember { mutableStateOf(groups.firstOrNull()?.id) }
+    var groupTags by remember {
+        mutableStateOf(
+            selectedGroupId?.let { InjectTextStore.tagsOfGroup(context, it) }.orEmpty(),
+        )
+    }
+    var groupEntries by remember {
+        mutableStateOf(
+            selectedGroupId?.let { InjectTextStore.entriesOf(context, it) }.orEmpty(),
+        )
+    }
+    var selectedTag1Id by remember { mutableStateOf<String?>(null) }
+    var selectedTag2Id by remember { mutableStateOf<String?>(null) }
+    var tagPrompt by remember { mutableStateOf<TagPrompt?>(null) }
+    var entryEditor by remember { mutableStateOf<EntryEditor?>(null) }
+    // 分组、标签、条目都用芯片行 / 按钮网格（与注入文本悬浮窗一致）。
+    val listState = rememberLazyListState()
+
+    fun reloadGroupData() {
+        val gid = selectedGroupId?.takeIf { id -> groups.any { it.id == id } }
+            ?: groups.firstOrNull()?.id
+        if (gid != selectedGroupId) {
+            selectedGroupId = gid
+            selectedTag1Id = null
+            selectedTag2Id = null
+        }
+        groupTags = gid?.let { InjectTextStore.tagsOfGroup(context, it) }.orEmpty()
+        groupEntries = gid?.let { InjectTextStore.entriesOf(context, it) }.orEmpty()
+        val validL1 = selectedTag1Id?.takeIf { id ->
+            groupTags.any { it.id == id && it.parentId == null }
+        }
+        if (selectedTag1Id != validL1) {
+            selectedTag1Id = validL1
+            if (validL1 == null) selectedTag2Id = null
+        }
+        val validL2 = selectedTag2Id?.takeIf { id ->
+            validL1 != null && groupTags.any { it.id == id && it.parentId == validL1 }
+        }
+        if (selectedTag2Id != validL2) selectedTag2Id = validL2
+    }
+
+    LifecycleResumeEffect(Unit) {
+        groups = InjectTextStore.loadGroups(context)
+        entries = InjectTextStore.loadEntries(context)
+        panel = InjectTextStore.loadPanelSettings(context)
+        reloadGroupData()
+        onPauseOrDispose { }
+    }
+
+    val reload = {
+        groups = InjectTextStore.loadGroups(context)
+        entries = InjectTextStore.loadEntries(context)
+        reloadGroupData()
+    }
+
+    val sectionPreviewTitle = stringResource(R.string.inject_text_section_preview)
+    val sectionPanelTitle = stringResource(R.string.inject_text_section_panel)
+    val sectionLibraryTitle = stringResource(R.string.inject_text_section_library)
+    val sectionMethodTitle = stringResource(R.string.inject_text_section_inject_method)
+    val sectionQuickTitle = stringResource(R.string.inject_text_section_quick_input)
+    val tagAllLabel = stringResource(R.string.inject_text_tag_all)
+    val tagEditLabel = stringResource(R.string.inject_text_tag_edit_action)
+    val tagL2Hint = stringResource(R.string.inject_text_tag_l2_hint)
+
+    SettingsScreenScaffold(
+        listState = listState,
+        title = stringResource(R.string.gesture_action_inject_text),
+        subtitle = stringResource(R.string.inject_text_page_subtitle),
+        onBack = onBack,
+    ) {
+        settingsLazySmallTitle(key = "inject_text_preview_section", title = sectionPreviewTitle)
+        groupedCardItems(
+            keyPrefix = "inject-text-preview",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("preview") {
+                        PanelPreview(panel = panel)
+                    },
+                )
+            },
+        )
+
+        settingsLazySmallTitle(key = "inject_text_panel_section", title = sectionPanelTitle)
+        groupedCardItems(
+            keyPrefix = "inject-text-panel",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("panel-top-margin") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_top_margin),
+                            value = panel.topMarginPercent,
+                            range = InjectTextPanelLimits.MIN_TOP_MARGIN_PERCENT..
+                                InjectTextPanelLimits.MAX_TOP_MARGIN_PERCENT,
+                            label = stringResource(
+                                R.string.inject_text_percent_value,
+                                (panel.topMarginPercent * 100).toInt(),
+                            ),
+                            onValueChange = { value ->
+                                panel = panel.copy(topMarginPercent = value)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("panel-width") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_width),
+                            value = panel.widthPercent,
+                            range = InjectTextPanelLimits.MIN_WIDTH_PERCENT..
+                                InjectTextPanelLimits.MAX_WIDTH_PERCENT,
+                            label = stringResource(
+                                R.string.inject_text_percent_value,
+                                (panel.widthPercent * 100).toInt(),
+                            ),
+                            onValueChange = { value ->
+                                panel = panel.copy(widthPercent = value)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("panel-max-height") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_height),
+                            value = panel.maxHeightPercent,
+                            range = InjectTextPanelLimits.MIN_PANEL_HEIGHT_PERCENT..
+                                InjectTextPanelLimits.MAX_PANEL_HEIGHT_PERCENT,
+                            label = stringResource(
+                                R.string.inject_text_percent_value,
+                                (panel.maxHeightPercent * 100).toInt(),
+                            ),
+                            onValueChange = { value ->
+                                // 以 5% 为一档，避免出现 61% 这种怪值。
+                                val snapped = (value * 20f).toInt() / 20f
+                                panel = panel.copy(maxHeightPercent = snapped)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+
+                add(
+                    settingsCardScopeItem("panel-tint") {
+                        TintRow(
+                            panel = panel,
+                            onPickAuto = {
+                                panel = panel.copy(followSystemTheme = true)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                            onPickTint = { argb ->
+                                panel = panel.copy(
+                                    tintArgb = argb,
+                                    followSystemTheme = false,
+                                )
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("panel-opacity") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_opacity),
+                            value = panel.opacity,
+                            range = InjectTextPanelLimits.MIN_OPACITY..
+                                InjectTextPanelLimits.MAX_OPACITY,
+                            label = stringResource(
+                                R.string.inject_text_percent_value,
+                                (panel.opacity * 100).toInt(),
+                            ),
+                            onValueChange = { value ->
+                                panel = panel.copy(opacity = value)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("panel-blur") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_blur),
+                            value = panel.blurRadiusDp,
+                            range = InjectTextPanelLimits.MIN_BLUR_DP..
+                                InjectTextPanelLimits.MAX_BLUR_DP,
+                            label = stringResource(
+                                R.string.inject_text_blur_value,
+                                panel.blurRadiusDp.toInt(),
+                            ),
+                            onValueChange = { value ->
+                                panel = panel.copy(blurRadiusDp = value)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("panel-group-rows") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_group_rows),
+                            value = panel.groupRows.toFloat(),
+                            range = InjectTextPanelLimits.MIN_GROUP_ROWS.toFloat()..
+                                InjectTextPanelLimits.MAX_GROUP_ROWS.toFloat(),
+                            label = stringResource(
+                                R.string.inject_text_group_rows_value,
+                                panel.groupRows,
+                            ),
+                            steps = InjectTextPanelLimits.MAX_GROUP_ROWS -
+                                InjectTextPanelLimits.MIN_GROUP_ROWS - 1,
+                            onValueChange = { value ->
+                                panel = panel.copy(groupRows = value.toInt())
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("panel-columns") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_panel_columns),
+                            value = panel.gridColumns.toFloat(),
+                            range = InjectTextPanelLimits.MIN_GRID_COLUMNS.toFloat()..
+                                InjectTextPanelLimits.MAX_GRID_COLUMNS.toFloat(),
+                            label = stringResource(
+                                R.string.inject_text_columns_value,
+                                panel.gridColumns,
+                            ),
+                            steps = InjectTextPanelLimits.MAX_GRID_COLUMNS -
+                                InjectTextPanelLimits.MIN_GRID_COLUMNS - 1,
+                            onValueChange = { value ->
+                                panel = panel.copy(gridColumns = value.toInt())
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("entry-height") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_entry_height),
+                            value = panel.entryHeightDp,
+                            range = InjectTextPanelLimits.MIN_ENTRY_HEIGHT_DP..
+                                InjectTextPanelLimits.MAX_ENTRY_HEIGHT_DP,
+                            label = stringResource(
+                                R.string.inject_text_blur_value,
+                                panel.entryHeightDp.toInt(),
+                            ),
+                            onValueChange = { value ->
+                                panel = panel.copy(entryHeightDp = value)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+                add(
+                    settingsCardScopeItem("entry-name-size") {
+                        InjectSliderRow(
+                            title = stringResource(R.string.inject_text_entry_name_size),
+                            value = panel.entryNameSizeSp,
+                            range = InjectTextPanelLimits.MIN_ENTRY_NAME_SIZE_SP..
+                                InjectTextPanelLimits.MAX_ENTRY_NAME_SIZE_SP,
+                            label = stringResource(
+                                R.string.inject_text_sp_value,
+                                panel.entryNameSizeSp.toInt(),
+                            ),
+                            onValueChange = { value ->
+                                panel = panel.copy(entryNameSizeSp = value)
+                                InjectTextStore.savePanelSettings(context, panel)
+                            },
+                        )
+                    },
+                )
+            },
+        )
+
+        // ---- 注入方式：每种方式独立开关，默认只开无障碍；失败兜底 / 保持面板 / 超时也放这里 ----
+        settingsLazySmallTitle(key = "inject_text_method_section", title = sectionMethodTitle)
+        groupedCardItems(
+            keyPrefix = "inject-text-methods",
+            items = buildList {
+                add(settingsCardScopeItem("method-a11y") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_method_accessibility),
+                        summary = stringResource(R.string.inject_text_method_accessibility_desc),
+                        onClick = {
+                            val next = !panel.injectMethodAccessibility
+                            panel = panel.copy(injectMethodAccessibility = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.injectMethodAccessibility,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(injectMethodAccessibility = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("method-shell-input") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_method_shell_input),
+                        summary = stringResource(R.string.inject_text_method_shell_input_desc),
+                        onClick = {
+                            val next = !panel.injectMethodShellInput
+                            panel = panel.copy(injectMethodShellInput = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.injectMethodShellInput,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(injectMethodShellInput = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("method-key-events") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_method_key_events),
+                        summary = stringResource(R.string.inject_text_method_key_events_desc),
+                        onClick = {
+                            val next = !panel.injectMethodKeyEvents
+                            panel = panel.copy(injectMethodKeyEvents = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.injectMethodKeyEvents,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(injectMethodKeyEvents = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("method-clipboard") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_method_clipboard),
+                        summary = stringResource(R.string.inject_text_method_clipboard_desc),
+                        onClick = {
+                            val next = !panel.injectMethodClipboard
+                            panel = panel.copy(injectMethodClipboard = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.injectMethodClipboard,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(injectMethodClipboard = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("inject-fallback") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_fallback_copy),
+                        summary = stringResource(R.string.inject_text_fallback_copy_summary),
+                        onClick = {
+                            val next = !panel.fallbackToClipboard
+                            panel = panel.copy(fallbackToClipboard = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.fallbackToClipboard,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(fallbackToClipboard = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("inject-keep-open") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_keep_open),
+                        summary = stringResource(R.string.inject_text_keep_open_summary),
+                        onClick = {
+                            val next = !panel.keepOpenAfterInject
+                            panel = panel.copy(keepOpenAfterInject = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.keepOpenAfterInject,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(keepOpenAfterInject = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("inject-timeout") {
+                    InjectSliderRow(
+                        title = stringResource(R.string.inject_text_inject_timeout),
+                        value = panel.injectTimeoutSeconds.toFloat(),
+                        range = InjectTextPanelLimits.MIN_INJECT_TIMEOUT_SECONDS.toFloat()..
+                            InjectTextPanelLimits.MAX_INJECT_TIMEOUT_SECONDS.toFloat(),
+                        label = stringResource(
+                            R.string.inject_text_timeout_value,
+                            panel.injectTimeoutSeconds,
+                        ),
+                        steps = InjectTextPanelLimits.MAX_INJECT_TIMEOUT_SECONDS -
+                            InjectTextPanelLimits.MIN_INJECT_TIMEOUT_SECONDS - 1,
+                        onValueChange = { value ->
+                            panel = panel.copy(injectTimeoutSeconds = value.toInt())
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                    )
+                })
+            },
+        )
+
+        // ---- 快速输入悬浮窗：条目名称 / 注入内容字号 ----
+        settingsLazySmallTitle(key = "inject_text_quick_section", title = sectionQuickTitle)
+        groupedCardItems(
+            keyPrefix = "inject-text-quick",
+            items = buildList {
+                add(settingsCardScopeItem("quick-enabled") {
+                    BasicComponent(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.inject_text_quick_enabled),
+                        summary = stringResource(R.string.inject_text_quick_enabled_summary),
+                        onClick = {
+                            val next = !panel.quickInputEnabled
+                            panel = panel.copy(quickInputEnabled = next)
+                            InjectTextStore.savePanelSettings(context, panel)
+                            if (!next) {
+                                com.slideindex.app.inject.InjectTextQuickInputWindow.dismiss()
+                            }
+                        },
+                        endActions = {
+                            Switch(
+                                checked = panel.quickInputEnabled,
+                                onCheckedChange = { checked ->
+                                    panel = panel.copy(quickInputEnabled = checked)
+                                    InjectTextStore.savePanelSettings(context, panel)
+                                    if (!checked) {
+                                        com.slideindex.app.inject.InjectTextQuickInputWindow.dismiss()
+                                    }
+                                },
+                            )
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("quick-name-size") {
+                    InjectSliderRow(
+                        title = stringResource(R.string.inject_text_quick_name_size),
+                        value = panel.quickNameSizeSp,
+                        range = 6f..30f,
+                        label = stringResource(
+                            R.string.inject_text_sp_value,
+                            panel.quickNameSizeSp.toInt(),
+                        ),
+                        steps = 23,
+                        onValueChange = { value ->
+                            panel = panel.copy(quickNameSizeSp = value)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("quick-content-size") {
+                    InjectSliderRow(
+                        title = stringResource(R.string.inject_text_quick_content_size),
+                        value = panel.quickContentSizeSp,
+                        range = 6f..26f,
+                        label = stringResource(
+                            R.string.inject_text_sp_value,
+                            panel.quickContentSizeSp.toInt(),
+                        ),
+                        steps = 19,
+                        onValueChange = { value ->
+                            panel = panel.copy(quickContentSizeSp = value)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                    )
+                })
+                add(settingsCardScopeItem("quick-entry-height") {
+                    InjectSliderRow(
+                        title = stringResource(R.string.inject_text_quick_entry_height),
+                        value = panel.quickEntryHeightDp,
+                        range = 28f..100f,
+                        label = stringResource(
+                            R.string.inject_text_panel_height_value,
+                            panel.quickEntryHeightDp.toInt(),
+                        ),
+                        steps = 71,
+                        onValueChange = { value ->
+                            panel = panel.copy(quickEntryHeightDp = value)
+                            InjectTextStore.savePanelSettings(context, panel)
+                        },
+                    )
+                })
+            },
+        )
+
+        settingsLazySmallTitle(key = "inject_text_library_section", title = sectionLibraryTitle)
+        // 整个「分组、标签与条目」放进一张卡片里，和「预览」分区一样有背景底色。
+        groupedCardItems(
+            keyPrefix = "inject-text-library",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("library") {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            val topTags = injectTextTopLevelTags(groupTags, selectedGroupId)
+                            val activeTag1 = topTags.firstOrNull { it.id == selectedTag1Id }
+                            val secondTags = injectTextChildTags(groupTags, activeTag1?.id)
+                            val visibleEntries = injectTextEntriesForTag(
+                                groupEntries,
+                                groupTags,
+                                selectedTag1Id,
+                                selectedTag2Id,
+                            )
+                            // ---- 分组 ----
+                            Box(modifier = Modifier.padding(horizontal = 8.dp)) {
+                                InjectTextGroupChipsRow(
+                                    groups = groups,
+                                    selectedGroupId = selectedGroupId,
+                                    groupRows = panel.groupRows.coerceIn(
+                                        InjectTextPanelLimits.MIN_GROUP_ROWS,
+                                        InjectTextPanelLimits.MAX_GROUP_ROWS,
+                                    ),
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                    mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    interactive = true,
+                                    editLabel = tagEditLabel,
+                                    onSelectGroup = { groupId ->
+                                        if (groupId != selectedGroupId) {
+                                            selectedGroupId = groupId
+                                            selectedTag1Id = null
+                                            selectedTag2Id = null
+                                            reloadGroupData()
+                                        }
+                                    },
+                                    onAddGroup = { groupPrompt = GroupPrompt(group = null, name = "") },
+                                    onEditGroup = { group ->
+                                        groupPrompt = GroupPrompt(group = group, name = group.name)
+                                    },
+                                    onReorderGroups = { orderedIds ->
+                                        val byId = groups.associateBy { it.id }
+                                        groups = orderedIds.mapNotNull { byId[it] } +
+                                            groups.filter { it.id !in orderedIds }
+                                    },
+                                    onReorderGroupsDone = { orderedIds ->
+                                        InjectTextStore.reorderGroups(context, orderedIds)
+                                        reloadGroupData()
+                                    },
+                                    // 设置页：分组名前的眼睛控制是否在悬浮窗显示（悬浮窗自身不显示眼睛）。
+                                    showVisibilityToggle = true,
+                                    onVisibilityChange = { group, visible ->
+                                        InjectTextStore.setGroupVisible(context, group.id, visible)
+                                        groups = InjectTextStore.loadGroups(context)
+                                    },
+                                )
+                            }
+                            if (selectedGroupId != null) {
+                                // ---- 第一层标签 ----
+                                Box(modifier = Modifier.padding(horizontal = 8.dp)) {
+                                    InjectTextTagRow(
+                                        tags = topTags,
+                                        selectedTag = activeTag1,
+                                        allLabel = tagAllLabel,
+                                        editLabel = tagEditLabel,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        interactive = true,
+                                        canAdd = true,
+                                        onSelect = { id ->
+                                            selectedTag1Id = id
+                                            selectedTag2Id = null
+                                        },
+                                        onAdd = { tagPrompt = TagPrompt(tag = null, parentId = null, name = "") },
+                                        onEdit = { tag ->
+                                            tagPrompt = TagPrompt(tag = tag, parentId = null, name = tag.name)
+                                        },
+                                        onReorder = { ids ->
+                                            val scope = injectTextTopLevelTags(groupTags, selectedGroupId)
+                                            val byId = scope.associateBy { it.id }
+                                            val ordered = ids.mapNotNull { byId[it] } +
+                                                scope.filter { it.id !in ids }
+                                            val newById = ordered.mapIndexed { index, tag ->
+                                                tag.copy(order = index)
+                                            }.associateBy { it.id }
+                                            groupTags = groupTags.map { newById[it.id] ?: it }
+                                        },
+                                        onReorderDone = { ids ->
+                                            selectedGroupId?.let { gid ->
+                                                InjectTextStore.reorderTags(context, gid, null, ids)
+                                                reloadGroupData()
+                                            }
+                                        },
+                                    )
+                                }
+                                // ---- 第二层标签 ----
+                                Box(modifier = Modifier.padding(horizontal = 8.dp)) {
+                                    InjectTextTagRow(
+                                        tags = secondTags,
+                                        selectedTag = secondTags.firstOrNull { it.id == selectedTag2Id },
+                                        allLabel = tagAllLabel,
+                                        editLabel = tagEditLabel,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        interactive = true,
+                                        canAdd = activeTag1 != null,
+                                        onSelect = { id -> selectedTag2Id = id },
+                                        onAdd = {
+                                            val parent = activeTag1
+                                            if (parent == null) {
+                                                Toast.makeText(
+                                                    context,
+                                                    tagL2Hint,
+                                                    Toast.LENGTH_SHORT,
+                                                ).show()
+                                            } else {
+                                                tagPrompt = TagPrompt(
+                                                    tag = null,
+                                                    parentId = parent.id,
+                                                    name = "",
+                                                )
+                                            }
+                                        },
+                                        onEdit = { tag ->
+                                            tagPrompt = TagPrompt(
+                                                tag = tag,
+                                                parentId = tag.parentId,
+                                                name = tag.name,
+                                            )
+                                        },
+                                        onReorder = { ids ->
+                                            val parentId = activeTag1?.id
+                                            if (parentId != null) {
+                                                val scope = injectTextChildTags(groupTags, parentId)
+                                                val byId = scope.associateBy { it.id }
+                                                val ordered = ids.mapNotNull { byId[it] } +
+                                                    scope.filter { it.id !in ids }
+                                                val newById = ordered.mapIndexed { index, tag ->
+                                                    tag.copy(order = index)
+                                                }.associateBy { it.id }
+                                                groupTags = groupTags.map { newById[it.id] ?: it }
+                                            }
+                                        },
+                                        onReorderDone = { ids ->
+                                            val parentId = activeTag1?.id
+                                            selectedGroupId?.let { gid ->
+                                                if (parentId != null) {
+                                                    InjectTextStore.reorderTags(
+                                                        context = context,
+                                                        groupId = gid,
+                                                        parentId = parentId,
+                                                        orderedIds = ids,
+                                                    )
+                                                    reloadGroupData()
+                                                }
+                                            }
+                                        },
+                                    )
+                                }
+                                // ---- 条目按钮网格（与悬浮窗一致）----
+                                val columns = panel.gridColumns.coerceAtLeast(1)
+                                val gridTiles: List<InjectTextEntry?> =
+                                    visibleEntries + listOf<InjectTextEntry?>(null)
+                                gridTiles.chunked(columns).forEach { rowTiles ->
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        rowTiles.forEach { entryOrNull ->
+                                            Box(modifier = Modifier.weight(1f)) {
+                                                if (entryOrNull == null) {
+                                                    InjectTextAddTile(
+                                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                                        heightDp = panel.entryHeightDp,
+                                                        onClick = {
+                                                            val gid = selectedGroupId
+                                                                ?: return@InjectTextAddTile
+                                                            entryEditor = EntryEditor(
+                                                                entry = null,
+                                                                groupId = gid,
+                                                                name = "",
+                                                                type = InjectTextEntryType.TEXT,
+                                                                content = "",
+                                                                timeoutSeconds = InjectTextLimits.DEFAULT_TIMEOUT_SECONDS,
+                                                                // 新条目默认落到当前筛选的标签。
+                                                                tagId = selectedTag2Id ?: selectedTag1Id,
+                                                            )
+                                                        },
+                                                    )
+                                                } else {
+                                                    val entry = entryOrNull
+                                                    val openEditor = {
+                                                        entryEditor = EntryEditor(
+                                                            entry = entry,
+                                                            groupId = entry.groupId,
+                                                            name = entry.name,
+                                                            type = entry.type,
+                                                            content = entry.content,
+                                                            timeoutSeconds = entry.timeoutSeconds,
+                                                            tagId = entry.tagId,
+                                                            triggerWords = entry.triggerWords,
+                                                        )
+                                                    }
+                                                    InjectTextEntryTile(
+                                                        entry = entry,
+                                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        heightDp = panel.entryHeightDp,
+                                                        nameSizeSp = panel.entryNameSizeSp,
+                                                        onClick = openEditor,
+                                                        onLongClick = openEditor,
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        repeat(columns - rowTiles.size) {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                        }
+                                    }
+                                }
+                                if (visibleEntries.isEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.inject_text_empty_hint),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 8.dp),
+                                    )
+                                }
+                                // 旧的分组条目页保留为「排序/管理」入口：长按拖动条目排序。
+                                val manageGroupId = selectedGroupId
+                                if (manageGroupId != null) {
+                                    SettingNavigationRow(
+                                        icon = { label ->
+                                            SymbolsIcon("Edit", contentDescription = label)
+                                        },
+                                        title = stringResource(R.string.inject_text_section_entries),
+                                        subtitle = stringResource(
+                                            R.string.inject_text_group_entries_count,
+                                            groupEntries.size,
+                                        ),
+                                        onClick = { onOpenGroup(manageGroupId) },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                )
+            },
+        )
+    }
+
+    GroupPromptDialog(
+        show = groupPrompt != null,
+        prompt = groupPrompt,
+        onNameChange = { groupPrompt = groupPrompt?.copy(name = it) },
+        onDismiss = { groupPrompt = null },
+        onSave = {
+            groupPrompt?.let { prompt ->
+                val name = prompt.name.trim().take(InjectTextLimits.MAX_GROUP_NAME_LENGTH)
+                if (name.isNotBlank()) {
+                    val target = prompt.group
+                        ?: InjectTextGroup(id = InjectTextStore.newId(), name = name)
+                    InjectTextStore.upsertGroup(context, target.copy(name = name))
+                    reload()
+                }
+            }
+            groupPrompt = null
+        },
+        onDelete = {
+            groupPrompt?.group?.let { group -> InjectTextStore.deleteGroup(context, group.id) }
+            reload()
+            groupPrompt = null
+        },
+        onDismissFinished = { groupPrompt = null },
+    )
+
+    TagPromptDialog(
+        show = tagPrompt != null,
+        prompt = tagPrompt,
+        onNameChange = { tagPrompt = tagPrompt?.copy(name = it) },
+        onDismiss = { tagPrompt = null },
+        onSave = {
+            tagPrompt?.let { prompt ->
+                val name = prompt.name.trim().take(InjectTextLimits.MAX_GROUP_NAME_LENGTH)
+                if (name.isNotBlank()) {
+                    val target = prompt.tag ?: InjectTextTag(
+                        id = InjectTextStore.newId(),
+                        groupId = selectedGroupId ?: "",
+                        parentId = prompt.parentId,
+                        name = name,
+                    )
+                    InjectTextStore.upsertTag(context, target.copy(name = name))
+                    if (prompt.tag == null) {
+                        // 新建后自动选中：一级 → 清空二级；二级 → 选中它所属的一级。
+                        if (target.parentId == null) {
+                            selectedTag1Id = target.id
+                            selectedTag2Id = null
+                        } else {
+                            selectedTag1Id = target.parentId
+                            selectedTag2Id = target.id
+                        }
+                    }
+                    reloadGroupData()
+                }
+            }
+            tagPrompt = null
+        },
+        onDelete = {
+            tagPrompt?.tag?.let { tag ->
+                InjectTextStore.deleteTag(context, tag.id)
+                if (selectedTag1Id == tag.id) {
+                    selectedTag1Id = null
+                    selectedTag2Id = null
+                }
+                if (selectedTag2Id == tag.id) selectedTag2Id = null
+                reloadGroupData()
+            }
+            tagPrompt = null
+        },
+        onDismissFinished = { tagPrompt = null },
+    )
+
+    EntryEditorDialog(
+        show = entryEditor != null,
+        state = entryEditor,
+        tags = groupTags,
+        onChange = { entryEditor = it },
+        onDismiss = { entryEditor = null },
+        onSave = {
+            entryEditor?.let { state ->
+                val name = state.name.trim().take(InjectTextLimits.MAX_NAME_LENGTH)
+                val entry = (state.entry ?: InjectTextEntry(
+                    id = InjectTextStore.newId(),
+                    groupId = state.groupId,
+                    name = "",
+                )).copy(
+                    groupId = state.groupId,
+                    name = name.ifBlank {
+                        state.content.trim().lineSequence().firstOrNull().orEmpty()
+                            .take(InjectTextLimits.MAX_NAME_LENGTH)
+                    },
+                    type = state.type,
+                    content = state.content,
+                    timeoutSeconds = state.timeoutSeconds.coerceIn(
+                        InjectTextLimits.MIN_TIMEOUT_SECONDS,
+                        InjectTextLimits.MAX_TIMEOUT_SECONDS,
+                    ),
+                    tagId = state.tagId,
+                    triggerWords = state.triggerWords,
+                )
+                InjectTextStore.upsertEntry(context, entry)
+                reloadGroupData()
+            }
+            entryEditor = null
+        },
+        onDelete = {
+            entryEditor?.entry?.let { InjectTextStore.deleteEntry(context, it.id) }
+            reloadGroupData()
+            entryEditor = null
+        },
+        onDismissFinished = { entryEditor = null },
+    )
+}
+
+/** 某个分组内部的条目列表：点击编辑，长按拖动排序（旧路由保留，groupId 真正生效）。 */
+@Composable
+fun InjectTextGroupEntriesScreen(
+    groupId: String,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    var groups by remember { mutableStateOf(InjectTextStore.loadGroups(context)) }
+    var entries by remember { mutableStateOf(InjectTextStore.entriesOf(context, groupId)) }
+    var entryEditor by remember { mutableStateOf<EntryEditor?>(null) }
+    val listState = rememberLazyListState()
+    val reorderState = rememberReorderableLazyListState(listState) { from, to ->
+        val fromId = (from.key as? String)?.removePrefix("entry-")
+        val toId = (to.key as? String)?.removePrefix("entry-")
+        val fromIndex = entries.indexOfFirst { it.id == fromId }
+        val toIndex = entries.indexOfFirst { it.id == toId }
+        if (fromIndex >= 0 && toIndex >= 0 && fromIndex != toIndex) {
+            entries = entries.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
+        }
+    }
+
+    LifecycleResumeEffect(Unit) {
+        groups = InjectTextStore.loadGroups(context)
+        entries = InjectTextStore.entriesOf(context, groupId)
+        onPauseOrDispose { }
+    }
+
+    val reload = {
+        groups = InjectTextStore.loadGroups(context)
+        entries = InjectTextStore.entriesOf(context, groupId)
+    }
+    val groupName = groups.firstOrNull { it.id == groupId }?.name.orEmpty()
+
+    SettingsScreenScaffold(
+        listState = listState,
+        title = groupName.ifBlank { stringResource(R.string.inject_text_section_entries) },
+        subtitle = stringResource(R.string.inject_text_group_entries_count, entries.size),
+        onBack = onBack,
+    ) {
+        groupedCardItems(
+            keyPrefix = "inject-text-entry-add",
+            items = buildList {
+                add(
+                    settingsCardScopeItem("entry-add") {
+                        SettingNavigationRow(
+                            icon = { label -> SymbolsIcon("Add", contentDescription = label) },
+                            title = stringResource(R.string.inject_text_entry_new),
+                            subtitle = stringResource(R.string.inject_text_entry_new_desc),
+                            onClick = {
+                                entryEditor = EntryEditor(
+                                    entry = null,
+                                    groupId = groupId,
+                                    name = "",
+                                    type = InjectTextEntryType.TEXT,
+                                    content = "",
+                                    timeoutSeconds = InjectTextLimits.DEFAULT_TIMEOUT_SECONDS,
+                                )
+                            },
+                        )
+                    },
+                )
+            },
+        )
+        item(key = "inject-text-entries-gap") { Spacer(modifier = Modifier.height(12.dp)) }
+        entries.forEachIndexed { index, entry ->
+            val itemKey = "entry-${entry.id}"
+            item(key = itemKey) {
+                ReorderableItem(state = reorderState, key = itemKey) { _ ->
+                    val haptic = LocalHapticFeedback.current
+                    BasicComponent(
+                        modifier = Modifier
+                            .miuixGroupedCardItem(index, entries.size)
+                            .longPressDraggableHandle(
+                                onDragStarted = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                },
+                                onDragStopped = {
+                                    InjectTextStore.reorderEntries(
+                                        context = context,
+                                        groupId = groupId,
+                                        orderedIds = entries.map { it.id },
+                                    )
+                                },
+                            ),
+                        title = entry.name.ifBlank {
+                            entry.content.lineSequence().firstOrNull().orEmpty()
+                                .take(InjectTextLimits.MAX_NAME_LENGTH)
+                        },
+                        summary = if (entry.type == InjectTextEntryType.SHELL) {
+                            stringResource(
+                                R.string.inject_text_entry_shell_summary,
+                                entry.timeoutSeconds,
+                            )
+                        } else {
+                            stringResource(R.string.inject_text_type_text)
+                        },
+                        onClick = {
+                            entryEditor = EntryEditor(
+                                entry = entry,
+                                groupId = entry.groupId,
+                                name = entry.name,
+                                type = entry.type,
+                                content = entry.content,
+                                timeoutSeconds = entry.timeoutSeconds,
+                                tagId = entry.tagId,
+                                triggerWords = entry.triggerWords,
+                            )
+                        },
+                    )
+                }
+            }
+        }
+        item(key = "inject-text-entries-gap-end") {
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+        if (entries.isEmpty()) {
+            item(key = "inject-text-entries-empty") {
+                Text(
+                    text = stringResource(R.string.inject_text_empty_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 28.dp, vertical = 12.dp),
+                )
+            }
+        }
+    }
+
+    EntryEditorDialog(
+        show = entryEditor != null,
+        state = entryEditor,
+        tags = entryEditor?.groupId?.let { InjectTextStore.tagsOfGroup(context, it) }.orEmpty(),
+        onChange = { entryEditor = it },
+        onDismiss = { entryEditor = null },
+        onSave = {
+            entryEditor?.let { state ->
+                val name = state.name.trim().take(InjectTextLimits.MAX_NAME_LENGTH)
+                val entry = (state.entry ?: InjectTextEntry(
+                    id = InjectTextStore.newId(),
+                    groupId = state.groupId,
+                    name = "",
+                )).copy(
+                    groupId = state.groupId,
+                    name = name.ifBlank {
+                        state.content.trim().lineSequence().firstOrNull().orEmpty()
+                            .take(InjectTextLimits.MAX_NAME_LENGTH)
+                    },
+                    type = state.type,
+                    content = state.content,
+                    timeoutSeconds = state.timeoutSeconds.coerceIn(
+                        InjectTextLimits.MIN_TIMEOUT_SECONDS,
+                        InjectTextLimits.MAX_TIMEOUT_SECONDS,
+                    ),
+                    tagId = state.tagId,
+                    triggerWords = state.triggerWords,
+                )
+                InjectTextStore.upsertEntry(context, entry)
+                reload()
+            }
+            entryEditor = null
+        },
+        onDelete = {
+            entryEditor?.entry?.let { InjectTextStore.deleteEntry(context, it.id) }
+            reload()
+            entryEditor = null
+        },
+        onDismissFinished = { entryEditor = null },
+    )
+}
+
+/** 设置页编辑标签：重命名 / 删除；新建时 parentId 决定层级。 */
+private data class TagPrompt(
+    val tag: InjectTextTag?,
+    val parentId: String?,
+    val name: String,
+)
+
+@Composable
+private fun TagPromptDialog(
+    show: Boolean,
+    prompt: TagPrompt?,
+    onNameChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+    onDelete: () -> Unit,
+    onDismissFinished: () -> Unit,
+) {
+    MiuixAdaptiveDialog(
+        onDismissRequest = onDismiss,
+        show = show,
+        onDismissFinished = onDismissFinished,
+        title = stringResource(
+            when {
+                prompt?.tag != null -> R.string.inject_text_tag_edit
+                prompt?.parentId == null -> R.string.inject_text_tag_new_l1
+                else -> R.string.inject_text_tag_new_l2
+            },
+        ),
+        content = {
+            prompt?.let { current ->
+                var nameField by remember(current.tag?.id ?: "new-tag-${current.parentId}") {
+                    mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(current.name))
+                }
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    OutlinedTextField(
+                        value = nameField,
+                        onValueChange = { value ->
+                            nameField = value
+                            onNameChange(value.text)
+                        },
+                        label = { Text(stringResource(R.string.inject_text_tag_name)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    MiuixDialogActionsRow(
+                        actions = buildList {
+                            if (current.tag != null) {
+                                add(MiuixDialogAction(stringResource(R.string.inject_text_delete), onDelete, destructive = true))
+                            }
+                            add(MiuixDialogAction(stringResource(R.string.inject_text_cancel), onDismiss))
+                            add(MiuixDialogAction(stringResource(R.string.inject_text_save), onSave, primary = true))
+                        },
+                    )
+                }
+            }
+        },
+    )
+}
+
+/** 编辑弹窗里"当前光标在哪个框"，决定占位符插到哪里。 */
+private enum class EditorField { NAME, CONTENT }
+
+private data class GroupPrompt(val group: InjectTextGroup?, val name: String)
+
+private data class EntryEditor(
+    val entry: InjectTextEntry?,
+    val groupId: String,
+    val name: String,
+    val type: InjectTextEntryType,
+    val content: String,
+    val timeoutSeconds: Int,
+    /** 条目所属标签：null = 直接属于分组；否则为第一层/第二层标签 id。 */
+    val tagId: String? = null,
+    /** 触发词（每行一个正则）。 */
+    val triggerWords: String = "",
+)
+
+@Composable
+private fun InjectSliderRow(
+    title: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    label: String,
+    steps: Int = 0,
+    onValueChange: (Float) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(text = title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Slider(
+            value = value.coerceIn(range.start, range.endInclusive),
+            onValueChange = onValueChange,
+            valueRange = range,
+            steps = steps,
+        )
+    }
+}
+
+/**
+ * 面板色调选择：第一块是「自动（跟随系统亮/暗主题）」，后面是预设色。
+ *
+ * 布局：4 列圆角色块（选中 = 主色实线框 + 对勾），比原来 24dp 的圆点更好点、也更容易分辨。
+ */
+@Composable
+private fun TintRow(
+    panel: InjectTextPanelSettings,
+    onPickAuto: () -> Unit,
+    onPickTint: (Long) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.inject_text_panel_tint),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        val options: List<Long?> = listOf(null) + InjectTextPanelLimits.TINTS
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            options.chunked(4).forEach { rowOptions ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    rowOptions.forEach { argb ->
+                        if (argb == null) {
+                            AutoTintSwatch(
+                                selected = panel.followSystemTheme,
+                                onClick = onPickAuto,
+                                modifier = Modifier.weight(1f),
+                            )
+                        } else {
+                            TintSwatch(
+                                argb = argb,
+                                selected = !panel.followSystemTheme && argb == panel.tintArgb,
+                                onClick = { onPickTint(argb) },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                    repeat(4 - rowOptions.size) { Spacer(modifier = Modifier.weight(1f)) }
+                }
+            }
+        }
+        Text(
+            text = if (panel.followSystemTheme) {
+                stringResource(R.string.inject_text_panel_tint_auto_desc)
+            } else {
+                stringResource(R.string.inject_text_panel_tint_custom_desc)
+            },
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun EditorPlaceholderChip(text: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(8.dp)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun TintSwatch(
+    argb: Long,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val swatch = Color(argb)
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = modifier
+            .height(44.dp)
+            .clip(shape)
+            .background(swatch)
+            .border(
+                width = if (selected) 2.5.dp else 1.dp,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                },
+                shape = shape,
+            )
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (selected) {
+            val luminance = 0.299f * swatch.red + 0.587f * swatch.green + 0.114f * swatch.blue
+            val checkColor = if (luminance > 0.55f) Color(0xFF1B1B1F) else Color.White
+            androidx.compose.material3.Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = null,
+                tint = checkColor,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AutoTintSwatch(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(14.dp)
+    val gradient = androidx.compose.ui.graphics.Brush.horizontalGradient(
+        listOf(Color(0xFF1C1C1E), Color(0xFFF4F4F7)),
+    )
+    Box(
+        modifier = modifier
+            .height(44.dp)
+            .clip(shape)
+            .background(gradient)
+            .border(
+                width = if (selected) 2.5.dp else 1.dp,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                },
+                shape = shape,
+            )
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = if (selected) {
+                Icons.Default.Check
+            } else {
+                Icons.Filled.BrightnessAuto
+            },
+            contentDescription = stringResource(R.string.inject_text_panel_tint_auto),
+            tint = if (selected) MaterialTheme.colorScheme.primary else Color.White,
+            modifier = Modifier
+                .size(22.dp)
+                .then(
+                    if (!selected) {
+                        // 半透明背景上的图标：垫一层深色圆底，保证在浅色一端也看得清。
+                        Modifier
+                    } else {
+                        Modifier
+                    },
+                ),
+        )
+    }
+}
+
+@Composable
+private fun GroupChip(name: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(50)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(
+                if (selected) {
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                } else {
+                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                },
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    ) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun GroupPromptDialog(
+    show: Boolean,
+    prompt: GroupPrompt?,
+    onNameChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+    onDelete: () -> Unit,
+    onDismissFinished: () -> Unit,
+) {
+    MiuixAdaptiveDialog(
+        onDismissRequest = onDismiss,
+        show = show,
+        onDismissFinished = onDismissFinished,
+        title = stringResource(
+            if (prompt?.group == null) {
+                R.string.inject_text_group_new
+            } else {
+                R.string.inject_text_group_edit
+            },
+        ),
+        content = {
+            prompt?.let { current ->
+                // 光标位置必须由输入框自己持有：父层的 prompt 每次输入都会被 copy 成新对象，
+                // 直接用 String 回填会把 selection 重置（表现为"光标跳到前面"）。
+                var nameField by remember(current.group?.id ?: "new-group") {
+                    mutableStateOf(
+                        androidx.compose.ui.text.input.TextFieldValue(current.name),
+                    )
+                }
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    OutlinedTextField(
+                        value = nameField,
+                        onValueChange = { value ->
+                            nameField = value
+                            onNameChange(value.text)
+                        },
+                        label = { Text(stringResource(R.string.inject_text_group_name)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    MiuixDialogActionsRow(
+                        actions = buildList {
+                            if (current.group != null) {
+                                add(MiuixDialogAction(stringResource(R.string.inject_text_delete), onDelete, destructive = true))
+                            }
+                            add(MiuixDialogAction(stringResource(R.string.inject_text_cancel), onDismiss))
+                            add(MiuixDialogAction(stringResource(R.string.inject_text_save), onSave, primary = true))
+                        },
+                    )
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun EntryEditorDialog(
+    show: Boolean,
+    state: EntryEditor?,
+    tags: List<InjectTextTag>,
+    onChange: (EntryEditor) -> Unit,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+    onDelete: () -> Unit,
+    onDismissFinished: () -> Unit,
+) {
+    val context = LocalContext.current
+    MiuixAdaptiveDialog(
+        onDismissRequest = onDismiss,
+        show = show,
+        onDismissFinished = onDismissFinished,
+        title = stringResource(
+            if (state?.entry == null) {
+                R.string.inject_text_entry_new
+            } else {
+                R.string.inject_text_entry_edit
+            },
+        ),
+        content = {
+            state?.let { current ->
+                // 同上：名称与内容各自持有 TextFieldValue，输入时光标不被父层重建打断。
+                var triggerField by remember(current.entry?.id ?: "new-entry") {
+                    mutableStateOf(
+                        androidx.compose.ui.text.input.TextFieldValue(current.triggerWords),
+                    )
+                }
+                var nameField by remember(current.entry?.id ?: "new-entry") {
+                    mutableStateOf(
+                        androidx.compose.ui.text.input.TextFieldValue(current.name),
+                    )
+                }
+                var contentField by remember(current.entry?.id ?: "new-entry") {
+                    mutableStateOf(
+                        androidx.compose.ui.text.input.TextFieldValue(current.content),
+                    )
+                }
+                // 占位符插到"当前有光标的那个框"：名称还是内容。
+                var focusedField by remember(current.entry?.id ?: "new-entry") {
+                    mutableStateOf(EditorField.CONTENT)
+                }
+                val insertToken: (String) -> Unit = { token ->
+                    fun insertInto(
+                        value: androidx.compose.ui.text.input.TextFieldValue,
+                    ): androidx.compose.ui.text.input.TextFieldValue {
+                        val start = value.selection.start.coerceIn(0, value.text.length)
+                        val end = value.selection.end.coerceIn(0, value.text.length)
+                        val from = minOf(start, end)
+                        val to = maxOf(start, end)
+                        val text = value.text.replaceRange(from, to, token)
+                        return androidx.compose.ui.text.input.TextFieldValue(
+                            text = text,
+                            selection = androidx.compose.ui.text.TextRange(from + token.length),
+                        )
+                    }
+                    when (focusedField) {
+                        EditorField.NAME -> {
+                            nameField = insertInto(nameField)
+                            onChange(current.copy(name = nameField.text))
+                        }
+                        EditorField.CONTENT -> {
+                            contentField = insertInto(contentField)
+                            onChange(current.copy(content = contentField.text))
+                        }
+                    }
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        // 窗口调高；底部按钮行固定，不跟内容一起滚动。
+                        .heightIn(max = 880.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                    OutlinedTextField(
+                        value = triggerField,
+                        onValueChange = { value ->
+                            triggerField = value
+                            onChange(current.copy(triggerWords = value.text))
+                        },
+                        label = { Text(stringResource(R.string.inject_text_trigger_words)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 3,
+                    )
+                    OutlinedTextField(
+                        value = nameField,
+                        onValueChange = { value ->
+                            nameField = value
+                            onChange(current.copy(name = value.text))
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { state ->
+                                if (state.isFocused) focusedField = EditorField.NAME
+                            },
+                        label = { Text(stringResource(R.string.inject_text_name)) },
+                        singleLine = true,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TypeChip(
+                            text = stringResource(R.string.inject_text_type_text),
+                            selected = current.type == InjectTextEntryType.TEXT,
+                            onClick = { onChange(current.copy(type = InjectTextEntryType.TEXT)) },
+                        )
+                        TypeChip(
+                            text = stringResource(R.string.inject_text_type_shell),
+                            selected = current.type == InjectTextEntryType.SHELL,
+                            onClick = {
+                                onChange(current.copy(type = InjectTextEntryType.SHELL))
+                            },
+                        )
+                    }
+                    // 所属分组：与设置页一致的分组芯片行（只用来选，不在这里增删）。
+                    val allGroups = remember(current.groupId) {
+                        InjectTextStore.loadGroups(context)
+                    }
+                    val editorTags = remember(current.groupId) {
+                        InjectTextStore.tagsOfGroup(context, current.groupId)
+                    }
+                    val l1Tags = injectTextTopLevelTags(editorTags, current.groupId)
+                    val currentTag = editorTags.firstOrNull { it.id == current.tagId }
+                    val selectedL1 = l1Tags.firstOrNull { it.id == current.tagId }
+                        ?: currentTag?.parentId?.let { pid ->
+                            l1Tags.firstOrNull { it.id == pid }
+                        }
+                    val l2Tags = injectTextChildTags(editorTags, selectedL1?.id)
+                    val selectedL2 = l2Tags.firstOrNull { it.id == current.tagId }
+                    Text(
+                        text = stringResource(R.string.inject_text_section_groups),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    InjectTextGroupChipsRow(
+                        groups = allGroups,
+                        selectedGroupId = current.groupId,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        interactive = true,
+                        onSelectGroup = { gid ->
+                            onChange(current.copy(groupId = gid, tagId = null))
+                        },
+                    )
+                    Text(
+                        text = stringResource(R.string.inject_text_tag_section_l1),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    InjectTextTagRow(
+                        tags = l1Tags,
+                        selectedTag = selectedL1,
+                        allLabel = stringResource(R.string.inject_text_tag_all),
+                        editLabel = stringResource(R.string.inject_text_tag_edit_action),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        interactive = true,
+                        canAdd = false,
+                        onSelect = { id -> onChange(current.copy(tagId = id)) },
+                        onAdd = {},
+                        onEdit = {},
+                        onReorder = {},
+                        onReorderDone = {},
+                        showAdd = false,
+                        showEdit = false,
+                    )
+                    Text(
+                        text = stringResource(R.string.inject_text_tag_section_l2),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    InjectTextTagRow(
+                        tags = l2Tags,
+                        selectedTag = selectedL2,
+                        allLabel = stringResource(R.string.inject_text_tag_all),
+                        editLabel = stringResource(R.string.inject_text_tag_edit_action),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        interactive = true,
+                        canAdd = false,
+                        onSelect = { id ->
+                            onChange(current.copy(tagId = id ?: selectedL1?.id))
+                        },
+                        onAdd = {},
+                        onEdit = {},
+                        onReorder = {},
+                        onReorderDone = {},
+                        showAdd = false,
+                        showEdit = false,
+                    )
+                    OutlinedTextField(
+                        value = contentField,
+                        onValueChange = { value ->
+                            contentField = value
+                            onChange(current.copy(content = value.text))
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { state ->
+                                if (state.isFocused) focusedField = EditorField.CONTENT
+                            },
+                        label = {
+                            Text(
+                                stringResource(
+                                    if (current.type == InjectTextEntryType.SHELL) {
+                                        R.string.inject_text_content_shell
+                                    } else {
+                                        R.string.inject_text_content_text
+                                    },
+                                ),
+                            )
+                        },
+                        minLines = 12,
+                        maxLines = 24,
+                    )
+                    // 占位符：多行紧凑铺开（原来的 TextButton 自带 48dp 最小高度，行间距过大）。
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        InjectTextPlaceholders.KEYS.chunked(4).forEach { rowKeys ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                rowKeys.forEach { key ->
+                                    EditorPlaceholderChip(
+                                        text = InjectTextPlaceholders.describe(key),
+                                        onClick = {
+                                            insertToken(InjectTextPlaceholders.token(key))
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    if (current.type == InjectTextEntryType.SHELL) {
+                        Text(
+                            text = stringResource(
+                                R.string.inject_text_timeout_value,
+                                current.timeoutSeconds,
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Slider(
+                            value = current.timeoutSeconds.toFloat(),
+                            onValueChange = {
+                                onChange(current.copy(timeoutSeconds = it.toInt()))
+                            },
+                            valueRange = InjectTextLimits.MIN_TIMEOUT_SECONDS.toFloat()..
+                                InjectTextLimits.MAX_TIMEOUT_SECONDS.toFloat(),
+                            steps = InjectTextLimits.MAX_TIMEOUT_SECONDS -
+                                InjectTextLimits.MIN_TIMEOUT_SECONDS - 1,
+                        )
+                    }
+                    }
+                    MiuixDialogActionsRow(
+                        actions = buildList {
+                            if (current.entry != null) {
+                                add(MiuixDialogAction(stringResource(R.string.inject_text_delete), onDelete, destructive = true))
+                            }
+                            add(MiuixDialogAction(stringResource(R.string.inject_text_cancel), onDismiss))
+                            add(MiuixDialogAction(stringResource(R.string.inject_text_save), onSave, primary = true))
+                        },
+                    )
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun TypeChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(50)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(
+                if (selected) {
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                } else {
+                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                },
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        )
+    }
+}
+
+/**
+ * 面板外观预览：尺寸 / 色调 / 透明度 / 网格列数一起看。
+ *
+ * 毛玻璃没法在 Compose 里预览（真效果来自系统跨窗口模糊），所以这里只画背景，
+ * 提示文字里说明这一点，免得用户以为"调了没反应"。
+ */
+/**
+ * 面板预览：**直接复用真面板的 composable**（`InjectTextPanelContent`），
+ * 只是画在页面里、关掉交互。
+ *
+ * 以前这里是手画的一套"示意格子"，和真面板永远对不上——参数一改，预览是预览、面板是面板。
+ * 现在两者同一份 UI，尺寸 / 色调 / 透明度 / 网格列数一定一致。
+ */
+@Composable
+private fun PanelPreview(panel: InjectTextPanelSettings) {
+    val context = LocalContext.current
+    // 组合期先取好文案：remember 的 lambda 不是 @Composable，里面不能调 stringResource。
+    val sampleTextLabel = stringResource(R.string.inject_text_preview_sample_text)
+    val sampleShellLabel = stringResource(R.string.inject_text_preview_sample_shell)
+    val groups = remember { InjectTextStore.loadGroups(context) }
+    val firstGroup = groups.firstOrNull()
+    val realEntries = remember(groups) {
+        firstGroup?.let { InjectTextStore.entriesOf(context, it.id) }.orEmpty()
+    }
+    val entries = if (realEntries.isNotEmpty()) {
+        realEntries.take(6)
+    } else {
+        // 空库也要看得出排布，给两条示例（仅预览，不写库）
+        listOf(
+            InjectTextEntry(
+                id = "preview-1",
+                groupId = firstGroup?.id.orEmpty(),
+                name = sampleTextLabel,
+                type = InjectTextEntryType.TEXT,
+            ),
+            InjectTextEntry(
+                id = "preview-2",
+                groupId = firstGroup?.id.orEmpty(),
+                name = sampleShellLabel,
+                type = InjectTextEntryType.SHELL,
+            ),
+        )
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.inject_text_preview_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                .padding(vertical = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            InjectTextPanelContent(
+                groups = groups,
+                selectedGroupId = groups.firstOrNull()?.id,
+                entries = entries,
+                panel = panel,
+                interactive = false,
+            )
+        }
+        Button(
+            onClick = { InjectTextOverlayWindow.show(context) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.inject_text_run_now))
+        }
+    }
+}

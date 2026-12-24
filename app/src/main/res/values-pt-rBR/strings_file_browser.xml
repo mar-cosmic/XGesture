@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="file_browser_title">Explorador de arquivos</string>
+    <string name="file_browser_entry_desc">Navegue pela raiz do sistema, pelo armazenamento interno e por Android/data.</string>
+
+    <string name="file_browser_search_hint">Pesquisar nesta pasta</string>
+    <string name="file_browser_crumb_root">Raiz</string>
+    <string name="file_browser_crumb_internal">Armazenamento interno</string>
+
+    <string name="file_browser_quick_root">Raiz do sistema</string>
+    <string name="file_browser_quick_internal">Armazenamento interno</string>
+    <string name="file_browser_quick_android_data">Android/data</string>
+    <string name="file_browser_quick_download">Downloads</string>
+    <string name="file_browser_quick_app_data">Dados de apps</string>
+
+    <string name="file_browser_access_detecting">Verificando…</string>
+    <string name="file_browser_access_root">Root</string>
+    <string name="file_browser_access_shizuku">Shizuku</string>
+    <string name="file_browser_access_all_files">Todos os arquivos</string>
+    <string name="file_browser_access_limited">Limitado</string>
+
+    <string name="file_browser_refresh">Atualizar</string>
+    <string name="file_browser_menu">Mais opções</string>
+    <string name="file_browser_close">Fechar</string>
+
+    <string name="file_browser_sort_name">Nome</string>
+    <string name="file_browser_sort_time">Data de modificação</string>
+    <string name="file_browser_sort_size">Tamanho</string>
+    <string name="file_browser_sort_asc">Crescente</string>
+    <string name="file_browser_sort_desc">Decrescente</string>
+    <string name="file_browser_show_hidden">Mostrar arquivos ocultos</string>
+    <string name="file_browser_copy_current_path">Copiar caminho atual</string>
+
+    <string name="file_browser_empty_dir">Esta pasta está vazia.</string>
+    <string name="file_browser_empty_search">Nenhum arquivo correspondente.</string>
+    <string name="file_browser_loading">Lendo…</string>
+    <string name="file_browser_truncated">Mostrando apenas os primeiros %1$d itens.</string>
+    <string name="file_browser_item_count">%1$d itens</string>
+
+    <string name="file_browser_banner_limited">Acesso limitado: apenas arquivos visíveis para este app são mostrados.</string>
+    <string name="file_browser_grant_all_files">Conceder acesso a todos os arquivos</string>
+    <string name="file_browser_grant_shizuku">Conceder Shizuku</string>
+    <string name="file_browser_retry">Tentar novamente</string>
+
+    <string name="file_browser_error_permission">Não foi possível acessar esta pasta</string>
+    <string name="file_browser_error_permission_hint">A pasta existe, mas este app não tem permissão de leitura.</string>
+    <string name="file_browser_error_needs_root">Root necessário</string>
+    <string name="file_browser_error_needs_root_hint">O Shizuku roda como usuário shell e não pode ler /data. Mude para o modo Root e tente novamente.</string>
+    <string name="file_browser_error_privilege">Acesso privilegiado necessário</string>
+    <string name="file_browser_error_privilege_shizuku_hint">Inicie o Shizuku e conceda a permissão, depois tente novamente.</string>
+    <string name="file_browser_error_privilege_root_hint">O Root não foi concedido. Autorize o Root nas configurações do app e tente novamente.</string>
+    <string name="file_browser_error_not_found">Pasta não encontrada</string>
+    <string name="file_browser_error_not_dir">Não é uma pasta</string>
+    <string name="file_browser_error_timeout">A leitura expirou</string>
+    <string name="file_browser_error_unknown">Falha ao ler esta pasta</string>
+
+    <string name="file_browser_kind_folder">Pasta</string>
+    <string name="file_browser_kind_link">Atalho</string>
+    <string name="file_browser_kind_file">Arquivo</string>
+
+    <string name="file_browser_details_title">Detalhes</string>
+    <string name="file_browser_detail_name">Nome</string>
+    <string name="file_browser_detail_path">Caminho</string>
+    <string name="file_browser_detail_size">Tamanho</string>
+    <string name="file_browser_detail_modified">Modificado</string>
+    <string name="file_browser_detail_permissions">Permissões</string>
+    <string name="file_browser_detail_type">Tipo</string>
+    <string name="file_browser_copy_path">Copiar caminho</string>
+    <string name="file_browser_copied">Copiado</string>
+
+    <string name="file_browser_card_title">Arquivos</string>
+    <string name="file_browser_card_available">%1$s livres</string>
+    <string name="file_browser_card_size_loading">Lendo o armazenamento…</string>
+    <string name="file_browser_card_used_of_total">%1$s usados / %2$s no total</string>
+    <string name="file_browser_pin_current">Fixar no Menu rápido</string>
+    <string name="file_browser_unpin_current">Desafixar do Menu rápido</string>
+    <string name="file_browser_footer_count_size">%1$d itens — %2$s neste nível</string>
+    <string name="file_browser_footer_count_directory">%1$d itens — %2$s no total</string>
+    <string name="file_browser_size_calculating">Calculando…</string>
+    <string name="file_browser_size_unavailable">indisponível</string>
+    <string name="file_browser_compute_size">Tamanho</string>
+    <string name="file_browser_category_pictures">Imagens</string>
+    <string name="file_browser_category_music">Música</string>
+    <string name="file_browser_category_videos">Vídeos</string>
+    <string name="file_browser_category_documents">Documentos</string>
+    <string name="file_browser_jump_path">Ir para o caminho</string>
+    <string name="file_browser_jump_hint">Caminho absoluto, ex.: /data/data</string>
+    <string name="file_browser_go">Ir</string>
+    <string name="file_browser_cancel">Cancelar</string>
+    <string name="file_browser_open_with">Abrir com…</string>
+    <string name="file_browser_export_open">Exportar e abrir</string>
+    <string name="file_browser_exporting">Exportando…</string>
+    <string name="file_browser_export_failed">Falha na exportação</string>
+    <string name="file_browser_new_folder">Nova pasta</string>
+    <string name="file_browser_rename">Renomear</string>
+    <string name="file_browser_delete">Excluir</string>
+    <string name="file_browser_delete_message">Excluir “%1$s” e seu conteúdo? Isso não pode ser desfeito.</string>
+    <string name="file_browser_name_hint">Nome</string>
+    <string name="file_browser_create">Criar</string>
+    <string name="file_browser_operation_failed">Falha na operação</string>
+    <string name="file_browser_recursive_search">Busca recursiva</string>
+    <string name="file_browser_search_results">Resultados da busca</string>
+    <string name="file_browser_search_empty">Nenhum resultado</string>
+    <string name="file_browser_search_hint_recursive">O nome contém…</string>
+    <string name="file_browser_quick_obb">Android/obb</string>
+    <string name="file_browser_selected_count">%1$d selecionados</string>
+    <string name="file_browser_copy">Copiar</string>
+    <string name="file_browser_move">Mover</string>
+    <string name="file_browser_paste_here">Colar aqui</string>
+    <string name="file_browser_clipboard_copy">%1$d item(ns) copiado(s)</string>
+    <string name="file_browser_clipboard_move">%1$d item(ns) recortado(s)</string>
+    <string name="file_browser_selection_details">Detalhes</string>
+    <string name="file_browser_delete_selected_message">Excluir %1$d item(ns) selecionado(s)? Isso não pode ser desfeito.</string>
+    <string name="file_browser_conflict_title">Conflito de nome</string>
+    <string name="file_browser_conflict_message">%1$d item(ns) já existe(m) nesta pasta.</string>
+    <string name="file_browser_conflict_rename">Manter ambos</string>
+    <string name="file_browser_conflict_overwrite">Substituir</string>
+    <string name="file_browser_conflict_skip">Pular</string>
+    <string name="file_browser_trash_count">%1$d item(ns) movido(s) para a lixeira</string>
+    <string name="file_browser_undo">Desfazer</string>
+    <string name="file_browser_favorites">Favoritos</string>
+    <string name="file_browser_favorite_add">Favoritar esta pasta</string>
+    <string name="file_browser_favorite_remove">Remover dos favoritos</string>
+    <string name="file_browser_favorites_empty">Nenhum favorito ainda</string>
+    <string name="file_browser_restore_shortcuts">Restaurar atalhos integrados</string>
+    <string name="file_browser_image_open">Abrir</string>
+    <string name="file_browser_share">Compartilhar</string>
+    <string name="file_browser_add_to_home">Adicionar à tela inicial</string>
+    <string name="file_browser_add_to_home_failed">Não foi possível adicionar o atalho</string>
+
+    
+    <string name="file_browser_failed_count">%1$d item(ns) falharam</string>
+    <string name="file_browser_skipped_count">%1$d item(ns) pulados</string>
+    <string name="file_browser_cancelled">Cancelado</string>
+    <string name="file_browser_delete_failed">Falha ao excluir</string>
+    <string name="file_browser_restore_failed">%1$d item(ns) não foram restaurados</string>
+    <string name="file_browser_edit">Editar</string>
+    <string name="file_browser_sharing">Compartilhando…</string>
+    <string name="file_browser_share_image">Compartilhar imagem</string>
+    <string name="file_browser_share_failed">Falha ao compartilhar: %1$s</string>
+    <string name="file_browser_share_files">Compartilhar arquivos</string>
+</resources>

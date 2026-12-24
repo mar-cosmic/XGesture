@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面滚动（独立资源文件，避免改动现有 strings.xml）。 -->
+<resources>
+    <string name="page_scroll_action_name">ページスクロール</string>
+    <string name="page_scroll_action_description">ページをなめらかにスクロールし続けるフローティングバーを開きます。一時停止するか閉じるまで動作します。</string>
+
+    <string name="page_scroll_reverse_direction">スクロール方向を反転</string>
+    <string name="page_scroll_slower">スクロールを遅く</string>
+    <string name="page_scroll_faster">スクロールを速く</string>
+    <string name="page_scroll_pause">スクロールを一時停止</string>
+    <string name="page_scroll_resume">スクロールを再開</string>
+    <string name="page_scroll_close">スクロールバーを閉じる</string>
+
+    <string name="page_scroll_unavailable">この画面にはスクロールできる内容がありません。</string>
+    <string name="page_scroll_service_unavailable">アクセシビリティサービスが動作していません。</string>
+    <string name="page_scroll_requires_android_n">なめらかなスクロールには Android 7.0 以降が必要です。</string>
+
+    <string name="page_scroll_prefs_title">ページスクロール</string>
+    <string name="page_scroll_prefs_behavior">動作</string>
+    <string name="page_scroll_prefs_appearance">外観</string>
+    <string name="page_scroll_behavior_hint">「継続」トリガーモード：指を押したまま上下に動かすと 1 ページずつスクロールし、離すと停止します（バーは表示されません）。\nその他のトリガーモード：フローティングバーが表示され、ページがスクロールし続けます。バーのボタンで一時停止・速度変更・終了ができます。</string>
+    <string name="page_scroll_speed_title">既定のスクロール速度</string>
+    <string name="page_scroll_speed_value">速度 %1$d / %2$d</string>
+    <string name="page_scroll_bar_idle_alpha_title">アイドル時の不透明度</string>
+    <string name="page_scroll_bar_idle_alpha_summary">バーに 4 秒間触れなかったときの不透明度。最小にすると完全に透明になりますが、同じ位置をタップすれば操作できます。</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="extension_shortcut_test_title">Atalhos</string>
+    <string name="extension_shortcut_test_subtitle">Escaneie atalhos estáticos, dinâmicos e fixados; inicie, salve ou fixe-os</string>
+
+    <string name="shortcut_test_title">Atalhos</string>
+    <string name="shortcut_test_tip">Leitura somente do serviço de atalhos do sistema via dumpsys shortcut. Shizuku ou root é necessário. Tocar em um atalho apenas o inicia pela API do sistema.</string>
+    <string name="shortcut_test_search_hint">Buscar app, pacote ou atalho</string>
+    <string name="shortcut_test_status_loading">Escaneando…</string>
+    <string name="shortcut_test_status_ready">Escaneamento concluído</string>
+    <string name="shortcut_test_status_failed">Falha no escaneamento</string>
+    <string name="shortcut_test_status_detail">%1$d apps · fixados %2$d / dinâmicos %3$d / estáticos %4$d</string>
+    <string name="shortcut_test_status_meta">%1$d ms · bruto %2$d KB</string>
+    <string name="shortcut_test_results">Resultados (%1$d)</string>
+    <string name="shortcut_test_empty">Nenhum atalho encontrado</string>
+    <string name="shortcut_test_search_empty">Nenhum atalho correspondente</string>
+    <string name="shortcut_test_no_privilege">É necessário acesso Shizuku ou root. Ative-o nas Configurações primeiro.</string>
+    <string name="shortcut_test_command_failed">dumpsys shortcut falhou: %1$s</string>
+    <string name="shortcut_test_empty_output">dumpsys shortcut não retornou saída</string>
+    <string name="shortcut_test_parse_empty">Não foi possível analisar nenhum bloco ShortcutInfo (%1$s)</string>
+    <string name="shortcut_test_kind_pinned">Fixado</string>
+    <string name="shortcut_test_kind_dynamic">Dinâmico</string>
+    <string name="shortcut_test_kind_static">Estático</string>
+    <string name="shortcut_test_copy">Copiar comando intent</string>
+    <string name="shortcut_test_copied">Comando intent copiado</string>
+    <string name="shortcut_test_copy_failed">Não foi possível copiar as informações do atalho</string>
+    <string name="shortcut_test_launch">Executar comando</string>
+    <string name="shortcut_test_launch_failed">Falha no comando</string>
+    <string name="shortcut_test_rescan">Escanear novamente</string>
+    <string name="shortcut_test_source_root">Root</string>
+    <string name="shortcut_test_source_shizuku">Shizuku</string>
+    <string name="shortcut_port_tip">Escaneie o serviço de atalhos do sistema e inicie pelo lançador unificado de atalhos como Shizuku ou root.</string>
+    <string name="shortcut_port_loading">Carregando atalhos…</string>
+    <string name="shortcut_port_ready">%1$d atalhos</string>
+    <string name="shortcut_port_exec_success">Comando bem-sucedido: %1$s</string>
+    <string name="shortcut_port_exec_failed">Falha no comando: %1$s</string>
+    <string name="shortcut_port_mode">Modo %1$s</string>
+    <string name="shortcut_port_root">Root</string>
+    <string name="shortcut_port_shizuku">Shizuku</string>
+    <string name="shortcut_port_unknown">—</string>
+    <string name="shortcut_port_rescan">Escanear novamente</string>
+    <string name="shortcut_port_apps">%1$d apps</string>
+    <string name="shortcut_port_kinds">Fixados %1$d / Dinâmicos %2$d / Estáticos %3$d</string>
+    <string name="shortcut_port_duration">%1$d ms</string>
+    <string name="shortcut_port_exec_no_output">Nenhuma saída do am</string>
+</resources>

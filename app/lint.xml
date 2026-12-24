@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Ship xxhdpi/.9 assets primarily; duplicating every density bloats APK without benefit. -->
+    <issue id="IconDensities" severity="ignore" />
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+    <!-- Dependency bumps are tracked separately; do not fail/noise lint on newer library versions. -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <!-- APK ships arm64 native libs only by design; ChromeOS x86_64 is out of scope. -->
+    <issue id="ChromeOsAbiSupport" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <!-- Monet color utilities are library-group restricted but used for palette-style schemes. -->
+    <issue id="RestrictedApi">
+        <ignore path="src/main/java/com/slideindex/app/ui/theme/SlideIndexColorSchemes.kt" />
+    </issue>
+</lint>

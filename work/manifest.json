@@ -1,0 +1,167 @@
+[
+ {
+  "chunk": "strings__00.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__01.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__02.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__03.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__04.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__05.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__06.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__07.xml",
+  "source_file": "strings.xml",
+  "count": 900
+ },
+ {
+  "chunk": "strings__08.xml",
+  "source_file": "strings.xml",
+  "count": 58
+ },
+ {
+  "chunk": "strings_action_center__00.xml",
+  "source_file": "strings_action_center.xml",
+  "count": 130
+ },
+ {
+  "chunk": "strings_app_carousel_switcher__00.xml",
+  "source_file": "strings_app_carousel_switcher.xml",
+  "count": 7
+ },
+ {
+  "chunk": "strings_carrier_controls__00.xml",
+  "source_file": "strings_carrier_controls.xml",
+  "count": 134
+ },
+ {
+  "chunk": "strings_dachshund__00.xml",
+  "source_file": "strings_dachshund.xml",
+  "count": 31
+ },
+ {
+  "chunk": "strings_drag_drop_flow__00.xml",
+  "source_file": "strings_drag_drop_flow.xml",
+  "count": 133
+ },
+ {
+  "chunk": "strings_dynamic_shortcuts__00.xml",
+  "source_file": "strings_dynamic_shortcuts.xml",
+  "count": 24
+ },
+ {
+  "chunk": "strings_file_browser__00.xml",
+  "source_file": "strings_file_browser.xml",
+  "count": 126
+ },
+ {
+  "chunk": "strings_file_browser_media__00.xml",
+  "source_file": "strings_file_browser_media.xml",
+  "count": 30
+ },
+ {
+  "chunk": "strings_fv_gesture__00.xml",
+  "source_file": "strings_fv_gesture.xml",
+  "count": 22
+ },
+ {
+  "chunk": "strings_fv_longshot__00.xml",
+  "source_file": "strings_fv_longshot.xml",
+  "count": 13
+ },
+ {
+  "chunk": "strings_link_dispatch__00.xml",
+  "source_file": "strings_link_dispatch.xml",
+  "count": 81
+ },
+ {
+  "chunk": "strings_macro__00.xml",
+  "source_file": "strings_macro.xml",
+  "count": 20
+ },
+ {
+  "chunk": "strings_macro_record__00.xml",
+  "source_file": "strings_macro_record.xml",
+  "count": 14
+ },
+ {
+  "chunk": "strings_macro_ui__00.xml",
+  "source_file": "strings_macro_ui.xml",
+  "count": 43
+ },
+ {
+  "chunk": "strings_move_screen__00.xml",
+  "source_file": "strings_move_screen.xml",
+  "count": 6
+ },
+ {
+  "chunk": "strings_multitouch__00.xml",
+  "source_file": "strings_multitouch.xml",
+  "count": 97
+ },
+ {
+  "chunk": "strings_overlay_panels__00.xml",
+  "source_file": "strings_overlay_panels.xml",
+  "count": 11
+ },
+ {
+  "chunk": "strings_page_scroll__00.xml",
+  "source_file": "strings_page_scroll.xml",
+  "count": 19
+ },
+ {
+  "chunk": "strings_physical_key__00.xml",
+  "source_file": "strings_physical_key.xml",
+  "count": 50
+ },
+ {
+  "chunk": "strings_quick_menu_home__00.xml",
+  "source_file": "strings_quick_menu_home.xml",
+  "count": 4
+ },
+ {
+  "chunk": "strings_quickmenu_macro__00.xml",
+  "source_file": "strings_quickmenu_macro.xml",
+  "count": 2
+ },
+ {
+  "chunk": "strings_shortcut_test__00.xml",
+  "source_file": "strings_shortcut_test.xml",
+  "count": 42
+ },
+ {
+  "chunk": "strings_toast_history__00.xml",
+  "source_file": "strings_toast_history.xml",
+  "count": 13
+ },
+ {
+  "chunk": "strings_widget_controls__00.xml",
+  "source_file": "strings_widget_controls.xml",
+  "count": 95
+ }
+]

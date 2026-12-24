@@ -1,0 +1,193 @@
+package com.slideindex.app.ui.notificationrule
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Checkbox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.slideindex.app.R
+import com.slideindex.app.notification.NotificationFilterRule
+import com.slideindex.app.notification.NotificationRuleActionType
+import com.slideindex.app.notification.RuleActionEntry
+import com.slideindex.app.ui.miuix.MiuixLabeledTextField
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.preference.CheckboxPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+
+@Composable
+internal fun NotificationRuleActionPicker(
+    actionEntries: List<RuleActionEntry>,
+    onActionEntriesChange: (List<RuleActionEntry>) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 8.dp),
+        ) {
+            NotificationRuleSectionHeading(
+                text = stringResource(R.string.notification_rule_actions),
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            NotificationRuleActionType.entries.forEach { type ->
+                val selected = actionEntries.any { it.type == type }
+                CheckboxPreference(
+                    title = actionTypeLabel(type),
+                    checked = selected,
+                    onCheckedChange = { enabled ->
+                        onActionEntriesChange(
+                            if (enabled) {
+                                actionEntries + NotificationFilterRule.defaultAction(type)
+                            } else {
+                                actionEntries.filterNot { it.type == type }
+                            },
+                        )
+                    },
+                )
+                if (selected) {
+                    ActionConfigFields(
+                        entry = actionEntries.first { it.type == type },
+                        onChange = { updated ->
+                            onActionEntriesChange(actionEntries.map { if (it.type == type) updated else it })
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionConfigFields(
+    entry: RuleActionEntry,
+    onChange: (RuleActionEntry) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        when (entry.type) {
+            NotificationRuleActionType.HIDE -> {
+                MiuixLabeledTextField(
+                    value = entry.delayTimeMs.toString(),
+                    onValueChange = { onChange(entry.copy(delayTimeMs = it.toLongOrNull() ?: 0)) },
+                    label = stringResource(R.string.notification_rule_action_delay),
+                )
+                CheckboxPreference(
+                    title = stringResource(R.string.notification_rule_action_include_ongoing),
+                    checked = entry.includeOngoing,
+                    onCheckedChange = { onChange(entry.copy(includeOngoing = it)) },
+                )
+            }
+            NotificationRuleActionType.LATER -> {
+                // 推迟时间要保留「用户正在输入的原文」：如果 value 直接取
+                // msToTimeString(parseTimeMs(原文))，敲下第一个字符就会被格式化回 "00:00"，
+                // 光标跳到末尾，实际上没法把时间打进去。空串表示未设置（此前会被 parse 成 0，
+                // 即「推迟到 00:00」，与空输入框的语义不符）。
+                var rawText by remember {
+                    mutableStateOf(entry.laterTimesMs.firstOrNull()?.let(::msToTimeString).orEmpty())
+                }
+                MiuixLabeledTextField(
+                    value = rawText,
+                    onValueChange = { newText ->
+                        rawText = newText
+                        onChange(
+                            entry.copy(
+                                laterTimesMs = if (newText.isBlank()) {
+                                    emptyList()
+                                } else {
+                                    listOf(parseTimeMs(newText))
+                                },
+                            ),
+                        )
+                    },
+                    label = stringResource(R.string.notification_rule_action_later_time),
+                )
+            }
+            NotificationRuleActionType.REPLACE -> {
+                MiuixLabeledTextField(
+                    value = entry.replaceTitle.orEmpty(),
+                    onValueChange = { onChange(entry.copy(replaceTitle = it)) },
+                    label = stringResource(R.string.notification_rule_action_replace_title),
+                )
+                MiuixLabeledTextField(
+                    value = entry.replaceMessage.orEmpty(),
+                    onValueChange = { onChange(entry.copy(replaceMessage = it)) },
+                    label = stringResource(R.string.notification_rule_action_replace_message),
+                )
+            }
+            NotificationRuleActionType.CHANGE_SOUND -> {
+                MiuixLabeledTextField(
+                    value = entry.soundUri.orEmpty(),
+                    onValueChange = { onChange(entry.copy(soundUri = it)) },
+                    label = stringResource(R.string.notification_rule_action_sound_uri),
+                )
+            }
+            NotificationRuleActionType.TTS -> {
+                MiuixLabeledTextField(
+                    value = entry.ttsTemplate.orEmpty(),
+                    onValueChange = { onChange(entry.copy(ttsTemplate = it)) },
+                    label = stringResource(R.string.notification_rule_action_tts_template),
+                )
+            }
+            NotificationRuleActionType.CLICK_BUTTON -> {
+                var rawText by remember { mutableStateOf(entry.buttonNames.joinToString("\n")) }
+                MiuixLabeledTextField(
+                    value = rawText,
+                    onValueChange = { newText ->
+                        rawText = newText
+                        onChange(entry.copy(buttonNames = parseLines(newText)))
+                    },
+                    label = stringResource(R.string.notification_rule_action_button_names),
+                    singleLine = false,
+                    minLines = 3,
+                    maxLines = 6,
+                )
+            }
+            NotificationRuleActionType.WEBHOOK -> {
+                MiuixLabeledTextField(
+                    value = entry.webhookUrl.orEmpty(),
+                    onValueChange = { onChange(entry.copy(webhookUrl = it)) },
+                    label = stringResource(R.string.notification_rule_action_webhook_url),
+                )
+                MiuixLabeledTextField(
+                    value = entry.webhookBody.orEmpty(),
+                    onValueChange = { onChange(entry.copy(webhookBody = it)) },
+                    label = stringResource(R.string.notification_rule_action_webhook_body),
+                    singleLine = false,
+                    minLines = 2,
+                    maxLines = 6,
+                )
+            }
+            else -> Unit
+        }
+    }
+}
+
+@Composable
+fun actionTypeLabel(type: NotificationRuleActionType): String = when (type) {
+    NotificationRuleActionType.HIDE -> stringResource(R.string.notification_rule_action_hide)
+    NotificationRuleActionType.MUTE -> stringResource(R.string.notification_rule_action_mute)
+    NotificationRuleActionType.LATER -> stringResource(R.string.notification_rule_action_later)
+    NotificationRuleActionType.REPLACE -> stringResource(R.string.notification_rule_action_replace)
+    NotificationRuleActionType.CHANGE_SOUND -> stringResource(R.string.notification_rule_action_change_sound)
+    NotificationRuleActionType.CALL_NOTIFY -> stringResource(R.string.notification_rule_action_call)
+    NotificationRuleActionType.TTS -> stringResource(R.string.notification_rule_action_tts)
+    NotificationRuleActionType.CLICK_BUTTON -> stringResource(R.string.notification_rule_action_click_button)
+    NotificationRuleActionType.OPEN -> stringResource(R.string.notification_rule_action_open)
+    NotificationRuleActionType.WEBHOOK -> stringResource(R.string.notification_rule_action_webhook)
+}

@@ -1,0 +1,103 @@
+package com.slideindex.app.overlay.layout
+
+import com.slideindex.app.overlay.PanelSide
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class OverlayGridLayoutTest {
+
+    @Test
+    fun visualColumn_rightPanel_singleItem_alignsToOnlyColumn() {
+        assertEquals(0, visualColumn(index = 0, m = 4, appCount = 1, side = PanelSide.RIGHT))
+    }
+
+    @Test
+    fun visualColumn_rightPanel_partialRow_packsFromRight() {
+        assertEquals(2, visualColumn(index = 0, m = 4, appCount = 3, side = PanelSide.RIGHT))
+        assertEquals(1, visualColumn(index = 1, m = 4, appCount = 3, side = PanelSide.RIGHT))
+        assertEquals(0, visualColumn(index = 2, m = 4, appCount = 3, side = PanelSide.RIGHT))
+    }
+
+    @Test
+    fun gridLayoutInfo_withZeroApps_returnsZeroDimensions() {
+        val info = gridLayoutInfo(
+            appCount = 0,
+            appsPerRow = 3,
+            cellWidth = 68f,
+            gridPadding = 10f,
+        )
+        assertEquals(3, info.appsPerRow)
+        assertEquals(0, info.panelColumns)
+        assertEquals(0, info.rows)
+        assertEquals(0f, info.panelWidth, 0.001f)
+    }
+
+    @Test
+    fun gridLayoutInfo_withAppsLessThanAppsPerRow_adjustsColumns() {
+        val info = gridLayoutInfo(
+            appCount = 2,
+            appsPerRow = 4,
+            cellWidth = 68f,
+            gridPadding = 10f,
+        )
+        assertEquals(4, info.appsPerRow)
+        assertEquals(2, info.panelColumns)
+        assertEquals(1, info.rows)
+        assertEquals(2 * 68f + 20f, info.panelWidth, 0.001f)
+    }
+
+    @Test
+    fun gridLayoutInfo_withMultipleRows() {
+        val info = gridLayoutInfo(
+            appCount = 7,
+            appsPerRow = 3,
+            cellWidth = 68f,
+            gridPadding = 10f,
+        )
+        assertEquals(3, info.appsPerRow)
+        assertEquals(3, info.panelColumns)
+        assertEquals(3, info.rows)
+        assertEquals(3 * 68f + 20f, info.panelWidth, 0.001f)
+    }
+
+    @Test
+    fun visualColumn_leftAndRightSides() {
+        assertEquals(0, visualColumn(index = 0, m = 3, appCount = 3, side = PanelSide.LEFT))
+        assertEquals(1, visualColumn(index = 1, m = 3, appCount = 3, side = PanelSide.LEFT))
+        assertEquals(2, visualColumn(index = 2, m = 3, appCount = 3, side = PanelSide.LEFT))
+
+        assertEquals(2, visualColumn(index = 0, m = 3, appCount = 3, side = PanelSide.RIGHT))
+        assertEquals(1, visualColumn(index = 1, m = 3, appCount = 3, side = PanelSide.RIGHT))
+        assertEquals(0, visualColumn(index = 2, m = 3, appCount = 3, side = PanelSide.RIGHT))
+    }
+
+    @Test
+    fun resolveLayoutSide_mirroringKeepsPhysicalSide() {
+        assertEquals(PanelSide.RIGHT, resolveLayoutSide(PanelSide.RIGHT, mirrorRightSide = true))
+        assertEquals(PanelSide.LEFT, resolveLayoutSide(PanelSide.LEFT, mirrorRightSide = true))
+        assertEquals(PanelSide.TOP, resolveLayoutSide(PanelSide.TOP, mirrorRightSide = true))
+        assertEquals(PanelSide.BOTTOM, resolveLayoutSide(PanelSide.BOTTOM, mirrorRightSide = true))
+    }
+
+    @Test
+    fun resolveLayoutSide_disabledMirrorAlwaysLaysOutLeftToRight() {
+        // 关掉镜像后右侧面板也要按 LTR 排版；渲染与命中都读这个结果，翻页方向自然跟着翻。
+        assertEquals(PanelSide.LEFT, resolveLayoutSide(PanelSide.RIGHT, mirrorRightSide = false))
+        assertEquals(PanelSide.LEFT, resolveLayoutSide(PanelSide.LEFT, mirrorRightSide = false))
+    }
+
+    @Test
+    fun visualColumn_rightPanel_mirrorDisabledMatchesLeftSide() {
+        for (index in 0 until 3) {
+            assertEquals(
+                visualColumn(index = index, m = 3, appCount = 3, side = PanelSide.LEFT),
+                visualColumn(
+                    index = index,
+                    m = 3,
+                    appCount = 3,
+                    side = resolveLayoutSide(PanelSide.RIGHT, mirrorRightSide = false),
+                ),
+            )
+        }
+    }
+}

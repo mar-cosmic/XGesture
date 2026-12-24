@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="capture_failed">A captura de tela falhou.</string>
+    <string name="capture_nothing">Nada foi capturado.</string>
+
+    
+    <string name="edit_title">Captura</string>
+    <string name="edit_image">Editar imagem</string>
+    <string name="edit_prepare_failed">Não foi possível preparar a imagem para edição.</string>
+    <string name="joining">Juntando as páginas…</string>
+    <string name="join_failed">Não foi possível juntar as páginas.</string>
+    <string name="save">Salvar</string>
+    <string name="saving">Salvando…</string>
+    <string name="saved_to">Salvo como %1$s</string>
+    <string name="save_failed">Não foi possível salvar a imagem.</string>
+
+    
+    <string name="adjust_seam">Ajustar</string>
+    <string name="adjust_title">Emenda %1$d</string>
+    <string name="adjust_upper_edge">Onde termina a página acima</string>
+    <string name="adjust_lower_edge">Onde começa a página abaixo</string>
+    <string name="adjust_up">▲ %1$d</string>
+    <string name="adjust_down">▼ %1$d</string>
+    <string name="adjust_done">Concluir</string>
+
+    
+    <string name="trim_start">Começar aqui</string>
+    <string name="trim_end">Terminar aqui</string>
+    <string name="trim_start_title">Início da imagem</string>
+    <string name="trim_end_title">Fim da imagem</string>
+    <string name="trim_start_edge">Onde a imagem começa</string>
+    <string name="trim_end_edge">Onde a imagem termina</string>
+
+    
+    <string name="leave_title">Sair sem salvar?</string>
+    <string name="leave_message">O que está na tela ainda não foi salvo. Se você sair agora, será perdido.</string>
+    <string name="leave_confirm">Sair</string>
+
+    
+    <string name="delete_page">Excluir</string>
+    <string name="delete_title">Excluir a página %1$d?</string>
+    <string name="delete_message">A página será removida da imagem. As páginas ao redor serão juntadas.</string>
+    <string name="delete_confirm">Excluir</string>
+</resources>

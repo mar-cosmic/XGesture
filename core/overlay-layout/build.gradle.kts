@@ -1,0 +1,26 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "com.slideindex.app.overlay.layout"
+    compileSdk = 37
+    compileSdkMinor = 2
+
+    defaultConfig {
+        minSdk = libs.versions.minSdk.get().toInt()
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
+    }
+
+
+}
+
+dependencies {
+    implementation(project(":core:common"))
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+}

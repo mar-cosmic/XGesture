@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面滚动（独立资源文件，避免改动现有 strings.xml）。 -->
+<resources>
+    <string name="page_scroll_action_name">Прокрутка страницы</string>
+    <string name="page_scroll_action_description">Открывает плавающую панель, которая плавно прокручивает страницу, пока вы не приостановите или не закроете её.</string>
+
+    <string name="page_scroll_reverse_direction">Обратное направление прокрутки</string>
+    <string name="page_scroll_slower">Медленнее</string>
+    <string name="page_scroll_faster">Быстрее</string>
+    <string name="page_scroll_pause">Приостановить прокрутку</string>
+    <string name="page_scroll_resume">Возобновить прокрутку</string>
+    <string name="page_scroll_close">Закрыть панель прокрутки</string>
+
+    <string name="page_scroll_unavailable">На этом экране нет прокручиваемого содержимого.</string>
+    <string name="page_scroll_service_unavailable">Служба специальных возможностей не запущена.</string>
+    <string name="page_scroll_requires_android_n">Плавная прокрутка требует Android 7.0 или новее.</string>
+
+    <string name="page_scroll_prefs_title">Прокрутка страницы</string>
+    <string name="page_scroll_prefs_behavior">Поведение</string>
+    <string name="page_scroll_prefs_appearance">Внешний вид</string>
+    <string name="page_scroll_behavior_hint">Режим срабатывания «непрерывный»: удерживайте палец и двигайте вверх-вниз — прокрутка идёт постранично, отпустите — остановится, панель не появляется.\nДругие режимы: появляется плавающая панель и прокрутка продолжается; кнопки панели — пауза, скорость, закрытие.</string>
+    <string name="page_scroll_speed_title">Скорость прокрутки по умолчанию</string>
+    <string name="page_scroll_speed_value">Скорость %1$d из %2$d</string>
+    <string name="page_scroll_bar_idle_alpha_title">Прозрачность в простое</string>
+    <string name="page_scroll_bar_idle_alpha_summary">Непрозрачность панели после 4 секунд без касаний. На минимуме панель полностью не видна, но касание того же места всё ещё работает.</string>
+</resources>

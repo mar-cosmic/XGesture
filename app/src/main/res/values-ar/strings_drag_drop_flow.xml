@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 全局拖拽流转（独立资源文件，避免改动现有 strings.xml）。 -->
+<resources>
+    <string name="drag_drop_flow_title">شريط التدفق العام للسحب والإفلات</string>
+
+    <!-- 设置页 -->
+    <string name="drag_drop_flow_section_basic">الأساسيات</string>
+    <string name="drag_drop_flow_enable_title">تفعيل شريط التدفق</string>
+    <string name="drag_drop_flow_enable_summary">اضغط مطولًا على نص أو صورة واسحبه لإظهار شريط التدفق.</string>
+    <string name="drag_drop_flow_section_layout">المظهر والموضع</string>
+    <string name="drag_drop_flow_position_title">موضع شريط التدفق</string>
+    <string name="drag_drop_flow_position_summary">اختر حافة.</string>
+    <string name="drag_drop_flow_position_bottom">الحافة السفلية (افتراضي)</string>
+    <string name="drag_drop_flow_position_left">الحافة اليسرى، عمودي</string>
+    <string name="drag_drop_flow_position_right">الحافة اليمنى، عمودي</string>
+    <string name="drag_drop_flow_position_ring">بوصلة حلقية (في المنتصف)</string>
+    <string name="drag_drop_flow_position_auto">تلقائي (أقرب حافة)</string>
+    <string name="drag_drop_flow_auto_track">تتبع ديناميكي</string>
+    <string name="drag_drop_flow_transition_zone">منطقة الانتقال</string>
+    <string name="drag_drop_flow_transition_zone_desc">لا يُعرض أي شريط بين حافتين.</string>
+    <string name="drag_drop_flow_transition_ms">مدة الانتقال</string>
+    <string name="drag_drop_flow_transition_ms_value">%1$d مللي ثانية</string>
+    <string name="drag_drop_flow_auto_track_desc">تتبع الإصبع والتبديل إلى أقرب شريط.</string>
+    <string name="drag_drop_flow_handle_length">طول المقبض</string>
+    <string name="drag_drop_flow_handle_offset">إزاحة المقبض</string>
+    <string name="drag_drop_flow_grid_columns">عناصر في الصف</string>
+    <string name="drag_drop_flow_max_columns">الحد الأقصى للأعمدة</string>
+    <string name="drag_drop_flow_grid_columns_vertical">عناصر في العمود</string>
+    <string name="drag_drop_flow_expand_by_default">التوسيع افتراضيًا</string>
+    <string name="drag_drop_flow_expand_by_default_desc">إظهار الشبكة متعددة الصفوف مباشرة.</string>
+    <string name="drag_drop_flow_grid_columns_value">%1$d</string>
+    <string name="drag_drop_flow_ring_plate_style">قاعدة الحلقة</string>
+    <string name="drag_drop_flow_ring_count">عدد الحلقات</string>
+    <string name="drag_drop_flow_ring_count_value">%1$d حلقة</string>
+    <string name="drag_drop_flow_ring1_capacity">عناصر الحلقة الداخلية</string>
+    <string name="drag_drop_flow_ring2_capacity">عناصر الحلقة الثانية</string>
+    <string name="drag_drop_flow_ring3_capacity">عناصر الحلقة الثالثة</string>
+    <string name="drag_drop_flow_ring_capacity_value">%1$d</string>
+    <string name="drag_drop_flow_show_labels">إظهار التسميات النصية</string>
+    <string name="drag_drop_flow_item_animation">حركة ظهور العناصر</string>
+    <string name="drag_drop_flow_item_animation_desc">أوقفه لإظهار العناصر فورًا.</string>
+    <string name="drag_drop_flow_show_labels_desc">عند الإيقاف تُعرض الأيقونات فقط.</string>
+    <string name="drag_drop_flow_ring_plate_separate">لوحة لكل أيقونة</string>
+    <string name="drag_drop_flow_ring_plate_unified">قرص دائري واحد</string>
+    <string name="drag_drop_flow_ring_anchor_mode">مركز الحلقة</string>
+    <string name="drag_drop_flow_ring_anchor_center">مركز الشاشة</string>
+    <string name="drag_drop_flow_ring_anchor_follow">اتباع اللمس</string>
+    <string name="drag_drop_flow_ring_offset_y">إزاحة رأسية</string>
+    <string name="drag_drop_flow_ring_spacing">تباعد الحلقة</string>
+    <string name="drag_drop_flow_ring_radius">نصف قطر البوصلة</string>
+    <string name="drag_drop_flow_ring_icon_size">حجم الأيقونة</string>
+    <string name="drag_drop_flow_haptic_title">استجابة الاهتزاز</string>
+    <string name="drag_drop_flow_haptic_summary">اهتزاز خفيف على الأهداف أو «إلغاء» أو «استعادة».</string>
+    <string name="drag_drop_flow_inline_actions_title">إظهار الإجراءات المدمجة مباشرة</string>
+    <string name="drag_drop_flow_action_tint_title">لون الأيقونات</string>
+    <string name="drag_drop_flow_action_tint_theme">حسب السمة</string>
+    <string name="drag_drop_flow_action_tint_multi">متعدد الألوان</string>
+    <string name="drag_drop_flow_action_tint_white">أبيض</string>
+    <string name="drag_drop_flow_action_tint_gray">رمادي</string>
+    <string name="drag_drop_flow_action_tint_blue">أزرق</string>
+    <string name="drag_drop_flow_action_tint_sky">سماوي</string>
+    <string name="drag_drop_flow_action_tint_green">أخضر</string>
+    <string name="drag_drop_flow_action_tint_orange">برتقالي</string>
+    <string name="drag_drop_flow_action_tint_purple">بنفسجي</string>
+    <string name="drag_drop_flow_inline_actions_summary">تظهر على الشريط مباشرة بدل زر «الإجراءات».</string>
+    <string name="drag_drop_flow_section_targets">أهداف التدفق</string>
+    <string name="drag_drop_flow_text_engines_title">محركات البحث النصي</string>
+    <string name="drag_drop_flow_text_engines_summary">البحث الافتراضي والترجمة والإجراءات السريعة التي تُعرض عند سحب نص.</string>
+    <string name="drag_drop_flow_image_engines_title">محركات البحث بالصور</string>
+    <string name="drag_drop_flow_image_engines_summary">أهداف البحث العكسي بالصور والتسوق والمشاركة الاجتماعية التي تُعرض عند سحب صورة.</string>
+    <string name="drag_drop_flow_file_engines_title">محركات مشاركة الملفات</string>
+    <string name="drag_drop_flow_file_engines_summary">إدارة التطبيقات التي تستقبل الصوت أو الملفات المسحوبة وترتيبها.</string>
+    <string name="drag_drop_flow_guide">• التمرير عند الحافة: عندما تكون الأهداف كثيرة على الشريط، اسحب إلى أحد طرفيه ليتمرر بسلاسة تلقائيًا.\n• التخلي والإلغاء: أفلت فوق «إلغاء» للتخلي عن هذا التدفق دون إزعاج التطبيق الأصلي، أو فوق «استعادة» للإبقاء على الحالة الأصلية.</string>
+
+    <!-- 扩展中心入口状态副标题 -->
+    <string name="drag_drop_flow_hub_status_bottom">مفعّل · اضغط مطوّلًا واسحب للاستدعاء · شريط سفلي</string>
+    <string name="drag_drop_flow_hub_status_left">مفعّل · اضغط مطوّلًا واسحب للاستدعاء · شريط يسار</string>
+    <string name="drag_drop_flow_hub_status_right">مفعّل · اضغط مطوّلًا واسحب للاستدعاء · شريط يمين</string>
+    <string name="drag_drop_flow_hub_status_ring">مفعّل · اضغط مطوّلًا واسحب للاستدعاء · بوصلة حلقية</string>
+    <string name="drag_drop_flow_hub_status_off">متوقف · اضغط مطوّلًا على نص أو صورة واسحب لاستدعاء شريط التدفق</string>
+
+    <!-- 触发引导与自检 -->
+    <string name="drag_drop_flow_trigger_hint">اضغط مطولًا على نص أو صورة واسحبه في تطبيق يدعم ذلك لإظهار شريط التدفق. إذا ظهرت قائمة فقط عند الضغط المطول، فالتطبيق غير مدعوم.</string>
+    <string name="drag_drop_flow_enabled_toast">مفعّل: اضغط مطوّلًا على نص أو صورة واسحب في تطبيق يدعم السحب</string>
+    <string name="drag_drop_flow_demo_title">جرّب</string>
+    <string name="drag_drop_flow_demo_body">اضغط مطوّلًا على النص أدناه واسحبه — سيظهر شريط التدفق من حافة الشاشة. أفلت فوق هدف للإرسال.</string>
+    <string name="drag_drop_flow_demo_sample">اضغط مطوّلًا واسحب إلى شريط التدفق</string>
+
+    <!-- 流转栏 -->
+    <string name="drag_drop_flow_restore">استعادة</string>
+    <string name="drag_drop_flow_cancel">إلغاء</string>
+    <string name="drag_drop_flow_release_to_send">أفلت للإرسال</string>
+
+    <!-- 操作枢纽 -->
+    <string name="drag_drop_flow_hub">إجراءات</string>
+    <string name="drag_drop_flow_action_segment">تقسيم الكلمات</string>
+    <string name="drag_drop_flow_action_search">بحث</string>
+    <string name="drag_drop_flow_action_pin">تثبيت على الشاشة</string>
+
+    <!-- 流转目标 -->
+    <string name="drag_drop_flow_target_image_search">البحث بالصورة</string>
+    <string name="drag_drop_flow_target_copy_image">نسخ الصورة</string>
+    <string name="drag_drop_flow_target_share_image">مشاركة الصورة</string>
+    <string name="drag_drop_flow_target_share_file">مشاركة الملف</string>
+    <string name="drag_drop_flow_target_translate">ترجمة</string>
+    <string name="drag_drop_flow_target_copy_text">نسخ النص</string>
+    <string name="drag_drop_flow_target_share_text">مشاركة النص</string>
+
+    <!-- 操作结果提示 -->
+    <string name="drag_drop_flow_toast_cancelled">تم إلغاء السحب</string>
+    <string name="drag_drop_flow_toast_restored">تمت الاستعادة</string>
+    <string name="drag_drop_flow_toast_image_unreadable">تعذّرت قراءة الصورة المسحوبة</string>
+    <string name="drag_drop_flow_toast_file_unreadable">تعذّرت قراءة الملف المسحوب</string>
+    <string name="drag_drop_flow_toast_launch_failed">تعذّر فتح التطبيق الهدف</string>
+    <string name="drag_drop_flow_toast_target_missing">هذا الهدف لم يعد موجودًا في شريط التدفق</string>
+    <string name="drag_drop_flow_toast_text_copied">تم نسخ النص إلى الحافظة</string>
+    <string name="drag_drop_flow_toast_text_unreadable">تعذّرت قراءة النص المسحوب</string>
+    <string name="drag_drop_flow_toast_share_failed">فشلت المشاركة</string>
+    <string name="drag_drop_flow_toast_pinned">تم التثبيت على الشاشة</string>
+    <string name="drag_drop_flow_toast_no_text">لم يتم التعرف على نص في الصورة</string>
+    <string name="drag_drop_flow_toast_ocr_unavailable">لا يتوفر محرك OCR</string>
+
+    <string name="drag_drop_flow_action_text_to_image">تحويل إلى صورة</string>
+    <string name="drag_drop_flow_action_convert_to_text">استخراج النص</string>
+    <string name="drag_drop_flow_converting_to_text">جارٍ التعرف على النص من الصورة…</string>
+    <string name="drag_drop_flow_converting_to_image">جارٍ التحويل إلى صورة…</string>
+    <string name="drag_drop_flow_convert_failed">فشل التحويل</string>
+    <string name="drag_drop_flow_convert_empty">لم يتم التعرف على أي نص</string>
+    <string name="drag_drop_flow_toast_image_generated">تم إنشاء الصورة وفتح المشاركة</string>
+    <string name="drag_drop_flow_toast_image_generate_failed">فشل تحويل النص إلى صورة</string>
+    <string name="drag_drop_flow_toast_converted_to_text">تم التحويل إلى نص</string>
+    <string name="drag_drop_flow_toast_converted_to_image">تم التحويل إلى صورة</string>
+    <string name="drag_drop_flow_section_global_press">السحب العام بالضغط المطول (Shizuku / Root)</string>
+    <string name="drag_drop_flow_global_press_title">تفعيل السحب العام بالضغط المطول</string>
+    <string name="drag_drop_flow_global_press_summary">يراقب اللمس العام عبر Shizuku، ويقاطع التطبيق المصدر عند الضغط المطول، ويلتقط النص، ويفتح شريط التدفق</string>
+    <string name="drag_drop_flow_global_press_timeout_title">مدة الضغط المطول</string>
+    <string name="drag_drop_flow_global_press_timeout_summary">المدة اللازمة لتثبيت إيماءة السحب (الحالي: %1$d مللي ثانية)</string>
+    <string name="drag_drop_flow_global_press_vibrate_title">اهتزاز عند التثبيت</string>
+    <string name="drag_drop_flow_global_press_vibrate_summary">اهتزاز خفيف عند تثبيت الإيماءة</string>
+    <string name="drag_drop_flow_global_press_immediate_title">التشغيل فورًا عند الضغط</string>
+    <string name="drag_drop_flow_global_press_immediate_summary">بدء التعرف وفتح شريط التدفق عند انتهاء مدة الضغط دون الحاجة لتحريك الإصبع</string>
+    <string name="drag_drop_flow_global_press_early_text_title">قراءة نص الضغط المطول مسبقًا</string>
+    <string name="drag_drop_flow_global_press_early_text_summary">قراءة النص مسبقًا عند الضغط المطول لتقليل فقدان تركيز النافذة بسبب قوائم السياق</string>
+    <string name="drag_drop_flow_global_press_whitelist_title">التطبيقات المسموح بها</string>
+    <string name="drag_drop_flow_global_press_whitelist_all">كل التطبيقات (بلا قيود)</string>
+    <string name="drag_drop_flow_global_press_whitelist_summary">تم تفعيل %1$d تطبيقًا</string>
+    <string name="drag_drop_flow_global_press_need_shizuku">يتطلب السحب العام بالضغط المطول إذن Shizuku أو Root</string>
+    <string name="file_share_engine_add_target">إضافة هدف مشاركة</string>
+    <!-- 2026-12-05：流转栏「保存图片」与内置动作顺序补齐多语（与 values-zh 对齐） -->
+    <string name="drag_drop_flow_action_order_title">ترتيب الإجراءات المدمجة</string>
+    <string name="drag_drop_flow_action_save_image">حفظ الصورة</string>
+    <string name="drag_drop_flow_action_edit_image">تحرير الصورة</string>
+    <string name="drag_drop_flow_toast_image_saved">تم حفظ الصورة</string>
+    <string name="drag_drop_flow_toast_image_saved_temporary">تم الحفظ؛ ستُحذف بعد 5 دقائق</string>
+</resources>

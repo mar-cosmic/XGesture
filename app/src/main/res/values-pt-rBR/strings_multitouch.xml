@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="multitouch_title">Toque global</string>
+    <string name="multitouch_home_summary">Dispara ações com um ou mais dedos em qualquer lugar da tela (requer root ou Shizuku)</string>
+
+    
+    <string name="multitouch_tip">Faça um gesto com 1–5 dedos em qualquer lugar da tela para disparar a ação correspondente.\nO modo observador apenas lê a tela de toque e nunca intercepta o toque original: o app ainda recebe o mesmo gesto quando uma ação é disparada.\nO Shizuku precisa ser autorizado novamente após uma reinicialização; ativar outra ferramenta de toque ao mesmo tempo mostra um aviso de “conflito”.</string>
+
+    
+    <string name="multitouch_enable_title">Ativar toque global</string>
+    <string name="multitouch_enable_summary">Dispara ações personalizadas com gestos de um ou vários dedos em qualquer lugar da tela (modo observador, o toque original não é interceptado)</string>
+    <string name="multitouch_status_title">Status</string>
+    <string name="multitouch_status_disabled">Não ativado</string>
+    <string name="multitouch_status_conflict_pill">Conflito</string>
+    <string name="multitouch_status_running">Monitorando</string>
+    <string name="multitouch_status_stopped">Não está em execução</string>
+
+    
+    <string name="multitouch_add_title">Adicionar gesto</string>
+    <string name="multitouch_add_summary">Grave um gesto ou escolha um tipo predefinido</string>
+    <string name="multitouch_pick_kind_title">Escolha um gesto</string>
+    <string name="multitouch_draw_summary">Desenhe um traço você mesmo e escolha uma ação depois de levantar o dedo</string>
+    <string name="multitouch_finger_count_title">Pontos de toque</string>
+    <string name="multitouch_finger_count_summary">%1$s: escolha quantos pontos de toque o gesto usa</string>
+    <string name="multitouch_edit_title">Editar gesto</string>
+    <string name="multitouch_edit_rerecord_hint">Toque na pré-visualização acima para gravar o gesto novamente</string>
+    <string name="multitouch_entry_label">%1$d dedos · %2$s</string>
+    <string name="multitouch_entry_label_area">%1$d dedos · %2$s · %3$s</string>
+    <string name="multitouch_delete">Excluir</string>
+    <string name="multitouch_entry_name_label">Nome</string>
+    <string name="multitouch_entry_enabled_label">Ativar este gesto</string>
+    <string name="multitouch_entry_hint_label">Mostrar dica de acionamento</string>
+    <string name="multitouch_entry_hint_desc">Mostra uma dica de texto no topo da tela quando acionado</string>
+    <string name="multitouch_entry_disabled_label">Desativado</string>
+    <string name="multitouch_done">Concluído</string>
+    <string name="multitouch_hint">O modo observador nunca intercepta eventos: o app ainda recebe o mesmo gesto quando ele é disparado.\nO Shizuku precisa ser autorizado e iniciado novamente após uma reinicialização; gestos com poucos dedos facilmente entram em conflito com os gestos próprios do app.</string>
+
+    
+    <string name="multitouch_detail_disabled">A chave está desligada</string>
+    <string name="multitouch_detail_recording">Gravando (reconhecimento pausado)</string>
+    <string name="multitouch_channel_root">canal root</string>
+    <string name="multitouch_channel_shizuku">Shizuku autorizado</string>
+    <string name="multitouch_channel_observer">Modo observador</string>
+    <string name="multitouch_device_unknown">Dispositivo desconhecido</string>
+    <string name="multitouch_detail_running">Dispositivo %1$s · Modo observador (somente leitura, sem interceptação) · %2$s</string>
+    <string name="multitouch_detail_root_unavailable">root indisponível, toque para tentar novamente</string>
+    <string name="multitouch_detail_root_start_failed">Falha ao iniciar o observador root, toque para tentar novamente</string>
+    <string name="multitouch_detail_shizuku_unavailable">O Shizuku não está em execução ou não foi autorizado, toque para tentar novamente</string>
+    <string name="multitouch_detail_service_unavailable">Falha ao iniciar o serviço do Shizuku, toque para tentar novamente</string>
+    <string name="multitouch_detail_device_unavailable">Nenhum dispositivo de toque legível, toque para tentar novamente</string>
+    <string name="multitouch_detail_not_running">Não está em execução (%1$s), toque para tentar novamente</string>
+    <string name="multitouch_detail_conflict">\n⚠ Conflito: %1$s (ativar os dois dispara duas vezes; se ele capturar a tela de toque exclusivamente, este recurso não recebe eventos)</string>
+
+    
+    <string name="multitouch_kind_pinch">Beliscar</string>
+    <string name="multitouch_kind_spread">Abrir</string>
+    <string name="multitouch_kind_swipe_up">Deslizar para cima</string>
+    <string name="multitouch_kind_swipe_down">Deslizar para baixo</string>
+    <string name="multitouch_kind_swipe_left">Deslizar para a esquerda</string>
+    <string name="multitouch_kind_swipe_right">Deslizar para a direita</string>
+    <string name="multitouch_kind_rotate_clockwise">Girar no sentido horário</string>
+    <string name="multitouch_kind_rotate_counter_clockwise">Girar no sentido anti-horário</string>
+    <string name="multitouch_kind_swipe_up_left">Deslizar para cima-esquerda</string>
+    <string name="multitouch_kind_swipe_up_right">Deslizar para cima-direita</string>
+    <string name="multitouch_kind_swipe_down_left">Deslizar para baixo-esquerda</string>
+    <string name="multitouch_kind_swipe_down_right">Deslizar para baixo-direita</string>
+    <string name="multitouch_kind_tap">Tocar</string>
+    <string name="multitouch_kind_double_tap">Toque duplo</string>
+    <string name="multitouch_kind_triple_tap">Toque triplo</string>
+    <string name="multitouch_kind_long_press">Pressionar e segurar</string>
+    <string name="multitouch_kind_touch">Tocar</string>
+    <string name="multitouch_kind_path">Desenhar gesto</string>
+
+    
+    <string name="multitouch_record_title">Gravar gesto de traço</string>
+    <string name="multitouch_record_rerecord_title">Gravar novamente</string>
+    <string name="multitouch_record_hint">Um traço = um dedo</string>
+    <string name="multitouch_record_rerecord_hint">Gravar novamente substitui os traços antigos, a ação permanece</string>
+    <string name="multitouch_record_guide">Levante o dedo após um traço e desenhe o próximo (1–5 no total); toque em “Concluído” ao terminar</string>
+    <string name="multitouch_record_drawn_count">%1$d/5 traços desenhados</string>
+    <string name="multitouch_record_clear">Desenhar novamente</string>
+    <string name="multitouch_back">Voltar</string>
+    <string name="multitouch_protocol_title">Protocolo de toque</string>
+    <string name="multitouch_protocol_summary">Detecta automaticamente o fluxo real de eventos; mude manualmente apenas se um driver for detectado incorretamente</string>
+    <string name="multitouch_protocol_auto">Automático</string>
+    <string name="multitouch_protocol_type_a">Tipo A</string>
+    <string name="multitouch_protocol_type_b">Tipo B</string>
+    <string name="multitouch_diagnostics_title">Diagnóstico de toque</string>
+    <string name="multitouch_diagnostics_empty">Nenhum diagnóstico ainda — tente ativar o toque global e deslizar um dedo</string>
+    <string name="multitouch_diagnostics_last_run">último estado conhecido</string>
+    <string name="multitouch_diagnostics_current">estado atual</string>
+    <string name="multitouch_diagnostics_retry">Reiniciar</string>
+    <string name="multitouch_diagnostics_close">Fechar</string>
+    <string name="multitouch_device_title">Dispositivo de toque</string>
+    <string name="multitouch_device_auto">Automático</string>
+    <string name="multitouch_device_summary_auto">Automático (melhor correspondência)</string>
+    <string name="multitouch_device_summary_auto_current">Automático · atual %1$s</string>
+    <string name="multitouch_device_pick_title">Escolher dispositivo de toque</string>
+    <string name="multitouch_device_empty">Nenhum dispositivo candidato encontrado ainda</string>
+
+    
+    <string name="multitouch_trigger_area_title">Área de acionamento</string>
+    <string name="multitouch_trigger_keyboard_title">Quando o teclado está visível</string>
+    <string name="multitouch_trigger_anywhere">Tela inteira</string>
+    <string name="multitouch_trigger_top">Metade superior</string>
+    <string name="multitouch_trigger_bottom">Metade inferior</string>
+    <string name="multitouch_avoid_edges_title">Evitar as bordas da tela</string>
+    <string name="multitouch_avoid_edges_summary">Os inícios de gesto ficam longe das quatro bordas da tela; gestos desenhados também usam apenas o ponto inicial. A margem aumenta para cobrir botões de acionamento naquela borda.</string>
+    <string name="multitouch_avoid_edges_width_title">Largura da borda</string>
+    <string name="multitouch_avoid_edges_width_summary">Distância mínima de cada borda da tela. Se um botão de acionamento estiver naquela borda, a margem aumenta para cobrir sua largura mais 4dp.</string>
+    <string name="multitouch_keyboard_blocked">Desativar gestos</string>
+    <string name="multitouch_keyboard_above">Somente acima do teclado</string>
+    <string name="multitouch_keyboard_everywhere">Ativar em todas as áreas</string>
+</resources>
