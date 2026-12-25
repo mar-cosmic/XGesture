@@ -33,7 +33,7 @@
     <string name="external_invocation_entry_title">Invocação externa</string>
     <string name="external_invocation_entry_desc">Deep links e ações de intent para Tasker e outros apps</string>
     <string name="external_invocation_title">Invocação externa</string>
-    <string name="external_invocation_hint">Abra recursos do MV Gesture de outros apps via links xgesture:// ou ações de intent. Painel de busca, Ideias e área de transferência exigem a barra lateral e o serviço de acessibilidade.</string>
+    <string name="external_invocation_hint">Abra recursos do MV Gesture em outros apps via links xgesture:// ou ações de intent. Painel de busca, Ideias e área de transferência exigem a barra lateral e o serviço de acessibilidade.</string>
     <string name="external_invocation_query_hint">Opcional: q pré-preenche uma busca, ex.: xgesture://open/search-panel?q=clima.</string>
     <string name="external_invocation_deeplink_section">Deep links (recomendado)</string>
     <string name="external_invocation_action_section">Ações de intent (avançado)</string>
@@ -148,7 +148,7 @@
     <string name="shake_gestures_per_app_remove">Remover configuração</string>
     <string name="shake_gestures_per_app_actions_title">Ações de agitar de %1$s</string>
     <string name="gesture_app_profiles_title">Perfis por app</string>
-    <string name="gesture_app_profiles_desc">Manter um conjunto completo e separado de disparos para cada app: criar um perfil copia a configuração global atual e ele deixa de seguir o global depois</string>
+    <string name="gesture_app_profiles_desc">Mantenha um conjunto completo e separado de gatilhos por app: criar um perfil copia a configuração global atual, e ele deixa de seguir o global depois</string>
     <string name="gesture_app_profiles_entry_desc">Manter um conjunto completo e separado de disparos para cada app</string>
     <string name="gesture_app_profiles_section">Perfis</string>
     <string name="gesture_app_profiles_enabled">Perfis por app</string>
@@ -219,7 +219,7 @@
     <string name="message_reminder_open_last_on_unlock">Abrir última mensagem após desbloquear</string>
     <string name="message_reminder_open_last_on_unlock_desc">Quando uma mensagem chega com a tela bloqueada, abri-la automaticamente após desbloquear</string>
     <string name="message_reminder_keep_float_icon_after_unlock">Manter lembrete da bola flutuante após desbloquear</string>
-    <string name="message_reminder_keep_float_icon_after_unlock_desc">Quando uma mensagem chega bloqueada, seu lembrete na bola flutuante fica até você desbloquear e então segue o tempo de dispensa automática da bola (só estilo bola flutuante)</string>
+    <string name="message_reminder_keep_float_icon_after_unlock_desc">Quando uma mensagem chega com a tela bloqueada, o lembrete na bola flutuante fica até você desbloquear e depois segue o tempo de dispensa automática da bola (apenas no estilo bola flutuante)</string>
     <string name="message_reminder_open_last_rules_title">Regras para abrir ao desbloquear</string>
     <string name="message_reminder_open_last_rules_desc_page">Apps não definidos como sempre permitir vão pedir confirmação antes de abrir após desbloquear.</string>
     <string name="message_reminder_open_last_rules_always">Permitir sempre abrir após desbloquear</string>
@@ -609,7 +609,7 @@
     <string name="system_back_gesture_width_entry_desc">Assumir áreas de disparo em bordas selecionadas e substituir os gestos correspondentes do sistema (exige módulo LSPosed)</string>
     <string name="system_back_gesture_width_title">Bloquear gestos do sistema</string>
     <string name="system_back_gesture_width_desc">Ajustar a largura do gesto de voltar do sistema; o escopo de takeover está abaixo</string>
-    <string name="system_back_gesture_width_experimental_tip" formatted="false">Experimental: os resultados podem variar por aparelho ou versão do sistema. Definir um lado como 0% desativa o gesto de voltar do sistema naquela borda; 100% restaura a largura padrão. Isso não é o mesmo que “Interceptar gesto de voltar do sistema” nas configurações de disparo.</string>
+    <string name="system_back_gesture_width_experimental_tip" formatted="false">Experimental: os resultados podem variar conforme o aparelho ou a versão do sistema. Definir 0% em um lado desativa o gesto de voltar do sistema naquela borda; 100% restaura a largura padrão. Isso é diferente de “Interceptar gesto de voltar do sistema” nas configurações de gatilho.</string>
     <string name="system_back_gesture_width_not_gesture_nav">A navegação por gestos não está ativa; esta configuração geralmente não tem efeito.</string>
     <string name="system_back_gesture_width_write_permission_desc">Exige permissão para modificar configurações seguras do sistema. Conceda via Shizuku ou use o comando ADB.</string>
     <string name="system_back_gesture_width_left">Largura esquerda</string>
@@ -876,7 +876,7 @@
     <string name="translate_target_follow_app">Seguir o idioma do app</string>
     <string name="translate_target_follow_app_summary">%1$s · %2$s</string>
     <string name="float_ball_instant_translate">Tradução instantânea</string>
-    <string name="float_ball_instant_translate_desc">Mostrar o texto traduzido em uma sobreposição acima do painel de seleção quando ativado; quando desativado, salta para traduzir — o app de tradução se instalado, senão a página web</string>
+    <string name="float_ball_instant_translate_desc">Mostra o texto traduzido em uma sobreposição acima do painel de seleção quando ativado; quando desativado, vai direto para traduzir — no app de tradução, se instalado, senão na página da web</string>
     <string name="float_ball_instant_translate_on">Tradução instantânea</string>
     <string name="float_ball_instant_translate_off">Saltar para fora</string>
     <string name="float_ball_translate_engine_local_app">App local</string>
@@ -946,7 +946,7 @@
     <string name="cloud_translate_settings_hint">O provedor de tradução é independente do provedor de nuvem de OCR ativo. As chaves de API e os endpoints são armazenados por fornecedor e compartilhados com as configurações de OCR. Quando uma chave é definida, os modelos de texto são obtidos por meio de GET /v1/models compatível com OpenAI. Os modelos de visão OCR são configurados separadamente.</string>
     <string name="search_engine_settings_title">Mecanismos de busca de texto</string>
     <string name="search_engine_settings_subtitle">Pesquisa de texto no painel de resultados de seleção</string>
-    <string name="search_engine_settings_hint_tip">Toque em um ícone para editar ou gerenciar; pressione e segure para arrastar e reordenar as páginas; toque nas setas ou mantenha pressionado o cabeçalho da página para ajustar a ordem das páginas.</string>
+    <string name="search_engine_settings_hint_tip">Toque em um ícone para editar ou gerenciar; toque longo para arrastar e reordenar as páginas; toque nas setas ou toque longo no cabeçalho da página para ajustar a ordem das páginas.</string>
     <string name="search_engine_settings_preview_mode">Modo de classificação de visualização</string>
     <string name="search_engine_settings_preview_mode_summary">Visualize o layout do painel de seleção e arraste para reordenar os mecanismos de pesquisa</string>
     <string name="search_engine_preview_sort_title">Modo de classificação de visualização</string>
@@ -1145,7 +1145,7 @@
     <string name="image_search_engine_mode_sogou_upload">Carregar Sogou</string>
     <string name="image_search_engine_mode_sogou_upload_desc">Carrega a imagem no Sogou e abre os resultados da pesquisa de imagens</string>
     <string name="image_search_engine_share_section">Compartilhar no aplicativo (%1$d)</string>
-    <string name="image_search_engine_share_hint">Exibido na barra de imagens do painel de seleção. Toque para compartilhar no aplicativo de destino; toque na seta para mudar de alvo. Mantenha pressionado e deslize horizontalmente para alternar rapidamente (pressione e segure para reordenar as configurações).</string>
+    <string name="image_search_engine_share_hint">Exibido na barra de imagens do painel de seleção. Toque para compartilhar no app de destino; toque na seta para mudar o alvo. Toque longo e deslize na horizontal para alternar rapidamente (toque longo para reordenar as configurações).</string>
     <string name="image_search_engine_add_share_target">Adicionar meta de compartilhamento</string>
     <string name="image_search_engine_add_share_target_subtitle">Configure um destino de compartilhamento de captura de tela</string>
     <string name="image_search_engine_share_empty">Ainda não há metas de compartilhamento. Adicione aplicativos como Taobao ou Xianyu.</string>
@@ -1171,10 +1171,10 @@
     <string name="float_ball_gesture_overlay_anchor_touch_down">Alinhe o iniciador com o ponto de toque</string>
     <string name="float_ball_gesture_overlay_anchor_touch_down_summary">O lançador rápido e o lançador de anel abertos por um gesto de bola flutuante aparecem onde seu dedo tocou a bola pela primeira vez. Quando desativados, eles aparecem onde o dedo estava quando o gesto foi disparado.</string>
     <string name="float_ball_gesture_ring_auto_select">Selecione automaticamente o primeiro slot de toque ao pressionar longamente</string>
-    <string name="float_ball_gesture_ring_auto_select_summary">Quando o toque longo abre o lançador de anel, o slot logo abaixo da bola é selecionado, então a liberação a lança diretamente. Quando desligado, liberar sem mover cancela.</string>
+    <string name="float_ball_gesture_ring_auto_select_summary">Quando o toque longo abre o lançador em anel, o slot logo abaixo da bola é selecionado, e ao soltar ele é aberto diretamente. Quando desligado, soltar sem mover cancela.</string>
     <string name="float_ball_gesture_feedback_section">Feedback por gesto</string>
     <string name="float_ball_gesture_haptic">Vibração de gesto de bola flutuante</string>
-    <string name="float_ball_gesture_haptic_summary">Vibrar quando um gesto de bola flutuante é acionado e quando sua ação é executada ao ser liberada. Ainda governado pelo interruptor principal “Vibração”.</string>
+    <string name="float_ball_gesture_haptic_summary">Vibra quando um gesto da bola flutuante é acionado e quando a ação é executada ao soltar. Continua sujeito ao interruptor principal “Vibração”.</string>
     <string name="float_ball_gesture_back_haptic">Vibrar no gesto de volta</string>
     <string name="float_ball_gesture_back_haptic_summary">Alguns dispositivos já vibram ao voltar, então ativar isso pode parecer duas vibrações. Mantenha-o ligado se o seu dispositivo não funcionar.</string>
     <string name="float_ball_gesture_tuning_section">Parâmetros de gesto</string>
@@ -1240,9 +1240,9 @@
     <string name="float_ball_pick_cross_arm_value">%1$.1f dp</string>
     <string name="float_ball_opacity">Opacidade</string>
     <string name="float_ball_hide_when_idle">Ocultar quando ocioso</string>
-    <string name="float_ball_hide_when_idle_desc">Após o tempo limite de inatividade sem tocar na bola, desenhe-a na opacidade de inatividade. Tocar na área da bola mostra isso novamente; os gestos continuam funcionando enquanto estão ocultos.</string>
+    <string name="float_ball_hide_when_idle_desc">Depois do tempo de inatividade sem tocar na bola, ela é desenhada com a opacidade de inatividade. Tocar na área da bola a mostra de novo; os gestos continuam funcionando enquanto ela está oculta.</string>
     <string name="float_ball_idle_freeze_gif">Congelar animação quando ocioso</string>
-    <string name="float_ball_idle_freeze_gif_desc">Pare a bola animada no quadro atual após o tempo limite de inatividade. Tocá-lo retoma a reprodução. Salva o redesenho por quadro enquanto ainda está visível.</string>
+    <string name="float_ball_idle_freeze_gif_desc">Pausa a bola animada no quadro atual após o tempo de inatividade. Tocar nela retoma a reprodução. Economiza redesenho por quadro enquanto ainda está visível.</string>
     <string name="float_ball_idle_opacity">Opacidade ociosa</string>
     <string name="float_ball_idle_delay">Tempo limite de inatividade</string>
     <string name="float_ball_idle_delay_value">%1$ss</string>
@@ -1284,7 +1284,7 @@
     <string name="float_ball_pick_word_tap_granularity_word">Palavras</string>
     <string name="float_ball_pick_word_tap_granularity_character">Personagens</string>
     <string name="float_ball_pick_merge_links">Mesclar links ao escolher palavras</string>
-    <string name="float_ball_pick_merge_links_desc">Um URL ou link permanece como um chip, então um toque seleciona o endereço inteiro. Desligue para dividir em: /. e outra pontuação. Mantenha qualquer chip pressionado para dividi-lo em caracteres.</string>
+    <string name="float_ball_pick_merge_links_desc">Um URL ou link permanece como um bloco, e um toque seleciona o endereço inteiro. Desligue para dividir em :, /, . e outros sinais de pontuação. Toque longo em qualquer bloco para dividi-lo em caracteres.</string>
     <string name="float_ball_pick_text_mode_state_remember">Lembre-se</string>
     <string name="float_ball_pick_text_mode_state_always_on">Ligado</string>
     <string name="float_ball_pick_text_mode_state_always_off">Desligado</string>
@@ -1315,7 +1315,7 @@
     <string name="float_ball_pick_auto_select_all">Selecionar automaticamente todo o texto</string>
     <string name="float_ball_pick_auto_select_all_desc">Selecionar automaticamente todo o texto quando o painel de seleção for aberto</string>
     <string name="float_ball_pick_copy_dismiss_panel">Dispensar painel após cópia</string>
-    <string name="float_ball_pick_copy_dismiss_panel_desc">Ativado: tocar em copiar fecha o painel, pressionar longamente em copiar o mantém aberto. Desligado: tocar em copiar mantém o painel aberto, pressionar longamente em copiar fecha-o</string>
+    <string name="float_ball_pick_copy_dismiss_panel_desc">Ativado: tocar em Copiar fecha o painel; toque longo em Copiar o mantém aberto. Desligado: tocar em Copiar mantém o painel aberto; toque longo em Copiar fecha.</string>
     <string name="float_ball_pick_clear_selection_on_copy">Limpar seleção após cópia</string>
     <string name="float_ball_pick_clear_selection_on_copy_desc">Quando uma cópia mantém o painel aberto, limpe a seleção atual para poder escolher o próximo texto imediatamente</string>
     <string name="float_ball_pick_copy_button_position">Posição do botão Copiar</string>
@@ -1369,9 +1369,9 @@
     <string name="float_ball_pick_bar_style_title">Estilo da barra inferior</string>
     <string name="float_ball_pick_bar_style_classic">Clássico</string>
     <string name="float_ball_pick_bar_style_icon">Ícones</string>
-    <string name="float_ball_pick_bar_style_desc">Classic mantém os grandes botões de mecanismo de cópia/compartilhamento. Ícones mostra uma linha de pequenos botões de ícones que você pode escolher, ocultar e reordenar.</string>
+    <string name="float_ball_pick_bar_style_desc">Clássico mantém os botões grandes de mecanismo de cópia/compartilhamento. Ícones mostra uma linha de botões pequenos, que você pode escolher, ocultar e reordenar.</string>
     <string name="float_ball_drag_pick_enabled">Escolha o texto ao arrastar a bola</string>
-    <string name="float_ball_drag_pick_enabled_desc">Desativado: arrastar a bola não mostra mais a cruz de seleção nem seleciona texto. Para reposicionar a bola, mantenha-a pressionada e use Mover na barra de ferramentas do anel</string>
+    <string name="float_ball_drag_pick_enabled_desc">Desativado: arrastar a bola não mostra mais a cruz de seleção nem seleciona texto. Para reposicionar a bola, toque longo nela e use Mover na barra de ferramentas do anel</string>
     <string name="float_ball_drag_paste_requires_pick">Precisa de “Escolha o texto ao arrastar a bola” acima</string>
     <string name="float_ball_drag_paste_enabled">Arraste a bola flutuante para colar</string>
     <string name="float_ball_drag_paste_enabled_desc">Faça uma pausa em um campo de entrada e solte para colar a última entrada do histórico da área de transferência (sem painel de seleção)</string>
@@ -1451,7 +1451,7 @@
     <string name="native_engine_packs_title">Mecanismos de tempo de execução</string>
     <string name="native_engine_packs_subtitle">Bibliotecas nativas para OCR e tradução offline</string>
     <string name="native_engine_packs_section">Pacotes de motor</string>
-    <string name="native_engine_packs_hint">Os mecanismos de OCR e de tradução offline estão incluídos no APK. O modelo de caligrafia é baixado sob demanda. Esta página gerencia pacotes de motores locais e modelos baixados; ele não remove bibliotecas agrupadas.</string>
+    <string name="native_engine_packs_hint">Os mecanismos de OCR e de tradução offline estão incluídos no APK. O modelo de caligrafia é baixado sob demanda. Esta página gerencia pacotes de motores locais e modelos baixados; ela não remove bibliotecas incluídas no app.</string>
     <string name="native_engine_pack_ocr">Mecanismo de OCR</string>
     <string name="native_engine_pack_translate">Mecanismo de tradução offline</string>
     <string name="native_engine_pack_size">Sobre %1$s</string>
@@ -1472,7 +1472,7 @@
     <string name="extension_native_engine_packs_entry_title">Mecanismos de tempo de execução</string>
     <string name="extension_native_engine_packs_entry_desc">OCR / tradução offline de nativos</string>
     <string name="ocr_engine_migration_success_title">Mecanismo de OCR atualizado</string>
-    <string name="ocr_engine_migration_success_message">O aplicativo atualizou seu mecanismo de tempo de execução de OCR para %1$s para corresponder a esta versão. Se o reconhecimento falhar, reinstale-o a partir dos mecanismos Runtime.</string>
+    <string name="ocr_engine_migration_success_message">O app atualizou o mecanismo de OCR em tempo de execução para %1$s para corresponder a esta versão. Se o reconhecimento falhar, reinstale-o pelos mecanismos em Tempo de execução.</string>
     <string name="ocr_engine_migration_download_title">É necessária atualização do mecanismo de OCR</string>
     <string name="ocr_engine_migration_download_message">Esta versão do aplicativo requer o pacote de mecanismo %1$s para OCR. Abra os mecanismos de execução para fazer download e instalá-lo.</string>
     <string name="ocr_engine_migration_later">Mais tarde</string>
@@ -1657,16 +1657,16 @@
     <string name="floating_pointer_reset_joystick_visual">Redefinir as configurações visuais do joystick</string>
     <string name="floating_pointer_joystick_behavior_section">Comportamento</string>
     <string name="floating_pointer_click_distance_threshold">Limite de distância de clique</string>
-    <string name="floating_pointer_click_distance_threshold_desc">Distância máxima que o joystick pode percorrer entre pressionar e soltar para contar como um clique ou um toque longo. Aumento em ambientes instáveis.</string>
+    <string name="floating_pointer_click_distance_threshold_desc">Distância máxima que o joystick pode percorrer entre tocar e soltar para contar como toque simples ou toque longo. Aumente se o ambiente for instável.</string>
     <string name="floating_pointer_release_click_and_dismiss">Clique e descarte no lançamento</string>
     <string name="floating_pointer_release_click_mode">Modo de liberação</string>
     <string name="floating_pointer_release_click_off">Não faça nada</string>
     <string name="floating_pointer_release_click_mode_desc">Escolha o que acontece quando você levanta o dedo: nada, toque e feche o joystick ou toque e segure para arrastar novamente.</string>
-    <string name="floating_pointer_release_click_and_dismiss_desc">Ao arrastar o ponteiro flutuante com um gesto de borda contínua: solte, clique no ponteiro e feche-o; o anel de ação fica oculto durante o arrasto (o joystick residente toca inalterado)</string>
+    <string name="floating_pointer_release_click_and_dismiss_desc">Ao arrastar o ponteiro flutuante com um gesto contínuo de borda: solte para clicar no ponteiro e fechá-lo; o anel de ações fica oculto durante o arrasto (o joystick residente não é alterado)</string>
     <string name="floating_pointer_release_click_keep_joystick">Toque ao soltar, mantenha o joystick</string>
-    <string name="floating_pointer_release_click_keep_joystick_desc">Cada vez que você levantar o dedo após mover, toque no ponteiro, mas mantenha o joystick para poder arrastar novamente (oculta automaticamente após 8s inativo)</string>
+    <string name="floating_pointer_release_click_keep_joystick_desc">Cada vez que você levantar o dedo após mover, clique no ponteiro, mas mantenha o joystick para poder arrastar de novo (oculta automaticamente após 8 s inativo)</string>
     <string name="floating_pointer_hover_enter_select">Passe o ponteiro para entrar na seleção</string>
-    <string name="floating_pointer_hover_enter_select_desc">Durante o arrastamento contínuo da borda, faça uma pausa no ponteiro para inserir a seleção: soltar seleciona o elemento; arraste mais para obter uma captura de tela da região</string>
+    <string name="floating_pointer_hover_enter_select_desc">Durante o arrasto contínuo da borda, faça uma pausa no ponteiro para entrar na seleção: soltar seleciona o elemento; arraste mais para capturar a região da tela</string>
     <string name="floating_pointer_hide_outside_click">Esconder na torneira externa</string>
     <string name="floating_pointer_hide_outside_click_desc">Ocultar ao tocar fora do joystick</string>
     <string name="floating_pointer_hide_quick_swipe">Ocultar ao deslizar rapidamente</string>
@@ -2170,7 +2170,7 @@
     <string name="gesture_action_touch_block">Bloquear toque</string>
     <string name="gesture_action_touch_block_desc">Engula cada toque na tela: desenhe um círculo para restaurar. Toque duas vezes para alternar uma tela preta.</string>
     <string name="gesture_action_screen_control">Touchpad</string>
-    <string name="gesture_action_screen_control_desc">Abra um touchpad flutuante: arraste para mover o ponteiro, toque/toque duas vezes/mantenha pressionado para clicar ou arrastar; inclui teclas de direção e voltar/home/recentes.</string>
+    <string name="gesture_action_screen_control_desc">Abre um touchpad flutuante: arraste para mover o ponteiro; toque, toque duplo ou toque longo para clicar ou arrastar; inclui teclas de direção e Voltar/Início/Recentes.</string>
     <string name="gesture_action_screen_control_permission">Requer serviço de acessibilidade</string>
     <string name="gesture_action_screen_draw">Desenho de tela</string>
     <string name="gesture_action_screen_draw_desc">Desenhe e anote diretamente na parte superior da tela, com desfazer/limpar e exportar.</string>
@@ -2237,9 +2237,9 @@
     <string name="gesture_action_pin_to_screen">Fixar na tela</string>
     <string name="gesture_action_pin_to_screen_desc">Fixar texto ou imagem da área de transferência como uma nota ou sobreposição flutuante arrastável</string>
     <string name="gesture_action_app_carousel_switcher">Alternador de aplicativos</string>
-    <string name="gesture_action_app_carousel_switcher_desc">Deslize o alternador de aplicativos do carrossel com blocos de esquilo adaptáveis. Contínuo: rastreie enquanto desliza, inicie ao liberar. Ao liberar: abra após o término do deslizamento. Imediato: abra à distância e escolha a sobreposição depois de levantar o dedo.</string>
+    <string name="gesture_action_app_carousel_switcher_desc">Deslize o alternador de apps em carrossel com blocos estilo squircle. Contínuo: acompanha enquanto desliza e abre ao soltar. Ao soltar: abre após o fim do deslize. Imediato: abre ao atingir a distância e escolhe na sobreposição depois de levantar o dedo.</string>
     <string name="gesture_action_fingertip_ring">Anel na ponta do dedo</string>
-    <string name="gesture_action_fingertip_ring_desc">Mostre atalhos em um círculo ao redor do seu dedo. Contínuo: segure, deslize para escolher, solte para executar. Ao liberar: deslize o mapa na direção e corra. Imediato: execute o item na direção do deslize quando a distância for alcançada.</string>
+    <string name="gesture_action_fingertip_ring_desc">Mostra atalhos em um círculo ao redor do dedo. Contínuo: segure, deslize para escolher e solte para executar. Ao soltar: deslize para a direção e execute. Imediato: executa o item na direção do deslize ao atingir a distância.</string>
     <string name="fingertip_ring_settings_title">Anel na ponta do dedo</string>
     <string name="fingertip_ring_config_section">Atalhos</string>
     <string name="fingertip_ring_config_title">Configurar atalhos</string>
@@ -2292,7 +2292,7 @@
     <string name="gesture_action_freezer_panel">Congelador de aplicativos</string>
     <string name="gesture_action_freezer_panel_desc">Sobreposição de freezer aberto</string>
     <string name="gesture_action_refreeze">Congelar novamente aplicativos</string>
-    <string name="gesture_action_refreeze_desc">Coloque cada aplicativo na lista do freezer de volta do jeito que você o deixou: aplicativos pausados permanecem pausados, aplicativos congelados são congelados e qualquer coisa sem um estado gravado segue o modo de trabalho do freezer</string>
+    <string name="gesture_action_refreeze_desc">Devolve cada app da lista do Freezer ao estado em que você o deixou: apps pausados continuam pausados, apps congelados continuam congelados, e o que não tiver estado salvo segue o modo de trabalho do Freezer</string>
     <string name="freezer_restore_intents_done">Congelou %1$d, pausou %2$d</string>
     <string name="freezer_restore_intents">Restaure cada aplicativo ao seu estado gravado</string>
     <string name="freezer_restore_intents_noop">Todos os aplicativos já estão no estado gravado</string>
@@ -2430,9 +2430,9 @@
     <string name="otp_record_fill_lsposed">Injeção LSPosed</string>
     <string name="otp_record_fill_accessibility">Preenchimento de acessibilidade</string>
     <string name="otp_record_fill_failed">Falha no preenchimento</string>
-    <string name="otp_records_sender_hint">Números longos começando com 1068 são IDs de remetentes de SMS e não preenchem estatísticas. Consulte Preencher estatísticas na parte inferior da guia Extensões.</string>
+    <string name="otp_records_sender_hint">Números longos que começam com 1068 são IDs de remetentes de SMS e não contam nas estatísticas de preenchimento. Veja Preencher estatísticas na parte inferior da aba Extensões.</string>
     <string name="otp_rules_tab_title">Regras de extração</string>
-    <string name="otp_hub_rules_hint">As regras do aplicativo são testadas primeiro; o substituto da palavra-chave é executado quando nenhuma correspondência. Use o teste na parte inferior para verificar.</string>
+    <string name="otp_hub_rules_hint">As regras por app são testadas primeiro; o substituto de palavra-chave é usado quando nada corresponde. Use o teste na parte inferior para verificar.</string>
     <string name="otp_hub_section_more">Mais</string>
     <string name="otp_hub_tab_rules">Regras</string>
     <string name="otp_hub_tab_records">Registros</string>
@@ -2645,9 +2645,9 @@
     <string name="free_window_layout_unsupported">Este modo decide a geometria da janela em si, portanto o tamanho e a posição não se aplicam</string>
     <string name="free_window_follow_trigger">Siga a posição do gatilho</string>
     <string name="free_window_follow_trigger_desc">Encaixe a janela no lado do acionamento e centralize-a na altura do acionamento; volta para a posição fixa acima quando nenhum gatilho está disponível</string>
-    <string name="free_window_cap_hint">MIUI / HyperOS dimensiona janelas de forma livre pela segunda vez. Cerca de %1$d%% em retrato e %2$d%% em paisagem é o intervalo confiável; acima disso, o sistema pode não respeitar o tamanho que você definiu.</string>
+    <string name="free_window_cap_hint">MIUI / HyperOS redimensiona janelas livres pela segunda vez. Cerca de %1$d%% em retrato e %2$d%% em paisagem é a faixa confiável; acima disso, o sistema pode não respeitar o tamanho definido.</string>
     <string name="free_window_mode_dialog_title">Escolha o modo de inicialização</string>
-    <string name="free_window_mode_hint">Os OEMs lançam de forma livre por meio do ActivityOptions windowingMode com valores diferentes (Flyme 11, HyperOS 5, etc.). Se falhar, ative a janela de forma livre/livre nas configurações do sistema.</string>
+    <string name="free_window_mode_hint">Os fabricantes abrem janelas livres por meio do ActivityOptions windowingMode com valores diferentes (Flyme 11, HyperOS 5 etc.). Se falhar, ative a janela livre nas configurações do sistema.</string>
     <string name="free_window_mode_standard">Janela livre (padrão)</string>
     <string name="free_window_mode_standard_desc">Modo 5, para HyperOS e similares</string>
     <string name="free_window_mode_coloros">Forma Livre 2 (ColorOS)</string>
@@ -2670,7 +2670,7 @@
     <string name="lmo_size_preset_desc">Grava o tamanho no LMOFreeform e o reinicia para aplicar</string>
     <string name="lmo_size_applied">Tamanho da janela aplicado</string>
     <string name="lmo_size_apply_failed">Não foi possível aplicar o tamanho</string>
-    <string name="free_window_mode_lmo_desc">Pede ao app nativo com.libremobileos.freeform para abrir a janela (LineageOS / LMODroid / Halcyon); volta ao formato livre padrão quando não está instalado</string>
+    <string name="free_window_mode_lmo_desc">Pede ao app nativo com.libremobileos.freeform para abrir a janela (LineageOS / LMODroid / Halcyon); usa a janela livre padrão quando ele não está instalado</string>
     <string name="free_window_preview_title">Ajuste o tamanho da forma livre na posição &amp;</string>
     <string name="free_window_preview_save">Conclua a visualização e salve</string>
     <string name="free_window_portrait_preview">Retrato</string>
@@ -3551,7 +3551,7 @@
     <string name="honeycomb_inertia_medium">Média</string>
     <string name="honeycomb_inertia_high">Alta</string>
     <string name="honeycomb_layout_editor_title">Posição da colmeia</string>
-    <string name="honeycomb_layout_editor_hint">O layout corresponde à colmeia ao vivo. Toque em Editar, segure um ícone e arraste-o para qualquer lugar (ele empurra os outros ao se sobreporem); arraste para o canto inferior esquerdo para remover. Toque em Organizar para reunir tudo.</string>
+    <string name="honeycomb_layout_editor_hint">O layout corresponde à colmeia ao vivo. Toque em Editar, segure um ícone e arraste-o para qualquer lugar (ele empurra os outros quando se sobrepõem); arraste para o canto inferior esquerdo para remover. Toque em Organizar para reunir tudo.</string>
     <string name="honeycomb_layout_editor_edit">Editar</string>
     <string name="honeycomb_layout_editor_done">Concluir</string>
     <string name="honeycomb_layout_editor_tidy">Organizar</string>
@@ -3707,7 +3707,7 @@
     <string name="widget_panel_dim_value">%1$d%%</string>
     <string name="widget_panel_blur_strength_title">Força do desfoque</string>
     <string name="widget_panel_blur_strength_value">%1$d dp</string>
-    <string name="widget_panel_settings_desc">Configure os widgets do sistema mostrados no gesto “Widget popup”. Toque em uma célula vazia para escolher na lista; mantenha pressionado um widget adicionado para removê-lo.</string>
+    <string name="widget_panel_settings_desc">Configure os widgets do sistema mostrados no gesto “Widget popup”. Toque em uma célula vazia para escolher na lista; toque longo em um widget adicionado para removê-lo.</string>
     <string name="widget_panel_entry_desc">Configure widgets do sistema no pop-up</string>
     <string name="widget_panel_entry_summary">Widgets: %1$d · Páginas: %2$d</string>
     <string name="floating_pointer_design_section">Design de ponteiro</string>
@@ -4119,7 +4119,7 @@
     <string name="cloud_storage_retention_subtitle">Os backups mais antigos são removidos automaticamente após cada upload bem-sucedido.</string>
     <string name="cloud_storage_retention_unlimited">Ilimitado</string>
     <string name="cloud_storage_retention_count">%1$d cópias de segurança</string>
-    <string name="cloud_storage_retention_hint">A limpeza é executada logo após um upload bem-sucedido e é o melhor esforço: se a exclusão falhar, o novo backup permanece e os arquivos mais antigos permanecem intactos.</string>
+    <string name="cloud_storage_retention_hint">A limpeza é executada logo após um upload bem-sucedido e é feita no melhor esforço: se a exclusão falhar, o novo backup permanece e os arquivos mais antigos ficam intactos.</string>
     <string name="cloud_storage_credentials_tip">As credenciais são armazenadas junto com suas configurações, portanto, também viajam dentro de um ZIP de backup de configurações. Mantenha esses arquivos privados.</string>
     <string name="cloud_storage_editor_title_new">Adicionar armazenamento em nuvem</string>
     <string name="cloud_storage_editor_title_edit">Editar armazenamento em nuvem</string>
@@ -4188,7 +4188,7 @@
     <string name="cloud_backup_prune_result">%1$d backups antigos removidos</string>
     <string name="cloud_backup_prune_failed">Não foi possível limpar backups antigos</string>
     <string name="onboarding_next">Próximo</string>
-    <string name="onboarding_welcome_body">MV Gesture aprimora seu telefone com gestos de borda, ações de agitação e ferramentas de notificação. Algumas permissões do sistema são necessárias a seguir.</string>
+    <string name="onboarding_welcome_body">O MV Gesture melhora seu telefone com gestos de borda, gestos de agitar e ferramentas de notificação. Algumas permissões do sistema serão necessárias a seguir.</string>
     <string name="onboarding_overlay_title">Exibir sobre outros aplicativos</string>
     <string name="onboarding_grant_overlay">Conceder permissão de sobreposição</string>
     <string name="onboarding_accessibility_title">Serviço de acessibilidade</string>
@@ -4208,7 +4208,7 @@
     <string name="onboarding_permission_status_ready">Preparar</string>
     <string name="onboarding_permission_status_grant">Conceder</string>
     <string name="onboarding_practice_title">Três cartas, de cima para baixo</string>
-    <string name="onboarding_practice_subtitle">O cartão 1 já funciona imediatamente; as cartas 2 e 3 configuram uma coisa cada. O gatilho de borda real acende na tela a cada passo – basta pressionar onde aparece.</string>
+    <string name="onboarding_practice_subtitle">O cartão 1 já funciona imediatamente; os cartões 2 e 3 configuram uma coisa cada. O gatilho de borda real acende na tela a cada passo — basta tocar onde ele aparecer.</string>
     <string name="onboarding_practice_pointer_title">Gatilho de borda → Ponteiro flutuante</string>
     <string name="onboarding_practice_pointer_body">Vincule o ponteiro flutuante ao longo deslizamento diagonal para baixo: segure na borda da tela e arraste para dentro e para baixo para invocá-lo.</string>
     <string name="onboarding_practice_pointer_config">%1$s · %2$s · %3$s</string>
@@ -4238,7 +4238,7 @@
     <string name="onboarding_practice_back_gesture_name">Deslizar rapidamente → Voltar</string>
     <string name="onboarding_practice_back_gesture_body">Um pequeno toque na borda da tela volta, em qualquer aplicativo. Não o executamos aqui, então o guia não recua sozinho.</string>
     <string name="onboarding_practice_index_gesture_name">Deslize para baixo → Índice de aplicativos</string>
-    <string name="onboarding_practice_index_gesture_body">Segure e arraste para baixo ao longo da borda: o índice do aplicativo segue seu dedo, solte para abri-lo. Passe uma vez e este cartão marcará sozinho.</string>
+    <string name="onboarding_practice_index_gesture_body">Toque longo e arraste para baixo ao longo da borda: o índice de apps segue seu dedo, solte para abri-lo. Passe uma vez e este cartão será marcado sozinho.</string>
     <string name="onboarding_practice_index_try">Mostrar o gatilho na tela</string>
     <string name="onboarding_practice_wait_index">Pressione aqui, deslize para baixo</string>
     <string name="onboarding_practice_wait_pointer">Pressione aqui, arraste para dentro e para baixo</string>
@@ -4450,7 +4450,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="search_panel_pinned_apps_pick_title">Itens fixos</string>
     <string name="search_panel_pinned_order_title">Ordem de exibição</string>
     <string name="search_panel_pinned_drag_hint">Toque longo para reordenar</string>
-    <string name="search_panel_pinned_apps_pick_hint">Toque no botão adicionar para adicionar ações ou atalhos ou marque os aplicativos abaixo; mantenha pressionado e arraste em \"Ordem de exibição\" para reordenar.</string>
+    <string name="search_panel_pinned_apps_pick_hint">Toque no botão adicionar para adicionar ações ou atalhos, ou marque os apps abaixo; toque longo e arraste em \"Ordem de exibição\" para reordenar.</string>
     <string name="search_panel_pinned_remove">Remover</string>
     <string name="search_panel_pinned_add_action">Adicionar ação/atalho</string>
     <string name="search_panel_pinned_apps_section_count">Aplicativos (selecionados %1$d / %2$d)</string>
@@ -4587,7 +4587,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="missing_permissions_entry_desc_none">Todas as permissões dos recursos foram concedidas</string>
     <string name="gesture_action_flashlight_permission">Requer acesso à câmera</string>
     <string name="system_back_conflict_title">Pode conflitar com o gesto de voltar do sistema</string>
-    <string name="system_back_conflict_desc">A navegação por gestos está ativada. O acionador da borda esquerda pode conflitar com o gesto de voltar do sistema. Considere ativar a interceptação e limitar o comprimento de interceptação.</string>
+    <string name="system_back_conflict_desc">A navegação por gestos está ativada. O gatilho da borda esquerda pode conflitar com o gesto de voltar do sistema. Considere ativar a interceptação e limitar o comprimento de interceptação.</string>
     <string name="system_back_conflict_apply">Aplicar configurações recomendadas</string>
     <string name="floating_panel_title">Aparência e layout</string>
     <string name="stash_panel_tab">Ideias</string>
@@ -4858,7 +4858,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="pin_drag_unsupported">Este conteúdo não pode ser arrastado para fora</string>
     <string name="clipboard_history_float_section">Alça na borda</string>
     <string name="clipboard_history_float_enabled_title">Mostrar alça na borda</string>
-    <string name="clipboard_history_float_enabled_desc">Mostra uma alça na borda da tela: arraste-a verticalmente para movê-la ou pelo meio da tela para encaixá-la na borda oposta. Deslize para dentro ou toque duas vezes para abrir a barra lateral (Ideias e área de transferência).</string>
+    <string name="clipboard_history_float_enabled_desc">Mostra uma alça na borda da tela: arraste-a na vertical para movê-la ou pelo meio da tela para encaixá-la na borda oposta. Deslize para dentro ou toque duas vezes para abrir a barra lateral (Ideias e área de transferência).</string>
     <string name="clipboard_history_float_enabled_landscape_title">Mostrar alça na borda em paisagem</string>
     <string name="clipboard_history_float_enabled_landscape_desc">Quando ligado, a alça permanece visível em paisagem; desligado por padrão</string>
     <string name="clipboard_history_float_lock_position_title">Travar posição da alça</string>
@@ -6795,7 +6795,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="link_edit_var_full_url">Link completo</string>
     <string name="link_edit_var_regex_group_1">Grupo Regex 1</string>
     <string name="link_edit_var_regex_group_2">Grupo Regex 2</string>
-    <string name="link_edit_variables_help">Nota: tocar em uma variável a insere no cursor e deixa o cursor dentro das chaves, para que uma transformação possa ser anexada imediatamente. Pipelines encadeados de várias etapas são suportados: _url_enc (codificação), _url_dec (decodificação), _b64_enc (codificação Base64), _b64_dec (decodificação Base64). Quando nenhuma regex de extração é definida, {1} corresponde ao grupo principal de captura de regex.</string>
+    <string name="link_edit_variables_help">Nota: tocar em uma variável a insere na posição do cursor e deixa o cursor dentro das chaves, para que uma transformação possa ser anexada imediatamente. Pipelines encadeados de várias etapas são suportados: _url_enc (codificação), _url_dec (decodificação), _b64_enc (codificação Base64), _b64_dec (decodificação Base64). Quando nenhuma regex de extração é definida, {1} corresponde ao grupo principal de captura da regex.</string>
     <string name="link_rule_app_not_installed">Aplicativo não instalado</string>
     <string name="link_rule_clear_target_app">Limpar app de destino (somente reencaminhamento de link curto)</string>
     <string name="link_rule_delete">Excluir</string>
@@ -7108,7 +7108,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="file_share_engine_screen_existing_title">Mecanismos de compartilhamento existentes (%1$d)</string>
     <string name="file_share_engine_screen_installed_app">Aplicativo instalado</string>
     <string name="file_share_engine_screen_subtitle">Gerencie alvos de compartilhamento para áudio ou arquivos arrastados</string>
-    <string name="file_share_engine_screen_tip">• Arraste arquivos de áudio ou genéricos e a barra de fluxo lista os alvos de compartilhamento habilitados na ordem acima.\n• Mantenha pressionado o lado direito de uma entrada para arrastá-la para cima ou para baixo.\n• Toque em excluir para remover esse aplicativo da barra de fluxo.</string>
+    <string name="file_share_engine_screen_tip">• Arraste arquivos de áudio ou genéricos e a barra de fluxo lista os alvos de compartilhamento habilitados na ordem acima.\n• Toque longo no lado direito de uma entrada e arraste para cima ou para baixo.\n• Toque em Excluir para remover esse app da barra de fluxo.</string>
     <string name="link_selection_batch_disable">Desativar selecionado</string>
     <string name="link_selection_batch_enable">Ativar selecionado</string>
     <string name="link_selection_delete">Excluir selecionado</string>
@@ -7125,8 +7125,8 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="search_panel_settings_read_file_failed">Falha ao ler o arquivo</string>
     <string name="search_panel_settings_save_failed">Falha ao salvar</string>
     <string name="system_shortcut_catalog_collapse_hosts">Recolher criação de atalho</string>
-    <string name="system_shortcut_catalog_empty_dynamic">O modo fixado na área de trabalho está selecionado, mas nenhum atalho fixado foi importado. Importe-os em Extensões → Atalhos de teste → Fixados na área de trabalho ou mude para Lista estática/modo de verificação privilegiada.</string>
-    <string name="system_shortcut_catalog_empty_privilege">O modo de verificação privilegiado não possui atalhos disponíveis. Certifique-se de que Root/Shizuku seja concedido em Extensões → Atalhos de teste → Verificação privilegiada ou mude para o modo de lista estática.</string>
+    <string name="system_shortcut_catalog_empty_dynamic">O modo Fixados na tela inicial está selecionado, mas nenhum atalho fixado foi importado. Importe-os em Extensões → Atalhos de teste → Fixados na tela inicial ou mude para Lista estática/verificação privilegiada.</string>
+    <string name="system_shortcut_catalog_empty_privilege">O modo de verificação privilegiada não tem atalhos disponíveis. Certifique-se de conceder Root/Shizuku em Extensões → Atalhos de teste → Verificação privilegiada ou mude para o modo de lista estática.</string>
     <string name="system_shortcut_catalog_error">Falha ao carregar atalhos</string>
     <string name="system_shortcut_catalog_error_dynamic">Falha ao carregar atalhos fixados</string>
     <string name="system_shortcut_catalog_error_static">Falha ao carregar atalhos estáticos</string>
@@ -7212,7 +7212,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="dock_show_toolbar_subtitle">Mostrar alternância rápida e barra de controles de mídia acima do Dock inferior</string>
     <string name="search_panel_show_engines">Mecanismos de busca</string>
     <string name="link_capsule_long_press">Mantenha o texto pressionado para corresponder</string>
-    <string name="link_capsule_long_press_summary">Mantenha qualquer texto pressionado para executar a correspondência de regras (é necessário o fluxo de toque Shizuku, igual ao fluxo de arrasto global)</string>
+    <string name="link_capsule_long_press_summary">Toque longo em qualquer texto para executar a correspondência de regras (requer o fluxo de toque do Shizuku, igual ao fluxo de arrasto global)</string>
     <string name="link_capsule_long_press_ms">Duração do toque longo</string>
     <string name="link_capsule_stagger_value">%1$d ms</string>
     <string name="link_edit_write_clipboard_long_press">Escreva na área de transferência ao pressionar longamente a partida</string>
@@ -7244,7 +7244,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="circle_to_search_home_trigger_title">Acione pressionando longamente Home</string>
     <string name="circle_to_search_home_trigger_summary">Apenas dispositivos Xiaomi e Meizu. Pressione Home para abrir o Círculo para Pesquisar.</string>
     <string name="circle_to_search_device_spoof_title">Falsificação de dispositivo do Google</string>
-    <string name="circle_to_search_device_spoof_summary">Informe os valores de compilação abaixo ao processo do Google app. Pode ser necessário quando o Google tiver desativado o Círculo para pesquisar este dispositivo.</string>
+    <string name="circle_to_search_device_spoof_summary">Informe os valores de compilação abaixo ao processo do app Google. Pode ser necessário quando o Google tiver desativado o Círculo para pesquisar neste dispositivo.</string>
     <string name="circle_to_search_spoof_manufacturer">Fabricante</string>
     <string name="circle_to_search_spoof_brand">Marca</string>
     <string name="circle_to_search_spoof_model">Modelo</string>
