@@ -187,7 +187,12 @@ fun MainNavHost(
         mutableStateOf(initialTab)
     }
 
-    val homeBackStack = rememberNavBackStack<AppNavKey>(AppNavKey.HomeMain)
+    val homeInitial = if (initialNavRoute == MainActivity.NAV_ROUTE_OCR_MODELS) {
+        arrayOf(AppNavKey.HomeMain, AppNavKey.FloatBallPick, AppNavKey.OcrModels)
+    } else {
+        arrayOf(AppNavKey.HomeMain)
+    }
+    val homeBackStack = rememberNavBackStack<AppNavKey>(*homeInitial)
 
     val shakeBackStack = rememberNavBackStack<AppNavKey>(AppNavKey.ShakeGestures)
 

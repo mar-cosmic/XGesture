@@ -471,6 +471,7 @@ open class MainActivity : ComponentActivity() {
         const val ACTION_OPEN_NOTIFICATION_HISTORY = "com.slideindex.app.action.OPEN_NOTIFICATION_HISTORY"
         const val EXTRA_NAV_ROUTE = "extra_nav_route"
         const val EXTRA_FREEZER_TAB = "extra_freezer_tab"
+        const val NAV_ROUTE_OCR_MODELS = "ocr_models"
         const val NAV_ROUTE_EXTENSION_FREEZER = "extension_freezer"
         const val NAV_ROUTE_EXTENSION_FREEZER_APPS = "extension_freezer_apps"
         /** 动作详情深链的前缀；完整值是 `action_detail:<GestureActionType.name>`。 */

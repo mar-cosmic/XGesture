@@ -8,6 +8,7 @@ package com.slideindex.app.copy
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -103,6 +104,8 @@ object UniversalCopyOverlay {
     private var currentMode: ExtractMode = ExtractMode.A11Y
     private var isRecognizing: Boolean = false
     private var isDismissing: Boolean = false
+    private var ocrModelAvailable: Boolean = false
+    private var autoOcrAttempted: Boolean = false
 
     private var statusPillRef: WeakReference<View>? = null
     private var statusTextRef: WeakReference<TextView>? = null
@@ -132,7 +135,21 @@ object UniversalCopyOverlay {
             cachedA11yBlocks.addAll(selectable)
             cachedOcrBlocks.clear()
             currentMode = ExtractMode.A11Y
+            ocrModelAvailable = resolvePpOcrModelId(context) != null
+            autoOcrAttempted = false
             val root = addOverlay(context, selectable)
+            if (selectable.isEmpty() && ocrModelAvailable) {
+                // Accessibility returned no text: try OCR automatically once.
+                autoOcrAttempted = true
+                handler.postDelayed(
+                    {
+                        if (currentOverlay != null && !isRecognizing) {
+                            performScreenOcr(context)
+                        }
+                    },
+                    260L,
+                )
+            }
             val service = (context as? SlideIndexAccessibilityService)
                 ?: SlideIndexAccessibilityService.accessibilityInstance()
             if (service != null) {
@@ -175,6 +192,8 @@ object UniversalCopyOverlay {
         currentOcrJob?.cancel()
         currentOcrJob = null
         isRecognizing = false
+        ocrModelAvailable = false
+        autoOcrAttempted = false
         statusPillRef = null
         statusTextRef = null
         copyButton = null
@@ -378,7 +397,9 @@ object UniversalCopyOverlay {
             )
             setPadding(dp(16), dp(8), dp(16), dp(8))
             setOnClickListener {
-                if (currentBlocks.isEmpty() && !isRecognizing) {
+                if (!ocrModelAvailable) {
+                    openOcrModelsSettings(context)
+                } else if (currentBlocks.isEmpty() && !isRecognizing) {
                     performScreenOcr(context)
                 }
             }
@@ -733,7 +754,16 @@ object UniversalCopyOverlay {
         val ocrTooltip = if (isA11yMode) context.getString(R.string.universal_copy_ocr) else context.getString(R.string.universal_copy_switch_to_a11y)
 
         if (currentBlocks.isEmpty()) {
-            showStatus(context.getString(R.string.universal_copy_empty_prompt), autoDismissMs = 0)
+            showStatus(
+                context.getString(
+                    if (!ocrModelAvailable) {
+                        R.string.universal_copy_ocr_model_missing
+                    } else {
+                        R.string.universal_copy_empty_prompt
+                    },
+                ),
+                autoDismissMs = 0,
+            )
             selectAllButton?.get()?.visibility = View.GONE
             screenshotButton?.get()?.visibility = View.VISIBLE
             copyButton?.get()?.visibility = View.GONE
@@ -860,18 +890,37 @@ object UniversalCopyOverlay {
         }
     }
 
+    private fun openOcrModelsSettings(context: Context) {
+        val host = OverlayDependencyAccess.overlayHostContext() ?: context
+        val launch = host.packageManager.getLaunchIntentForPackage(host.packageName)
+            ?: Intent(host, com.slideindex.app.MainActivity::class.java)
+        launch.putExtra(
+            com.slideindex.app.MainActivity.EXTRA_NAV_ROUTE,
+            com.slideindex.app.MainActivity.NAV_ROUTE_OCR_MODELS,
+        )
+        launch.addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_NO_ANIMATION,
+        )
+        runCatching { host.startActivity(launch) }
+        dismiss()
+    }
+
     private fun performScreenOcr(context: Context) {
         if (isRecognizing) return
         val service = SlideIndexAccessibilityService.accessibilityInstance()
         if (service == null) {
-            Toast.makeText(context, R.string.universal_copy_no_text, Toast.LENGTH_SHORT).show()
+            showStatus(context.getString(R.string.universal_copy_no_text), autoDismissMs = 2500)
             return
         }
         val modelId = resolvePpOcrModelId(context)
         if (modelId.isNullOrBlank()) {
-            Toast.makeText(context, R.string.share_image_ocr_model_required, Toast.LENGTH_LONG).show()
+            ocrModelAvailable = false
+            showStatus(context.getString(R.string.universal_copy_ocr_model_missing), autoDismissMs = 0)
             return
         }
+        ocrModelAvailable = true
         val root = currentOverlay?.get() ?: return
         isRecognizing = true
         updateOcrRecognizingUi(context, isRecognizing = true)
@@ -889,7 +938,10 @@ object UniversalCopyOverlay {
                 if (ocrBitmap == null) {
                     isRecognizing = false
                     updateOcrRecognizingUi(context, isRecognizing = false)
-                    Toast.makeText(context, R.string.universal_copy_ocr_no_text, Toast.LENGTH_SHORT).show()
+                    showStatus(
+                        context.getString(R.string.universal_copy_ocr_no_text),
+                        autoDismissMs = 2500,
+                    )
                     return@launch
                 }
 
@@ -906,10 +958,10 @@ object UniversalCopyOverlay {
                 updateOcrRecognizingUi(context, isRecognizing = false)
 
                 if (lines.isNullOrEmpty()) {
-                    Toast.makeText(context, R.string.universal_copy_ocr_no_text, Toast.LENGTH_SHORT).show()
-                    if (currentBlocks.isEmpty()) {
-                        showStatus(context.getString(R.string.universal_copy_empty_prompt), autoDismissMs = 0)
-                    }
+                    showStatus(
+                        context.getString(R.string.universal_copy_ocr_no_text),
+                        autoDismissMs = 2500,
+                    )
                 } else {
                     val newBlocks = lines.map { SelectableBlock(it.text, Rect(it.bounds)) }
                     cachedOcrBlocks.clear()
@@ -926,7 +978,10 @@ object UniversalCopyOverlay {
                 root.visibility = View.VISIBLE
                 isRecognizing = false
                 updateOcrRecognizingUi(context, isRecognizing = false)
-                Toast.makeText(context, R.string.universal_copy_ocr_no_text, Toast.LENGTH_SHORT).show()
+                showStatus(
+                    context.getString(R.string.universal_copy_ocr_no_text),
+                    autoDismissMs = 2500,
+                )
             }
         }
     }

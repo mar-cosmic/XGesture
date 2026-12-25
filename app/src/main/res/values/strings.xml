@@ -2285,6 +2285,7 @@
     <string name="universal_copy_ocr">OCR</string>
     <string name="universal_copy_ocr_recognizing">Recognizing…</string>
     <string name="universal_copy_empty_prompt">No screen text found</string>
+    <string name="universal_copy_ocr_model_missing">No OCR model installed. Tap here to choose one.</string>
     <string name="universal_copy_ocr_no_text">No text recognized</string>
     <string name="universal_copy_screenshot">Smart Screenshot</string>
     <string name="universal_copy_switch_to_a11y">Accessibility Text</string>
