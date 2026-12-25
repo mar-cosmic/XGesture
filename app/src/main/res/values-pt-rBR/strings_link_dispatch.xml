@@ -21,7 +21,7 @@
     <string name="link_dispatch_rules_list_title">Regras configuradas</string>
     <string name="link_dispatch_rules_empty">Nenhuma regra encontrada. Toque acima para restaurar as regras internas ou importar da área de transferência.</string>
     <string name="link_dispatch_no_url_found">Nenhum link válido encontrado</string>
-    <string name="link_dispatch_no_app">Nenhum aplicativo encontrado para lidar com este link</string>
+    <string name="link_dispatch_no_app">Nenhum app encontrado para abrir este link</string>
     <string name="link_dispatch_import_success">%1$d regras importadas</string>
     <string name="link_dispatch_import_failed">Falha na importação: formato da área de transferência inválido</string>
     <string name="link_dispatch_export_success">Configuração copiada para a área de transferência</string>

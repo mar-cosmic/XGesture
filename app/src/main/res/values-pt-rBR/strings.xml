@@ -852,7 +852,7 @@
     <string name="float_ball_position_both_edges">Ambas as bordas</string>
     <string name="float_ball_position_both_lines">Linhas nas duas bordas</string>
     <string name="float_ball_position_custom">Posição personalizada</string>
-    <string name="float_ball_position_custom_hint">Use o controle acima ou pressione e segure e arraste a bola flutuante para ajustar sua posição</string>
+    <string name="float_ball_position_custom_hint">Use o controle acima ou toque longo e arraste a bola flutuante para ajustar sua posição</string>
     <string name="float_ball_position_x">Posição horizontal</string>
     <string name="float_ball_free_move_hint">Modo de mover: arraste a bola flutuante para onde quiser e solte — ela fica lá e a posição é salva</string>
     <string name="float_ball_position_y">Posição vertical</string>
@@ -950,7 +950,7 @@
     <string name="search_engine_settings_preview_mode">Modo de classificação de visualização</string>
     <string name="search_engine_settings_preview_mode_summary">Visualize o layout do painel de seleção e arraste para reordenar os mecanismos de pesquisa</string>
     <string name="search_engine_preview_sort_title">Modo de classificação de visualização</string>
-    <string name="search_engine_preview_sort_hint">Pressione longamente um ícone para arrastar e reordenar. Arraste até a borda da tela para mudar de página.</string>
+    <string name="search_engine_preview_sort_hint">Toque longo em um ícone para arrastar e reordenar. Arraste até a borda da tela para mudar de página.</string>
     <string name="search_engine_preview_sort_empty">Adicione mecanismos de pesquisa que aparecem primeiro no painel de seleção</string>
     <string name="search_engine_settings_display_section">Escolha a exibição do painel</string>
     <string name="search_engine_grid_columns">Colunas</string>
@@ -1170,7 +1170,7 @@
     <string name="float_ball_gesture_overlay_anchor_section">Posição do lançador</string>
     <string name="float_ball_gesture_overlay_anchor_touch_down">Alinhe o iniciador com o ponto de toque</string>
     <string name="float_ball_gesture_overlay_anchor_touch_down_summary">O lançador rápido e o lançador de anel abertos por um gesto de bola flutuante aparecem onde seu dedo tocou a bola pela primeira vez. Quando desativados, eles aparecem onde o dedo estava quando o gesto foi disparado.</string>
-    <string name="float_ball_gesture_ring_auto_select">Selecione automaticamente o primeiro slot de toque ao pressionar longamente</string>
+    <string name="float_ball_gesture_ring_auto_select">Seleciona automaticamente o primeiro slot de toque ao fazer toque longo</string>
     <string name="float_ball_gesture_ring_auto_select_summary">Quando o toque longo abre o lançador em anel, o slot logo abaixo da bola é selecionado, e ao soltar ele é aberto diretamente. Quando desligado, soltar sem mover cancela.</string>
     <string name="float_ball_gesture_feedback_section">Feedback por gesto</string>
     <string name="float_ball_gesture_haptic">Vibração de gesto de bola flutuante</string>
@@ -1264,7 +1264,7 @@
     <string name="float_ball_pick_panel_style_tab_paged">Guia paginada</string>
     <string name="float_ball_pick_source_chip_style">Chips de origem</string>
     <string name="float_ball_pick_tab_header_plain">Guias de texto simples/captura de tela</string>
-    <string name="float_ball_pick_tab_header_plain_desc">Remova o fundo da cápsula, borda, sombra e polegar de seleção branco deslizante; mantenha apenas os ícones e rótulos.</string>
+    <string name="float_ball_pick_tab_header_plain_desc">Remove o fundo da cápsula, a borda, a sombra e o indicador de seleção branco deslizante; mantém apenas os ícones e rótulos.</string>
     <string name="float_ball_pick_source_chip_style_pill">Pílula</string>
     <string name="float_ball_pick_source_chip_style_plain">Simples</string>
     <string name="float_ball_pick_panel_placement">Posição do painel</string>
@@ -1288,7 +1288,7 @@
     <string name="float_ball_pick_text_mode_state_remember">Lembre-se</string>
     <string name="float_ball_pick_text_mode_state_always_on">Ligado</string>
     <string name="float_ball_pick_text_mode_state_always_off">Desligado</string>
-    <string name="float_ball_pick_default_engine_desc">Mantenha pressionado o botão de pesquisa do painel de seleção para pesquisar diretamente; inativo quando não definido</string>
+    <string name="float_ball_pick_default_engine_desc">Toque longo no botão de pesquisa do painel de seleção para pesquisar diretamente; inativo quando não definido</string>
     <string name="float_ball_pick_haptic_enabled">Feedback tátil do painel</string>
     <string name="float_ball_pick_haptic_enabled_desc">Fornece micro-haptics nítidos após cópia bem-sucedida e seleção de palavras no modo de toque em palavras</string>
     <string name="float_ball_pick_panel_tab_text">Texto</string>
@@ -1349,18 +1349,18 @@
     <string name="float_ball_pick_bar_process_text">Processar com outro aplicativo</string>
     <string name="float_ball_pick_bar_copy_desc">Copie o texto selecionado</string>
     <string name="float_ball_pick_bar_open_link_desc">Abra o link encontrado no texto; escolha um se houver vários</string>
-    <string name="float_ball_pick_bar_search_desc">Toque para mostrar ou ocultar a grade de pesquisa; pressione e segure para escolher tela inteira ou uma janela pequena</string>
+    <string name="float_ball_pick_bar_search_desc">Toque para mostrar ou ocultar a grade de pesquisa; toque longo para escolher tela inteira ou uma janela pequena</string>
     <string name="float_ball_pick_bar_translate_desc">Traduzir o texto selecionado</string>
     <string name="float_ball_pick_bar_speak">Leia em voz alta</string>
     <string name="float_ball_pick_bar_speak_desc">Leia o texto atual com o sistema TTS; toque novamente para parar</string>
-    <string name="float_ball_pick_bar_share_desc">Compartilhe o texto selecionado; pressione e segure para arrastá-lo para outro aplicativo</string>
+    <string name="float_ball_pick_bar_share_desc">Compartilhe o texto selecionado; toque longo para arrastá-lo para outro app</string>
     <string name="float_ball_pick_bar_pin_desc">Fixe o conteúdo atual na tela</string>
     <string name="float_ball_pick_bar_stash_desc">Salve o conteúdo atual em Ideias</string>
     <string name="float_ball_pick_bar_qr_desc">Transforme o texto atual em um código QR</string>
     <string name="float_ball_pick_bar_process_text_desc">Entregue o texto para outro aplicativo no menu de texto do sistema</string>
-    <string name="float_ball_pick_bar_image_search_desc">Toque para enviar a imagem para o painel de busca; pressione e segure para deslizar pelos mecanismos de compartilhamento</string>
+    <string name="float_ball_pick_bar_image_search_desc">Toque para enviar a imagem para o painel de busca; toque longo para deslizar pelos mecanismos de compartilhamento</string>
     <string name="float_ball_pick_bar_save_desc">Salve a imagem atual</string>
-    <string name="float_ball_pick_bar_share_image_desc">Compartilhe a imagem atual; pressione e segure para arrastá-lo para outro aplicativo</string>
+    <string name="float_ball_pick_bar_share_image_desc">Compartilhe a imagem atual; toque longo para arrastá-la para outro app</string>
     <string name="float_ball_pick_bar_pin_image_desc">Fixe a imagem atual na tela</string>
     <string name="float_ball_pick_bar_stash_image_desc">Salve a imagem atual em Ideas</string>
     <string name="float_ball_pick_bar_current_action">Ação atual: %1$s</string>
@@ -1658,12 +1658,12 @@
     <string name="floating_pointer_joystick_behavior_section">Comportamento</string>
     <string name="floating_pointer_click_distance_threshold">Limite de distância de clique</string>
     <string name="floating_pointer_click_distance_threshold_desc">Distância máxima que o joystick pode percorrer entre tocar e soltar para contar como toque simples ou toque longo. Aumente se o ambiente for instável.</string>
-    <string name="floating_pointer_release_click_and_dismiss">Clique e descarte no lançamento</string>
+    <string name="floating_pointer_release_click_and_dismiss">Tocar e fechar ao soltar</string>
     <string name="floating_pointer_release_click_mode">Modo de liberação</string>
     <string name="floating_pointer_release_click_off">Não faça nada</string>
     <string name="floating_pointer_release_click_mode_desc">Escolha o que acontece quando você levanta o dedo: nada, toque e feche o joystick ou toque e segure para arrastar novamente.</string>
     <string name="floating_pointer_release_click_and_dismiss_desc">Ao arrastar o ponteiro flutuante com um gesto contínuo de borda: solte para clicar no ponteiro e fechá-lo; o anel de ações fica oculto durante o arrasto (o joystick residente não é alterado)</string>
-    <string name="floating_pointer_release_click_keep_joystick">Toque ao soltar, mantenha o joystick</string>
+    <string name="floating_pointer_release_click_keep_joystick">Tocar ao soltar e manter o joystick</string>
     <string name="floating_pointer_release_click_keep_joystick_desc">Cada vez que você levantar o dedo após mover, toque no ponteiro, mas mantenha o joystick para poder arrastar de novo (oculta automaticamente após 8 s inativo)</string>
     <string name="floating_pointer_hover_enter_select">Passe o ponteiro para entrar na seleção</string>
     <string name="floating_pointer_hover_enter_select_desc">Durante o arrasto contínuo da borda, faça uma pausa no ponteiro para entrar na seleção: soltar seleciona o elemento; arraste mais para capturar a região da tela</string>
@@ -1683,7 +1683,7 @@
     <string name="floating_pointer_dot_diameter">Tamanho do ponto interno</string>
     <string name="floating_pointer_size_px_value">%1$dpx</string>
     <string name="floating_pointer_size_px_dp_value">%1$d px (%2$.1f dp)</string>
-    <string name="floating_pointer_bind_trigger_tip">Vincule o ponteiro flutuante a uma alça em Gestos rápidos → Conjunto de gatilho para usá-lo.</string>
+    <string name="floating_pointer_bind_trigger_tip">Vincule o ponteiro flutuante a uma alça em Gestos de atalho → Conjunto de gatilhos para usá-lo.</string>
     <string name="floating_pointer_entry_desc">Configure o joystick, a aparência do ponteiro e o movimento</string>
     <string name="floating_pointer_entry_summary">Joystick %1$dpx · Ponteiro %2$dpx · Velocidade %3$d%%</string>
     <string name="floating_pointer_edge_settings_title">Ações de borda</string>
@@ -2398,12 +2398,12 @@
     <string name="freezer_action_add_to_home">Adicionar à tela inicial</string>
     <string name="freezer_show_in_launcher_title">Mostrar no iniciador</string>
     <string name="freezer_show_in_launcher_desc">Confirme a caixa de diálogo do sistema para adicionar um atalho removível na tela inicial (não um ícone de aplicativo)</string>
-    <string name="freezer_pin_shortcut_unpin_hint">Desligado. Mantenha pressionado o atalho de aplicativos congelados na tela inicial e escolha Remover</string>
+    <string name="freezer_pin_shortcut_unpin_hint">Desligado. Toque longo no atalho de apps congelados na tela inicial e escolha Remover</string>
     <string name="freezer_pin_shortcut_failed">Não foi possível adicionar atalho; seu iniciador pode não suportar fixação</string>
     <string name="expand_panel_shortcuts_title">Atalhos</string>
     <string name="expand_panel_shortcut_add">Adicionar atalho</string>
     <string name="expand_panel_shortcut_pick">Escolha o aplicativo</string>
-    <string name="expand_panel_edit_hint">Edição: toque em um slot para alterar, toque em − para remover; pressione longamente a área em branco para sair</string>
+    <string name="expand_panel_edit_hint">Edição: toque em um slot para alterar, toque em − para remover; toque longo na área em branco para sair</string>
     <string name="expand_panel_slots_downgrade_warning">Mais de 8 slots: editar slots após fazer downgrade para uma versão mais antiga perderá aplicativos a partir do dia 9</string>
     <string name="expand_panel_clear_slot">Limpe este slot</string>
     <string name="expand_panel_editing_slot">Editando slot %1$d · %2$s</string>
@@ -2686,7 +2686,7 @@
     <string name="launch_policy_free_window_long_press_fullscreen">Janela livre, toque longo em tela cheia</string>
     <string name="launch_policy_free_window_long_press_fullscreen_desc">Janela livre por padrão; segure o ícone pelo tempo definido e solte para abrir em tela cheia</string>
     <string name="long_press_launch_duration">Duração do toque longo</string>
-    <string name="long_press_launch_duration_value">%1$d senhora</string>
+    <string name="long_press_launch_duration_value">%1$d ms</string>
     <string name="launch_window_mode_title">Modo de inicialização</string>
     <string name="launch_window_mode_follow_global">Seguir a política global</string>
     <string name="launch_window_mode_follow_global_desc">Tela cheia ou formato livre depende da política de lançamento nas configurações de formato livre</string>
@@ -3027,7 +3027,7 @@
     <string name="gesture_action_inject_text">Inserir texto</string>
     <string name="gesture_action_inject_text_desc">Preencher o campo focado com o texto salvo ou a saída de um comando shell</string>
     <string name="inject_text_title">Inserir texto</string>
-    <string name="inject_text_panel_hint">Toque em uma entrada para inserir · pressione e segure para editar</string>
+    <string name="inject_text_panel_hint">Toque em uma entrada para inserir · toque longo para editar</string>
     <string name="inject_text_close">Fechar</string>
     <string name="inject_text_group_add">Novo grupo</string>
     <string name="inject_text_default_group_name">Grupo padrão</string>
@@ -3764,7 +3764,7 @@
     <string name="widget_picker_title">Adicionar ao painel</string>
     <string name="widget_picker_search_hint">Procurar…</string>
     <string name="widget_panel_edit_mode">Modo de edição</string>
-    <string name="widget_panel_edit_hint">Mantenha pressionado o espaço vazio para editar</string>
+    <string name="widget_panel_edit_hint">Toque longo no espaço vazio para editar</string>
     <string name="widget_panel_tidy">Arrumar</string>
     <string name="widget_panel_tidy_undo">Arrumado · Desfazer</string>
     <string name="widget_panel_exit_edit">Feito</string>
@@ -3871,7 +3871,7 @@
     <string name="activity_shortcut_warning_activity_missing">Atividade não encontrada; você ainda pode economizar</string>
     <string name="activity_shortcut_warning_package_missing">Pacote não instalado</string>
     <string name="activity_shortcut_warning_shortcut_missing">Atalho não encontrado; você ainda pode economizar</string>
-    <string name="activity_shortcut_warning_intent_unhandled">Nenhum aplicativo pode lidar com esse Intent; você ainda pode economizar</string>
+    <string name="activity_shortcut_warning_intent_unhandled">Nenhum app pode tratar esse Intent; você ainda pode salvar</string>
     <string name="activity_shortcut_duplicate_title">O destino já existe</string>
     <string name="activity_shortcut_duplicate_message">%1$s já usa o mesmo alvo. A mesclagem mantém um item; as ligações existentes permanecem inalteradas.</string>
     <string name="activity_shortcut_merge">Mesclar</string>
@@ -3902,7 +3902,7 @@
     <string name="shell_panel_restart_outdated">Serviço Shell desatualizado (api=%1$d). Atualização em Shizuku</string>
     <string name="shell_panel_restart_failed">Falha ao reiniciar o serviço shell. Verifique Shizuku</string>
     <string name="shell_panel_history_action">Histórico de saída</string>
-    <string name="shell_panel_empty_hint">Toque em + no canto inferior direito para adicionar um comando. Toque em um cartão para executar; pressione e segure para editar ou excluir.</string>
+    <string name="shell_panel_empty_hint">Toque em + no canto inferior direito para adicionar um comando. Toque em um cartão para executar; toque longo para editar ou excluir.</string>
     <string name="shell_panel_add">Adicionar comando</string>
     <string name="shell_panel_edit">Editar comando</string>
     <string name="shell_panel_label_field">Nome</string>
@@ -3922,7 +3922,7 @@
     <string name="pin_paste">Colar</string>
     <string name="pin_edit">Editar texto</string>
     <string name="pin_edit_done">Feito</string>
-    <string name="pin_copy_to_clipboard">Copiado para a área de transferência. Mantenha pressionado um campo de entrada para colar.</string>
+    <string name="pin_copy_to_clipboard">Copiado para a área de transferência. Toque e segure um campo de entrada para colar.</string>
     <string name="shell_panel_overlay_empty">Nenhum comando ainda – toque em “Adicionar comando” abaixo</string>
     <string name="shell_panel_result_section_output">Saída</string>
     <string name="shell_panel_copied">Copiado para a área de transferência</string>
@@ -4115,7 +4115,7 @@
     <string name="cloud_storage_summary_active">%1$s · %2$s · em uso</string>
     <string name="cloud_storage_not_configured">Não configurado</string>
     <string name="cloud_storage_retention_section">Retenção</string>
-    <string name="cloud_storage_retention_title">Mantenha no máximo</string>
+    <string name="cloud_storage_retention_title">Manter no máximo</string>
     <string name="cloud_storage_retention_subtitle">Os backups mais antigos são removidos automaticamente após cada upload bem-sucedido.</string>
     <string name="cloud_storage_retention_unlimited">Ilimitado</string>
     <string name="cloud_storage_retention_count">%1$d cópias de segurança</string>
@@ -4240,8 +4240,8 @@
     <string name="onboarding_practice_index_gesture_name">Deslize para baixo → Índice de aplicativos</string>
     <string name="onboarding_practice_index_gesture_body">Toque longo e arraste para baixo ao longo da borda: o índice de apps segue seu dedo, solte para abri-lo. Passe uma vez e este cartão será marcado sozinho.</string>
     <string name="onboarding_practice_index_try">Mostrar o gatilho na tela</string>
-    <string name="onboarding_practice_wait_index">Pressione aqui, deslize para baixo</string>
-    <string name="onboarding_practice_wait_pointer">Pressione aqui, arraste para dentro e para baixo</string>
+    <string name="onboarding_practice_wait_index">Toque aqui, deslize para baixo</string>
+    <string name="onboarding_practice_wait_pointer">Toque aqui, arraste para dentro e para baixo</string>
     <string name="onboarding_practice_pointer_slots_full">Esses slots de furto são todos personalizados por você. Vincule-o manualmente em Configurações → Gestos → Coleta de gatilhos.</string>
     <string name="onboarding_practice_pointer_relocate_failed">Nenhum espaço livre para mover a ação original; atribua-o manualmente na coleção Trigger.</string>
     <string name="onboarding_practice_need_service">Ative o serviço de acessibilidade primeiro.</string>
@@ -4288,7 +4288,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="otp_autofill_strategy_group_nodes">Acessibilidade · campos divididos</string>
     <string name="otp_autofill_strategy_set_text">Acessibilidade · definir texto</string>
     <string name="otp_autofill_strategy_none">Nenhuma estratégia correspondeu</string>
-    <string name="otp_autofill_strategy_probe">Sondar</string>
+    <string name="otp_autofill_strategy_probe">Verificação</string>
     <string name="otp_autofill_strategy_unknown">Estratégia desconhecida (%1$s)</string>
     <string name="otp_autofill_reason_empty">Nenhum</string>
     <string name="otp_autofill_reason_ok">Sucesso</string>
@@ -4342,7 +4342,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="shortcut_search_panel">Painel de pesquisa</string>
     <string name="launcher_shortcut_menu_entry_title">Menu de toque longo do iniciador</string>
     <string name="launcher_shortcut_menu_entry_desc">Gerencie os atalhos mostrados quando você mantém pressionado o ícone do aplicativo</string>
-    <string name="launcher_shortcut_menu_hint">Mantenha pressionado e arraste para reordenar. Os itens desativados ficam ocultos no menu pressionado longamente.</string>
+    <string name="launcher_shortcut_menu_hint">Toque e segure e arraste para reordenar. Os itens desativados ficam ocultos no menu de toque longo.</string>
     <string name="shortcut_panel_open_failed">Não foi possível abrir o painel. Certifique-se de que MV Gesture esteja ativado.</string>
     <string name="about_section_title">Sobre</string>
     <string name="about_version_format" translatable="false">v%1$s (%2$d)</string>
@@ -6443,7 +6443,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="app_launcher_tab_shortcuts">Atalhos</string>
     <string name="app_launcher_tab_other">Outro</string>
     <string name="app_launcher_freeform_click_title">Abrir na janela com um toque</string>
-    <string name="app_launcher_freeform_click_subtitle">Toque para abrir a janela, mantenha pressionado para tela cheia</string>
+    <string name="app_launcher_freeform_click_subtitle">Toque para abrir a janela, toque longo para tela cheia</string>
     <string name="app_launcher_section_keyboard">Teclado e pesquisa</string>
     <string name="app_launcher_kb_mode_title">Modo de teclado de pesquisa</string>
     <string name="app_launcher_kb_mode_subtitle">Escolha o layout do teclado para pesquisar aplicativos</string>
@@ -6632,7 +6632,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="ai_translation_screen_translate">Tradução de tela</string>
     <string name="ai_translation_translating">Traduzindo</string>
     <string name="ai_translation_translating_ellipsis">Traduzindo…</string>
-    <string name="ai_translation_result_hint">A tradução aparece aqui; pressione e segure para arrastar</string>
+    <string name="ai_translation_result_hint">A tradução aparece aqui; toque longo para arrastar</string>
     <string name="ai_translation_copy_result">Copiar tradução</string>
     <string name="ai_lang_auto_detect">Detecção automática</string>
     <string name="ai_lang_zh">Chinês (simplificado)</string>
@@ -6741,7 +6741,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="link_edit_match_type">Tipo de correspondência</string>
     <string name="link_edit_matched_rule">Regra correspondente</string>
     <string name="link_edit_new_rule">Nova regra</string>
-    <string name="link_edit_no_app_for_link">Nenhum aplicativo pode lidar com este link</string>
+    <string name="link_edit_no_app_for_link">Nenhum app pode abrir este link</string>
     <string name="link_edit_no_downstream_rule">Nenhuma regra correspondente no downstream</string>
     <string name="link_edit_no_match">Nenhuma correspondência</string>
     <string name="link_edit_no_matching_activity">Nenhuma atividade correspondente encontrada</string>
@@ -6879,7 +6879,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="link_rules_selection_mode_hint">Modo de seleção: toque nos cartões para selecionar vários, use a barra de ferramentas inferior para ações em lote e toque em Concluído no canto superior direito para sair</string>
     <string name="link_rules_share_selected">Compartilhar regras selecionadas</string>
     <string name="link_rules_short_link">Link curto</string>
-    <string name="link_rules_summary_counts">%1$d regras · %2$d envio de link curto · %3$d abertura direta do aplicativo · mantenha pressionado um cartão para seleção múltipla</string>
+    <string name="link_rules_summary_counts">%1$d regras · %2$d envio de link curto · %3$d abertura direta do aplicativo · toque longo em um cartão para seleção múltipla</string>
     <string name="link_rules_target_app_unspecified">Nenhum aplicativo de destino especificado</string>
     <string name="link_rules_untitled_rule">Regra sem nome</string>
     <string name="link_tpl_add">Adicionar</string>
@@ -6913,10 +6913,10 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="browser_selector_close">Fechar</string>
     <string name="browser_selector_done">Feito</string>
     <string name="browser_selector_hidden_apps_header">Aplicativos ocultos (toque para exibir)</string>
-    <string name="browser_selector_hint_manage">Toque para ocultar ou mostrar · Mantenha um ícone pressionado para reordenar</string>
+    <string name="browser_selector_hint_manage">Toque para ocultar ou mostrar · Toque longo em um ícone para reordenar</string>
     <string name="browser_selector_hint_rule_mode">Toque em um aplicativo para criar uma regra de salto para ele</string>
     <string name="browser_selector_hint_tap_fullscreen_longpress_small">Toque para tela cheia · Toque longo para janela pequena</string>
-    <string name="browser_selector_hint_tap_small_longpress_full">Toque para abrir uma janela pequena · Mantenha pressionado para tela cheia</string>
+    <string name="browser_selector_hint_tap_small_longpress_full">Toque para abrir em janela pequena · Toque longo para tela cheia</string>
     <string name="browser_selector_mode_jump">Pular</string>
     <string name="browser_selector_mode_rule">Regras</string>
     <string name="browser_selector_history_fullscreen_open">Tela cheia aberta: %1$s</string>
@@ -6988,7 +6988,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="screen_draw_toolbar_action_image_edit">Editor de imagens</string>
     <string name="screen_draw_toolbar_action_ocr">Extrair texto</string>
     <string name="screen_draw_toolbar_action_pin">Alfinete</string>
-    <string name="screen_draw_toolbar_action_save">Salvar (mantenha pressionado para salvar temporariamente)</string>
+    <string name="screen_draw_toolbar_action_save">Salvar (toque longo para salvar temporariamente)</string>
     <string name="screen_draw_toolbar_action_share">Compartilhar</string>
     <string name="screen_draw_toolbar_eraser_pixel">Apagar pixels</string>
     <string name="screen_draw_toolbar_eraser_stroke">Apagar traço</string>
@@ -7029,8 +7029,8 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="shortcut_port_page_import_success_toast">%1$d atalhos dinâmicos fixados e importados</string>
     <string name="shortcut_port_page_pick_sheet_desc">Os atalhos dinâmicos encontrados neste dispositivo já estão marcados; confirme para fixá-los localmente para uso em todo o aplicativo.</string>
     <string name="shortcut_port_page_pick_sheet_title">Escolha atalhos para fixar</string>
-    <string name="shortcut_port_page_pinned_count_title">Atalhos fixados (%1$d · toque para executar, mantenha pressionado para copiar o comando)</string>
-    <string name="shortcut_port_page_ready_count_title">%1$d atalhos · toque para executar, mantenha pressionado para copiar o comando</string>
+    <string name="shortcut_port_page_pinned_count_title">Atalhos fixados (%1$d · toque para executar, toque longo para copiar o comando)</string>
+    <string name="shortcut_port_page_ready_count_title">%1$d atalhos · toque para executar, toque longo para copiar o comando</string>
     <string name="shortcut_port_page_select_all">Selecionar tudo</string>
     <string name="shortcut_port_page_selection_count">%1$d de %2$d selecionado</string>
     <string name="shortcut_port_page_static_mode_tip">O modo estático lê atalhos declarados no AndroidManifest.xml de cada aplicativo, para que possam ser iniciados a qualquer momento sem privilégios de Root ou Shizuku.</string>
@@ -7211,11 +7211,11 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="dock_show_toolbar_title">Mostrar barra de ferramentas rápida</string>
     <string name="dock_show_toolbar_subtitle">Mostrar alternância rápida e barra de controles de mídia acima do Dock inferior</string>
     <string name="search_panel_show_engines">Mecanismos de busca</string>
-    <string name="link_capsule_long_press">Mantenha o texto pressionado para corresponder</string>
+    <string name="link_capsule_long_press">Toque longo no texto para corresponder</string>
     <string name="link_capsule_long_press_summary">Toque longo em qualquer texto para executar a correspondência de regras (requer o fluxo de toque do Shizuku, igual ao fluxo de arrasto global)</string>
     <string name="link_capsule_long_press_ms">Duração do toque longo</string>
     <string name="link_capsule_stagger_value">%1$d ms</string>
-    <string name="link_edit_write_clipboard_long_press">Escreva na área de transferência ao pressionar longamente a partida</string>
+    <string name="link_edit_write_clipboard_long_press">Escreve na área de transferência ao fazer toque longo no início</string>
     <string name="link_edit_write_clipboard_long_press_desc">Copie o texto correspondente antes de executar a ação, para que os comandos do Shell possam lê-lo. Essa cópia não acionará as regras novamente.</string>
     <string name="link_edit_clipboard_content">Conteúdo da área de transferência</string>
     <string name="link_edit_clipboard_content_hint">Deixe em branco para usar o URL de destino resolvido.</string>
@@ -7240,7 +7240,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="circle_to_search_trigger_service_title">Serviço de acionamento do sistema</string>
     <string name="circle_to_search_trigger_service_summary">VIS é o mais compatível; CSHelper precisa de Android 14 QPR3+, CSService precisa de Android 15+.</string>
     <string name="circle_to_search_gesture_trigger_title">Acione pressionando longamente a barra de gestos</string>
-    <string name="circle_to_search_gesture_trigger_summary">Apenas dispositivos Xiaomi. Mantenha pressionada a barra de gestos branca para abrir o Círculo para Pesquisar.</string>
+    <string name="circle_to_search_gesture_trigger_summary">Apenas dispositivos Xiaomi. Toque e segure a barra de gestos branca para abrir o Círculo para Pesquisar.</string>
     <string name="circle_to_search_home_trigger_title">Acione pressionando longamente Home</string>
     <string name="circle_to_search_home_trigger_summary">Apenas dispositivos Xiaomi e Meizu. Pressione Home para abrir o Círculo para Pesquisar.</string>
     <string name="circle_to_search_device_spoof_title">Falsificação de dispositivo do Google</string>
