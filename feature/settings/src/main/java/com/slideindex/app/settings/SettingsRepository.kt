@@ -83,6 +83,7 @@ class SettingsRepository @Inject constructor(
                 editor.cleanupLegacyClipboardKeysOnce()
                 overlay.migrateFvRingLauncherPreferenceKeysOnce()
                 overlay.migrateFloatBallInstantTranslateDefaultOnOnce()
+                edge.migrateLegacyGestureDefaultsToEmptyOnce().getOrThrow()
                 edge.persistOppositeGestureSlotRepairIfNeeded()
                 migrateSearchEngineIconSourcesOnce().getOrThrow()
             }.onFailure {

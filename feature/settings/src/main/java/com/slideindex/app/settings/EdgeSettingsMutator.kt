@@ -38,6 +38,72 @@ class EdgeSettingsMutator @Inject constructor(
     suspend fun setRightEdgeEnabled(enabled: Boolean) = editor.edit { it[SettingsPreferenceKeys.RIGHT_EDGE_ENABLED] = enabled }
 
     /** 对齐开启但左右手势槽位 desync 时，合并并写入 DataStore（已一致则 no-op）。 */
+    /**
+     * One-time migration: the old factory defaults pre-filled many swipe slots
+     * (Home/Recents/Back/QuickMenu/OpenIndex/QuickLauncher/TaskSwitcher/ClickPassthrough).
+     * The new defaults leave everything as [GestureAction.None] except the <- / -> arrows
+     * (Back). Remove stored rules that still match the old factory defaults so they fall back
+     * to the new defaults; user-customised slots are preserved.
+     */
+    suspend fun migrateLegacyGestureDefaultsToEmptyOnce(): Result<Unit> {
+        val prefs = context.getSharedPreferences(MIGRATIONS_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_LEGACY_DEFAULTS_CLEARED, false)) return Result.success(Unit)
+        val result = editor.edit { p ->
+            val current = SettingsSnapshotReader.read(p, context)
+            val legacy = legacyFactoryDefaults()
+            val kept = current.gestureRules.filterNot { rule ->
+                rule.handleId == TriggerHandle.DEFAULT_ID &&
+                    legacy.any { old ->
+                        old.side == rule.side &&
+                            old.trigger == rule.trigger &&
+                            old.action == rule.action &&
+                            old.triggerMode == rule.triggerMode
+                    }
+            }
+            if (kept.size != current.gestureRules.size) {
+                p[SettingsPreferenceKeys.GESTURE_RULES] = GestureRuleCodec.encodeAll(kept)
+            }
+        }
+        if (result.isSuccess) {
+            prefs.edit().putBoolean(KEY_LEGACY_DEFAULTS_CLEARED, true).apply()
+        }
+        return result
+    }
+
+    private fun legacyFactoryDefaults(): List<GestureRule> {
+        fun rule(
+            side: PanelSide,
+            trigger: GestureTriggerType,
+            action: GestureAction,
+            mode: GestureTriggerMode = GestureTriggerMode.DEFAULT,
+        ) = GestureRule(
+            id = GestureRule.slotId(side, trigger, TriggerHandle.DEFAULT_ID),
+            side = side,
+            trigger = trigger,
+            action = action,
+            priority = 0,
+            enabled = action.isEffective(),
+            triggerMode = mode,
+            handleId = TriggerHandle.DEFAULT_ID,
+        )
+        return buildList {
+            add(rule(PanelSide.BOTTOM, GestureTriggerType.SHORT_SWIPE_IN, GestureAction.Home))
+            add(rule(PanelSide.BOTTOM, GestureTriggerType.LONG_SWIPE_IN, GestureAction.Recents))
+            for (side in listOf(PanelSide.LEFT, PanelSide.RIGHT)) {
+                add(rule(side, GestureTriggerType.SHORT_SINGLE_TAP, GestureAction.ClickPassthrough))
+                add(rule(side, GestureTriggerType.SHORT_SWIPE_IN, GestureAction.Back))
+                add(rule(side, GestureTriggerType.LONG_SWIPE_IN, GestureAction.Back))
+                add(rule(side, GestureTriggerType.SHORT_SWIPE_UP, GestureAction.QuickMenu, GestureTriggerMode.ON_RELEASE))
+                add(rule(side, GestureTriggerType.SHORT_SWIPE_DOWN, GestureAction.OpenIndex, GestureTriggerMode.CONTINUOUS))
+                add(rule(side, GestureTriggerType.LONG_SWIPE_UP, GestureAction.OpenIndex, GestureTriggerMode.CONTINUOUS))
+                add(rule(side, GestureTriggerType.LONG_SWIPE_DOWN, GestureAction.QuickLauncher()))
+                add(rule(side, GestureTriggerType.LONG_SWIPE_DOWN_RIGHT, GestureAction.TaskSwitcher))
+            }
+            add(rule(PanelSide.BOTTOM, GestureTriggerType.SHORT_SINGLE_TAP, GestureAction.ClickPassthrough))
+            add(rule(PanelSide.TOP, GestureTriggerType.SHORT_SINGLE_TAP, GestureAction.ClickPassthrough))
+        }
+    }
+
     suspend fun persistOppositeGestureSlotRepairIfNeeded(): Result<Unit> = editor.edit { prefs ->
         val current = SettingsSnapshotReader.read(prefs, context)
         if (!current.hasOppositeGestureSlotDesync()) return@edit
@@ -954,5 +1020,10 @@ class EdgeSettingsMutator @Inject constructor(
                 prefs[SettingsPreferenceKeys.RIGHT_TRIGGER_HEIGHT] = it.heightFraction
             }
         }
+    }
+
+    private companion object {
+        const val MIGRATIONS_PREFS = "mv_gesture_migrations"
+        const val KEY_LEGACY_DEFAULTS_CLEARED = "legacy_gesture_defaults_cleared_v1"
     }
 }
