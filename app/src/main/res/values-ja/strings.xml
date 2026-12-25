@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">XGesture</string>
+    <string name="app_name">MV Gesture</string>
     <string name="corner_gesture_slot_icon_shape">スロットアイコンの形状</string>
     <string name="float_ball_pick_word_tap_granularity_character">文字</string>
     <string name="float_ball_pick_word_tap_granularity_title">単語タップの粒度</string>
@@ -384,7 +384,7 @@
     <string name="message_theme_weipop_skin_22">晴れと雨</string>
     <string name="message_theme_weipop_skin_23">金魚少年</string>
     <string name="permissions_pending_title">権限が未設定です</string>
-    <string name="service_notification_title">XGesture 実行中</string>
+    <string name="service_notification_title">MV Gesture 実行中</string>
     <string name="service_notification_text">エッジジェスチャサービスが実行中です。タップして設定を開きます。</string>
     <string name="permission_overlay_title">他のアプリの上に表示</string>
     <string name="permission_notification_title">通知の権限</string>
@@ -475,9 +475,9 @@
     <string name="permission_all_files_desc">ファイルブラウザーと壁紙のぼかし</string>
     <string name="permission_usage_short_desc">アプリスイッチャーと最近使ったアプリのランキング</string>
     <string name="permission_listener_short_desc">メッセージ通知を読むための通知アクセス</string>
-    <string name="secure_settings_title">XGesture 常駐</string>
-    <string name="secure_settings_desc">システムが XGesture を無効化した場合に自動復元（WRITE_SECURE_SETTINGS が必要）</string>
-    <string name="secure_settings_enabled_summary">XGesture 常駐オン</string>
+    <string name="secure_settings_title">MV Gesture 常駐</string>
+    <string name="secure_settings_desc">システムが MV Gesture を無効化した場合に自動復元（WRITE_SECURE_SETTINGS が必要）</string>
+    <string name="secure_settings_enabled_summary">MV Gesture 常駐オン</string>
     <string name="secure_settings_grant_success">Shizuku 経由で許可しました</string>
     <string name="secure_settings_grant_failed">許可に失敗しました。ADB コマンドを手動で実行してください。</string>
     <string name="secure_settings_adb_dialog_title">ADB 許可手順</string>
@@ -844,7 +844,7 @@
     <string name="hidden_apps_entry_title">非表示アプリ</string>
     <string name="hidden_apps_entry_desc">アプリインデックス一覧からアプリを非表示</string>
     <string name="hidden_apps_title">非表示アプリ</string>
-    <string name="hidden_apps_desc">非表示のアプリは XGesture パネルに表示されませんが、ホーム画面などからは開けます。</string>
+    <string name="hidden_apps_desc">非表示のアプリは MV Gesture パネルに表示されませんが、ホーム画面などからは開けます。</string>
     <string name="hidden_apps_section_hidden">非表示</string>
     <string name="hidden_apps_section_in_index">リストに表示</string>
     <string name="hidden_apps_section_add">非表示に追加</string>
@@ -936,12 +936,12 @@
     <string name="system_gesture_takeover_module_pill_unknown">未確認</string>
     <string name="system_gesture_takeover_module_tap_hint">タップして LSPosed モジュールの状態を確認</string>
     <string name="system_gesture_takeover_tip" formatted="false">有効にすると、モジュールがシステム入力層でその端のトリガー領域を先に引き継ぎます。領域内のシステムジェスチャ（上部の引き下げ・戻る・上スワイプでホーム）は発動せず、タッチは本アプリが処理します。アクション未設定のタッチはシステムに渡されません。トリガー設定の「システム戻るジェスチャを遮断」やコーナーホイールの「システムナビゲーションジェスチャを上書き」とは別機能です。</string>
-    <string name="accessibility_service_name">#XGesture👈</string>
+    <string name="accessibility_service_name">#MV Gesture👈</string>
     <string name="accessibility_service_desc">エッジジェスチャとサイドバーパネルに必要。Shizuku なしで戻る、ホーム、最近使ったアプリ、タップ透過にも使用します。</string>
-    <string name="permission_accessibility_title">XGesture</string>
+    <string name="permission_accessibility_title">MV Gesture</string>
     <string name="permission_accessibility_desc">エッジジェスチャとサイドバーパネルに必要。Shizuku なしで戻る、ホーム、最近使ったアプリ、タップ透過にも使用します。</string>
-    <string name="permission_accessibility_service_desc">「設定 → アクセシビリティ」で XGesture サービスを有効にします。エッジジェスチャーとパネル、Shizuku なしでの戻る・ホーム・最近使ったアプリ・エッジタップ透過に必要です。</string>
-    <string name="permission_accessibility_grant">XGesture を有効化</string>
+    <string name="permission_accessibility_service_desc">「設定 → アクセシビリティ」で MV Gesture サービスを有効にします。エッジジェスチャーとパネル、Shizuku なしでの戻る・ホーム・最近使ったアプリ・エッジタップ透過に必要です。</string>
+    <string name="permission_accessibility_grant">MV Gesture を有効化</string>
     <string name="side_gestures_entry_left">左ハンドル</string>
     <string name="side_gestures_entry_right">右ハンドル</string>
     <string name="side_gestures_entry_desc">スワイプジェスチャーとタップを設定</string>
@@ -1449,10 +1449,10 @@
     <string name="gesture_shell_command_config_title">Shell コマンドを設定</string>
     <string name="gesture_shell_command_config_hint">コマンドはこのジェスチャー用に保存され、トリガー時にバックグラウンドで実行されます。</string>
     <string name="gesture_action_quick_tools_overlay">クイックツール（オーバーレイ）</string>
-    <string name="gesture_action_quick_tools_overlay_permission">XGesture の有効化が必要です</string>
+    <string name="gesture_action_quick_tools_overlay_permission">MV Gesture の有効化が必要です</string>
     <string name="gesture_action_quick_menu">クイックメニューの開閉</string>
     <string name="gesture_action_quick_menu_desc">よく使うツールを一か所に：単位・為替換算、QR コード、パスワード、ストップウォッチ</string>
-    <string name="gesture_action_quick_menu_permission">XGesture の有効化が必要です</string>
+    <string name="gesture_action_quick_menu_permission">MV Gesture の有効化が必要です</string>
     <string name="gesture_search_quick_menu_1">ツール</string>
     <string name="gesture_search_quick_menu_2">便利ツール</string>
     <string name="quick_menu_search_hint">ツールを検索</string>
@@ -1723,18 +1723,18 @@
     <string name="quick_menu_unit_gib">ギビバイト</string>
     <string name="quick_menu_unit_tib">テビバイト</string>
     <string name="gesture_action_widget_popup_overlay">ウィジェットポップアップ</string>
-    <string name="gesture_action_widget_popup_overlay_permission">XGesture の有効化が必要です</string>
+    <string name="gesture_action_widget_popup_overlay_permission">MV Gesture の有効化が必要です</string>
     <string name="gesture_action_stash_panel">サイドバー</string>
     <string name="gesture_action_pin_collage">ピン留めコラージュ</string>
     <string name="gesture_action_pin_collage_desc">画面のピン留め画像をすべてまとめ、コラージュツールで開く</string>
     <string name="pin_collage_no_pins">ピン留めされた画像がありません</string>
     <string name="pin_collage_close_pins_title">ピン留めを閉じる</string>
     <string name="pin_collage_close_pins_summary">実行後に画面上のピン留め画像をすべて閉じる</string>
-    <string name="gesture_action_stash_panel_permission">XGesture の有効化が必要です</string>
+    <string name="gesture_action_stash_panel_permission">MV Gesture の有効化が必要です</string>
     <string name="gesture_action_clipboard_panel">クリップボードを開く</string>
-    <string name="gesture_action_clipboard_panel_permission">XGesture の有効化が必要です</string>
+    <string name="gesture_action_clipboard_panel_permission">MV Gesture の有効化が必要です</string>
     <string name="gesture_action_clipboard_float">フローティングクリップボード</string>
-    <string name="gesture_action_clipboard_float_permission">XGesture の有効化とオーバーレイ権限が必要です</string>
+    <string name="gesture_action_clipboard_float_permission">MV Gesture の有効化とオーバーレイ権限が必要です</string>
     <string name="clipboard_float_style_title">フローティングリストスタイル</string>
     <string name="clipboard_float_style_single_line">コンパクト 1 行</string>
     <string name="clipboard_float_style_card">複数行カード</string>
@@ -1752,18 +1752,18 @@
     <string name="clipboard_float_style_toggle">リストスタイルを切り替え</string>
     <string name="gesture_action_clipboard_pick">クリップボード選択</string>
     <string name="gesture_action_clipboard_pick_desc">システムクリップボードを読み取り、テキスト選択パネルを開きます</string>
-    <string name="gesture_action_clipboard_pick_permission">XGesture の有効化が必要です</string>
+    <string name="gesture_action_clipboard_pick_permission">MV Gesture の有効化が必要です</string>
     <string name="gesture_action_floating_pointer">フローティングポインター</string>
-    <string name="gesture_action_floating_pointer_permission">XGesture が必要</string>
+    <string name="gesture_action_floating_pointer_permission">MV Gesture が必要</string>
     <string name="gesture_action_pointer_gesture_recorder">ポインタージェスチャレコーダー</string>
     <string name="gesture_action_pointer_gesture_recorder_desc">長押ししてスライドし、ポインターからスワイプとして再生</string>
     <string name="gesture_action_pointer_realtime_gesture">ポインターリアルタイムジェスチャ</string>
     <string name="gesture_action_pointer_realtime_gesture_desc">長押ししてスライドし、ポインターからリアルタイムでタッチをシミュレート</string>
     <string name="gesture_action_require_min_sdk_36">必要な Android の最低バージョンは Android 16 (SDK 36) です</string>
-    <string name="gesture_action_pointer_gesture_record_permission">XGesture が必要</string>
+    <string name="gesture_action_pointer_gesture_record_permission">MV Gesture が必要</string>
     <string name="gesture_action_open_floating_pointer_radial_menu">アクションリングを開く</string>
     <string name="gesture_action_open_floating_pointer_radial_menu_desc">長押しでジョイスティックアクションリングを開く</string>
-    <string name="gesture_action_open_floating_pointer_radial_menu_permission">XGesture が必要</string>
+    <string name="gesture_action_open_floating_pointer_radial_menu_permission">MV Gesture が必要</string>
     <string name="gesture_action_toggle_dnd">サイレントモード（DND）の切り替え</string>
     <string name="gesture_action_toggle_dnd_failed">サイレントモード（DND）を切り替えできません</string>
     <string name="gesture_action_timed_dnd">時間指定 DND</string>
@@ -1854,7 +1854,7 @@
     <string name="side_gestures_behavior_section">レイアウトと動作</string>
     <string name="default_trigger_mode">デフォルトのトリガーモード</string>
     <string name="default_trigger_mode_desc">ジェスチャーに独自のモードがない場合に使用されます</string>
-    <string name="trigger_mode_default_slot_desc">XGesture デフォルトに従う（%1$s）</string>
+    <string name="trigger_mode_default_slot_desc">MV Gesture デフォルトに従う（%1$s）</string>
     <string name="slot_pick_action">操作タイプを選択</string>
     <string name="slot_pick_trigger_mode">トリガーモードを選択</string>
     <string name="trigger_mode_default">デフォルト</string>
@@ -1896,7 +1896,7 @@
     <string name="gesture_hint_style_wave">ウェーブ</string>
     <string name="gesture_hint_style_wave_desc">エッジのウェーブがジェスチャーに合わせて伸縮します</string>
     <string name="gesture_hint_style_capsule">カプセル</string>
-    <string name="gesture_hint_style_capsule_desc">XGesture とともに拡大する角丸カプセル</string>
+    <string name="gesture_hint_style_capsule_desc">MV Gesture とともに拡大する角丸カプセル</string>
     <string name="gesture_hint_style_bubble">バブル</string>
     <string name="gesture_hint_style_bubble_desc">端から内側にバブルがポップします</string>
     <string name="gesture_hint_style_android">システム</string>
@@ -2219,7 +2219,7 @@
     <string name="share_image_ocr_target_label">OCR テキスト</string>
     <string name="share_image_search_target_label">画像検索</string>
     <string name="share_image_edit_target_label">画像編集</string>
-    <string name="share_image_ocr_service_required">先に XGesture アクセシビリティサービスを有効にしてください</string>
+    <string name="share_image_ocr_service_required">先に MV Gesture アクセシビリティサービスを有効にしてください</string>
     <string name="share_image_ocr_model_required">先に取詞設定で OCR モデルをダウンロードして選択してください</string>
     <string name="share_image_ocr_image_load_failed">共有された画像を読み取れませんでした</string>
     <string name="share_image_ocr_background_action">バックグラウンドで実行</string>
@@ -2275,7 +2275,7 @@
     <string name="diagnostic_report_copied_truncated">共有できません。切り詰めたコピーをクリップボードに保存しました</string>
     <string name="diagnostic_report_export_failed">診断レポートのエクスポートに失敗しました。再試行してください。</string>
     <string name="diagnostic_report_share_chooser_title">診断ログを共有</string>
-    <string name="diagnostic_report_share_subject">XGesture 診断ログ</string>
+    <string name="diagnostic_report_share_subject">MV Gesture 診断ログ</string>
     <string name="diagnostic_report_truncation_suffix">\n\n…(内容が長いため省略)…</string>
     <string name="native_engine_packs_title">ランタイムエンジン</string>
     <string name="native_engine_packs_subtitle">OCR・オフライン翻訳用ネイティブライブラリ</string>
@@ -2611,7 +2611,7 @@
     <string name="search_engine_import_replace">置換</string>
     <string name="search_engine_import_failed">インポート失敗: %1$s</string>
     <string name="search_engine_query_empty">先に検索するテキストを選択または入力してください</string>
-    <string name="search_engine_accessibility_required">この機能を使うには XGesture アクセシビリティサービスを有効にしてください</string>
+    <string name="search_engine_accessibility_required">この機能を使うには MV Gesture アクセシビリティサービスを有効にしてください</string>
     <string name="search_engine_add_title">検索エンジンを追加</string>
     <string name="search_engine_add_subtitle">カスタムテキスト検索エンジンを設定</string>
     <string name="search_engine_edit_title">検索エンジンを編集</string>
@@ -2949,7 +2949,7 @@
     <string name="floating_pointer_radial_slot_top_left">左上</string>
     <string name="gesture_action_pointer_swipe">スワイプ</string>
     <string name="gesture_action_pointer_swipe_desc">ポインター位置でスワイプをシミュレート</string>
-    <string name="gesture_action_pointer_swipe_permission">XGesture が必要です</string>
+    <string name="gesture_action_pointer_swipe_permission">MV Gesture が必要です</string>
     <string name="pointer_swipe_config_title">操作設定</string>
     <string name="pointer_swipe_config_desc">現在のポインター位置から、選択した方向と距離でスワイプします。</string>
     <string name="pointer_swipe_direction_title">方向</string>
@@ -3140,7 +3140,7 @@
     <string name="external_invocation_entry_title">外部呼び出し</string>
     <string name="external_invocation_entry_desc">Tasker など他アプリ向けのディープリンクと Intent アクション</string>
     <string name="external_invocation_title">外部呼び出し</string>
-    <string name="external_invocation_hint">xgesture:// リンクまたは Intent アクションで他アプリから XGesture の機能を開けます。検索パネル、ひらめき、クリップボードにはサイドバーとアクセシビリティサービスが必要です。</string>
+    <string name="external_invocation_hint">xgesture:// リンクまたは Intent アクションで他アプリから MV Gesture の機能を開けます。検索パネル、ひらめき、クリップボードにはサイドバーとアクセシビリティサービスが必要です。</string>
     <string name="external_invocation_query_hint">オプションの q で検索クエリを事前入力できます。例: xgesture://open/search-panel?q=weather</string>
     <string name="external_invocation_deeplink_section">ディープリンク（推奨）</string>
     <string name="external_invocation_action_section">Intent アクション（上級者向け）</string>
@@ -3462,7 +3462,7 @@
     <string name="otp_test_result_success">抽出: %1$s</string>
     <string name="otp_test_result_failed">コードを抽出できませんでした</string>
     <string name="otp_auto_input_entry_title">自動入力</string>
-    <string name="otp_auto_input_entry_desc">XGesture 経由でコードを自動入力</string>
+    <string name="otp_auto_input_entry_desc">MV Gesture 経由でコードを自動入力</string>
     <string name="otp_auto_input_title">自動入力</string>
     <string name="otp_auto_input_desc">フォーカス中の入力欄にコードを自動入力</string>
     <string name="otp_auto_input_enabled_title">認証コードを自動入力</string>
@@ -3476,7 +3476,7 @@
     <string name="otp_auto_input_interval_title">文字ごとの間隔</string>
     <string name="otp_auto_input_interval_value">%1$d ミリ秒</string>
     <string name="otp_auto_input_service_setup_title">アクセシビリティ自動入力の状態</string>
-    <string name="otp_auto_input_service_setup_desc">自動入力は XGesture のアクセシビリティサービスに依存します。無効な場合はタップして有効化してください</string>
+    <string name="otp_auto_input_service_setup_desc">自動入力は MV Gesture のアクセシビリティサービスに依存します。無効な場合はタップして有効化してください</string>
     <string name="otp_rules_builtin_section">内蔵ルール</string>
     <string name="otp_rules_more">その他</string>
     <string name="otp_rules_official_not_bundled">未内蔵</string>
@@ -3492,21 +3492,21 @@
     <string name="otp_advanced_section">詳細</string>
     <string name="otp_keywords_fallback_entry_title">フォールバック語彙</string>
     <string name="otp_keywords_fallback_entry_desc">どのルールにも一致しない場合に使用。通常は変更不要</string>
-    <string name="otp_fill_method_pipeline_inject">入力順: LSPosed システムインジェクト → XGesture SET_TEXT</string>
-    <string name="otp_fill_method_pipeline_a11y_only">入力方法: XGesture SET_TEXT</string>
-    <string name="otp_fill_method_a11y_fallback_hint">インジェクト失敗または無効時のフォールバックは XGesture SET_TEXT</string>
+    <string name="otp_fill_method_pipeline_inject">入力順: LSPosed システムインジェクト → MV Gesture SET_TEXT</string>
+    <string name="otp_fill_method_pipeline_a11y_only">入力方法: MV Gesture SET_TEXT</string>
+    <string name="otp_fill_method_a11y_fallback_hint">インジェクト失敗または無効時のフォールバックは MV Gesture SET_TEXT</string>
     <string name="otp_runtime_status_section">ランタイム状態</string>
     <string name="otp_runtime_status_disabled">自動入力はオフです</string>
-    <string name="otp_runtime_status_need_accessibility">自動入力には XGesture アクセシビリティサービスの有効化が必要です</string>
-    <string name="otp_runtime_status_inject_pipeline">自動入力オン: LSPosed システムインジェクト優先、フォールバックは XGesture ノード入力</string>
-    <string name="otp_runtime_status_a11y_only">自動入力オン: XGesture ノード入力のみ</string>
+    <string name="otp_runtime_status_need_accessibility">自動入力には MV Gesture アクセシビリティサービスの有効化が必要です</string>
+    <string name="otp_runtime_status_inject_pipeline">自動入力オン: LSPosed システムインジェクト優先、フォールバックは MV Gesture ノード入力</string>
+    <string name="otp_runtime_status_a11y_only">自動入力オン: MV Gesture ノード入力のみ</string>
     <string name="otp_runtime_status_sms_lsposed">コードソース: LSPosed SMS キャプチャ有効（通知も引き続き動作）</string>
     <string name="otp_auto_fill_section">自動入力</string>
     <string name="otp_lsposed_enhancements_section">LSPosed 拡張</string>
     <string name="otp_lsposed_enhancements_desc">任意の追加機能。メインの自動入力スイッチの代わりにはなりません。有効時はシステムインジェクトが優先入力パスです。</string>
     <string name="otp_diagnostics_section">診断</string>
     <string name="otp_lsposed_inject_title">LSPosed システムインジェクト</string>
-    <string name="otp_lsposed_inject_desc_short">システムレベルインジェクトを優先。フォールバックは XGesture ノード入力。システムフレームワークスコープが必要</string>
+    <string name="otp_lsposed_inject_desc_short">システムレベルインジェクトを優先。フォールバックは MV Gesture ノード入力。システムフレームワークスコープが必要</string>
     <string name="otp_lsposed_sms_title">LSPosed SMS キャプチャ</string>
     <string name="otp_lsposed_sms_desc_short">電話プロセスから SMS を読み取り。com.android.phone スコープが必要</string>
     <string name="otp_lsposed_probe_title">LSPosed システムインジェクトをテスト</string>
@@ -3517,7 +3517,7 @@
     <string name="otp_lsposed_probe_timeout">タイムアウト: system_server にインジェクトレシーバーが登録されていません</string>
     <string name="otp_lsposed_probe_failed">システムインジェクトプローブ失敗: %1$s</string>
     <string name="otp_lsposed_probe_response">応答: %1$s / %2$s</string>
-    <string name="xposed_module_description">XGesture：OTP 自動入力（android スコープを有効化）</string>
+    <string name="xposed_module_description">MV Gesture：OTP 自動入力（android スコープを有効化）</string>
     <string name="otp_records_title">認証コード履歴</string>
     <string name="otp_records_entry_title">認証コード履歴</string>
     <string name="otp_records_entry_desc">抽出した認証コードの履歴を表示</string>
@@ -3625,7 +3625,7 @@
     <string name="settings_backup_sensitive_hint">OTP 記録、通知履歴、クリップボード、共有画像 OCR 履歴、シェル出力履歴を含みます。ローカルのバックアップファイルにのみ保存されます。</string>
     <string name="settings_backup_export">設定をエクスポート</string>
     <string name="settings_backup_import">設定をインポート</string>
-    <string name="settings_backup_default_filename">XGesture-backup-%1$d.zip</string>
+    <string name="settings_backup_default_filename">MV Gesture-backup-%1$d.zip</string>
     <string name="settings_backup_entry_title">設定のバックアップ</string>
     <string name="settings_backup_entry_desc">ZIP バックアップファイルをエクスポート/インポート</string>
     <string name="settings_backup_export_success">設定をエクスポートしました</string>
@@ -3788,7 +3788,7 @@
     <string name="cloud_backup_prune_result">古いバックアップを %1$d 件削除しました</string>
     <string name="cloud_backup_prune_failed">古いバックアップを整理できませんでした</string>
     <string name="onboarding_next">次へ</string>
-    <string name="onboarding_welcome_body">XGesture はエッジジェスチャ、シェイクアクション、通知ツールでスマートフォンを拡張します。次にいくつかのシステム権限が必要です。</string>
+    <string name="onboarding_welcome_body">MV Gesture はエッジジェスチャ、シェイクアクション、通知ツールでスマートフォンを拡張します。次にいくつかのシステム権限が必要です。</string>
     <string name="onboarding_overlay_title">他のアプリの上に表示</string>
     <string name="onboarding_grant_overlay">オーバーレイ権限を付与</string>
     <string name="onboarding_accessibility_title">アクセシビリティサービス</string>
@@ -3798,7 +3798,7 @@
     <string name="onboarding_disclaimer_body">本アプリとそのモジュールは、個人端末の管理と生産性向上のみを目的としており、規制回避、アクセス制御の迂回、不正操作を目的としたものではありません。\n\n各機能の動作を理解したうえで、有効にしたルール、変更、設定についてはご自身の責任でご利用ください。</string>
     <string name="onboarding_disclaimer_agree">免責事項を読み、同意しました</string>
     <string name="onboarding_core_permissions_title">主要な権限</string>
-    <string name="onboarding_core_permissions_body">XGesture はエッジジェスチャ認識、フローティングトリガーバー、安定したバックグラウンド動作のために以下の権限が必要です。システム設定で付与してください。</string>
+    <string name="onboarding_core_permissions_body">MV Gesture はエッジジェスチャ認識、フローティングトリガーバー、安定したバックグラウンド動作のために以下の権限が必要です。システム設定で付与してください。</string>
     <string name="onboarding_permission_overlay_short">エッジトリガーとフローティングパネルの表示に使用</string>
     <string name="onboarding_permission_accessibility_short">エッジジェスチャの検出とシステム操作の実行に使用</string>
     <string name="onboarding_permission_notification_title">通知とサービス</string>
@@ -3860,7 +3860,7 @@
     <string name="privacy_policy_subtitle">データの取り扱いとアップロードの有無</string>
     <string name="privacy_policy_entry_title">プライバシーポリシー</string>
     <string name="privacy_policy_entry_desc">ローカルデータの取り扱いと権限の目的</string>
-    <string name="privacy_policy_body">XGesture は端末内処理を基本としています。 • 通知と OTP: 読み取り、フィルタリング、抽出、表示はすべて端末内のみ。デフォルトではアップロードしません。 • OTP 記録と通知履歴: アプリ専用ストレージに保存し、デフォルトではシステムバックアップから除外。設定バックアップで任意エクスポート可能。 • LSPosed / Shizuku: ご自身で有効にする任意の拡張機能。 • 個人を特定できる情報の収集や開発者サーバーへの送信は行いません。 フォアグラウンドサービス（特殊用途）: OverlayService はエッジジェスチャとシェイク検出を維持するため subtype overlay_sidebar を使用 — 広告や無関係なバックグラウンド処理ではありません。 ご質問: プロジェクトリポジトリで GitHub Issue を開いてください。</string>
+    <string name="privacy_policy_body">MV Gesture は端末内処理を基本としています。 • 通知と OTP: 読み取り、フィルタリング、抽出、表示はすべて端末内のみ。デフォルトではアップロードしません。 • OTP 記録と通知履歴: アプリ専用ストレージに保存し、デフォルトではシステムバックアップから除外。設定バックアップで任意エクスポート可能。 • LSPosed / Shizuku: ご自身で有効にする任意の拡張機能。 • 個人を特定できる情報の収集や開発者サーバーへの送信は行いません。 フォアグラウンドサービス（特殊用途）: OverlayService はエッジジェスチャとシェイク検出を維持するため subtype overlay_sidebar を使用 — 広告や無関係なバックグラウンド処理ではありません。 ご質問: プロジェクトリポジトリで GitHub Issue を開いてください。</string>
     <string name="otp_autofill_stats_title">入力統計</string>
     <string name="otp_autofill_stats_screen_desc">試行回数、成功率、最後の失敗理由を表示</string>
     <string name="otp_autofill_stats_entry_empty">記録はまだありません</string>
@@ -3875,7 +3875,7 @@
     <string name="otp_autofill_stats_last_time">時刻</string>
     <string name="otp_autofill_stats_last_strategy">戦略</string>
     <string name="otp_autofill_stats_last_reason">理由</string>
-    <string name="otp_autofill_stats_help_pipeline">入力順序: LSPosed システムインジェクトが有効な場合、最初に実行されます。失敗または無効の場合、XGesture アクセシビリティが入力欄を探してコードを書き込みます。</string>
+    <string name="otp_autofill_stats_help_pipeline">入力順序: LSPosed システムインジェクトが有効な場合、最初に実行されます。失敗または無効の場合、MV Gesture アクセシビリティが入力欄を探してコードを書き込みます。</string>
     <string name="otp_autofill_stats_help_strategies">戦略: システムインジェクト = LSPosed フック; focused/best/group nodes = アクセシビリティノード入力。</string>
     <string name="otp_autofill_stats_help_failures">よくある失敗: timeout = 時間内に入力結果なし; no editable node = 入力欄が見つからない; no strategy = 受信側が応答しない。</string>
     <string name="otp_autofill_strategy_system_inject">LSPosed システムインジェクト</string>
@@ -3923,9 +3923,9 @@
     <string name="shell_panel_history_clear_confirm_message">保存済みのすべてのコマンド出力記録が削除されます。元に戻せません。</string>
     <string name="shell_panel_history_empty">実行履歴はまだありません</string>
     <string name="shell_panel_history_exit_code">終了コード %1$d</string>
-    <string name="tile_gesture_switch">XGesture</string>
+    <string name="tile_gesture_switch">MV Gesture</string>
     <string name="tile_shake_switch">XShake</string>
-    <string name="tile_shake_unavailable_hint">先にXGestureとアクセシビリティサービスを有効にしてください</string>
+    <string name="tile_shake_unavailable_hint">先にMV Gestureとアクセシビリティサービスを有効にしてください</string>
     <string name="shortcut_toggle_gesture">ジェスチャーの切り替え</string>
     <string name="shortcut_toggle_float_ball">フローティングボールの切り替え</string>
     <string name="shortcut_notification_hub">通知フィルター</string>
@@ -3936,7 +3936,7 @@
     <string name="launcher_shortcut_menu_entry_title">ランチャー長押しメニュー</string>
     <string name="launcher_shortcut_menu_entry_desc">アイコンを長押ししたときに表示するショートカットを管理します</string>
     <string name="launcher_shortcut_menu_hint">長押ししてドラッグすると並べ替えできます。オフにした項目は長押しメニューに表示されません。</string>
-    <string name="shortcut_panel_open_failed">パネルを開けませんでした。XGesture が有効か確認してください。</string>
+    <string name="shortcut_panel_open_failed">パネルを開けませんでした。MV Gesture が有効か確認してください。</string>
     <string name="about_section_title">このアプリについて</string>
     <string name="about_release_notes_title">リリースノート</string>
     <string name="about_check_update_title">アップデートを確認</string>
@@ -4000,7 +4000,7 @@
     <string name="about_help_translate_desc">このアプリの翻訳にご協力ください</string>
     <string name="about_weblate_url">https://hosted.weblate.org/engage/XGesture/</string>
     <string name="about_telegram_chat_title">Telegram チャット</string>
-    <string name="about_telegram_chat_desc">XGesture · X手势</string>
+    <string name="about_telegram_chat_desc">MV Gesture · X手势</string>
     <string name="about_telegram_chat_url">https://t.me/+NtcG5HPiKXVmNTU1</string>
     <string name="about_qq_group_title">QQ グループ</string>
     <string name="about_qq_group_desc">1042783385</string>
@@ -4404,7 +4404,7 @@
     <string name="clipboard_float_appearance_section">外観と操作</string>
     <string name="clipboard_float_enabled_title">キーボード表示時にウィンドウを表示</string>
     <string name="clipboard_float_enabled_desc">キーボード表示時、入力域の上にクリップボードウィンドウを表示。ドラッグ、リサイズ、項目タップで貼り付け。</string>
-    <string name="clipboard_float_a11y_hint">キーボード検出とフィールドへの貼り付けには XGesture アクセシビリティの有効化が必要です。</string>
+    <string name="clipboard_float_a11y_hint">キーボード検出とフィールドへの貼り付けには MV Gesture アクセシビリティの有効化が必要です。</string>
     <string name="clipboard_float_show_chip_title">先に項目チップを表示</string>
     <string name="clipboard_float_show_chip_desc">オン: 小さなチップを先に表示、タップで展開。オフ: キーボード表示時にすぐ展開。</string>
     <string name="clipboard_float_pin_title">パネルとチップの位置を記憶</string>
@@ -5093,13 +5093,13 @@
     <string name="clipboard_monitoring_mode_lsposed">LSPosed · システム許可リスト</string>
     <string name="clipboard_monitoring_mode_lsposed_desc">LSPosed モジュールで許可リストのアプリを既定の IME として扱わせ、フォーカスを奪わずにバックグラウンドでクリップボードを読めるようにします。モジュールが有効で、スコープにシステムフレームワークが含まれている必要があります</string>
     <string name="clipboard_lsposed_whitelist">LSPosed 許可リスト</string>
-    <string name="clipboard_lsposed_whitelist_page_desc">許可リストのアプリはシステムから既定の IME として扱われ、フォーカスを取らずにバックグラウンドでクリップボードを読めます。注意：この許可リストはシステム側で適用され、すべての監視モードに影響します（標準監視などに切り替えても有効です）。XGesture 自身をリストから外すと、この免除は失われます。</string>
+    <string name="clipboard_lsposed_whitelist_page_desc">許可リストのアプリはシステムから既定の IME として扱われ、フォーカスを取らずにバックグラウンドでクリップボードを読めます。注意：この許可リストはシステム側で適用され、すべての監視モードに影響します（標準監視などに切り替えても有効です）。MV Gesture 自身をリストから外すと、この免除は失われます。</string>
     <string name="clipboard_lsposed_whitelist_section">許可済み</string>
     <string name="clipboard_lsposed_whitelist_empty">許可リストが空のため、このモードは機能しません</string>
     <string name="clipboard_lsposed_whitelist_remove">削除</string>
     <string name="clipboard_lsposed_whitelist_section_add">アプリを追加</string>
     <string name="clipboard_lsposed_whitelist_subtitle">LSPosed モード専用 · %1$d 個のアプリを許可</string>
-    <string name="clipboard_lsposed_whitelist_self_missing">XGesture が許可されていないため、このモードは機能しません</string>
+    <string name="clipboard_lsposed_whitelist_self_missing">MV Gesture が許可されていないため、このモードは機能しません</string>
     <string name="clipboard_monitoring_lsposed_state_restart_needed">モジュールの再起動待ち</string>
     <string name="clipboard_monitoring_lsposed_pill_restart_needed">再起動が必要</string>
     <string name="clipboard_monitoring_lsposed_detail_restart_needed">モジュールが現在のバージョンと同期していません：system_server が更新前のモジュールコードで応答しています。新しいコードを反映するにはスマートフォンを再起動してください。</string>
@@ -5132,7 +5132,7 @@
     <string name="clipboard_monitoring_principle_root_logs">su 経由でシステムログを読み取り、クリップボード変更イベントを抽出してから、フォーカスプローブで内容を読み取ります。</string>
     <string name="clipboard_monitoring_principle_root_hidden_api">root 権限でシステムの隠しクリップボードリスナーを登録し、変更があったらフォーカスプローブで内容を読み取ります。</string>
     <string name="clipboard_monitoring_principle_lsposed">LSPosed モジュールがシステムの ClipboardService をフックします：許可リストのアプリは既定の IME として扱われ、フォーカスを取らずにクリップボードを読めます。</string>
-    <string name="clipboard_monitoring_principle_standard">公開システム API のみを使用し、特権は不要です。バックグラウンドでの読み取りはフォーカスの制約を受けます（XGesture を LSPosed 許可リストに追加すると解除できます）。</string>
+    <string name="clipboard_monitoring_principle_standard">公開システム API のみを使用し、特権は不要です。バックグラウンドでの読み取りはフォーカスの制約を受けます（MV Gesture を LSPosed 許可リストに追加すると解除できます）。</string>
     <string name="clipboard_monitoring_diag_overlay">他のアプリの上に重ねて表示する権限</string>
     <string name="clipboard_monitoring_diag_overlay_desc">クリップボードの読み取りは一瞬フォーカスを取ります。この権限がないと内容を読み取れません</string>
     <string name="clipboard_monitoring_diag_notification">通知の投稿権限</string>
@@ -5161,7 +5161,7 @@
     <string name="clipboard_monitoring_channel_lsposed_desc">モジュールがシステムのクリップボードサービスをフックします。常駐プロセス不要でフォーカスも奪いません。モジュールのスコープにシステムフレームワークが必要です</string>
     <string name="clipboard_monitoring_channel_standard">標準公開 API · バックグラウンド不可</string>
     <string name="clipboard_monitoring_channel_standard_desc">フォアグラウンドでのみ読み取れます。他のアプリでのコピーは記録されません</string>
-    <string name="clipboard_monitoring_standard_warning">注意：この段階はバックグラウンド監視ではありません。XGesture がフォアグラウンド（フォーカス保持中）のときだけ記録されます。バックグラウンドでも記録するには LSPosed 許可リストに追加するか、別のチャネルに切り替えてください。</string>
+    <string name="clipboard_monitoring_standard_warning">注意：この段階はバックグラウンド監視ではありません。MV Gesture がフォアグラウンド（フォーカス保持中）のときだけ記録されます。バックグラウンドでも記録するには LSPosed 許可リストに追加するか、別のチャネルに切り替えてください。</string>
     <string name="clipboard_monitoring_capture_hidden_api">システム隠し API</string>
     <string name="clipboard_monitoring_capture_hidden_api_desc">システムの低レベル隠しリスナーを登録し、イベントをより早く取得します</string>
     <string name="clipboard_monitoring_capture_logcat">システムログ読み取り</string>
@@ -7138,7 +7138,7 @@
     <string name="link_edit_clipboard_var_time">時刻</string>
     <string name="gesture_action_circle_to_search">Circle to Search</string>
     <string name="gesture_action_circle_to_search_desc">MiCTS 互換の LSPosed 経路で Google の Circle to Search を起動します。Google アプリとモジュールの有効化が必要です。</string>
-    <string name="gesture_action_require_circle_to_search">Google アプリと、必要なスコープを有効にした XGesture の LSPosed モジュールが必要です。</string>
+    <string name="gesture_action_require_circle_to_search">Google アプリと、必要なスコープを有効にした MV Gesture の LSPosed モジュールが必要です。</string>
     <string name="circle_to_search_trigger_failed">Circle to Search の起動に失敗しました</string>
     <string name="circle_to_search_app_settings">アプリ設定</string>
     <string name="circle_to_search_module_settings">モジュール設定</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">XGesture</string>
+    <string name="app_name">MV Gesture</string>
     <!-- Bottom nav "Notifications" groups filter box + verification codes; "Messages" may fit better in some contexts -->
     <string name="corner_gesture_slot_icon_shape">Форма значка слота</string>
     <string name="float_ball_pick_word_tap_granularity_character">Символы</string>
@@ -44,7 +44,7 @@
     <string name="external_invocation_entry_title">Внешний вызов</string>
     <string name="external_invocation_entry_desc">Deeplink-ссылки и intent-действия для Tasker и других приложений</string>
     <string name="external_invocation_title">Внешний вызов</string>
-    <string name="external_invocation_hint">Открывайте функции XGesture из других приложений через ссылки xgesture:// или intent-действия. Панель поиска, «Идеи» и буфер обмена требуют боковую панель и службу специальных возможностей.</string>
+    <string name="external_invocation_hint">Открывайте функции MV Gesture из других приложений через ссылки xgesture:// или intent-действия. Панель поиска, «Идеи» и буфер обмена требуют боковую панель и службу специальных возможностей.</string>
     <string name="external_invocation_query_hint">Необязательный параметр q подставляет поисковый запрос, например xgesture://open/search-panel?q=weather.</string>
     <string name="external_invocation_deeplink_section">Deeplink-ссылки (рекомендуется)</string>
     <string name="external_invocation_action_section">Intent-действия (для продвинутых)</string>
@@ -421,7 +421,7 @@
     <string name="permissions_pending_title">Ожидающие разрешения</string>
     <string name="search_clear">Очистить поиск</string>
     <string name="search_actions_hint">Поиск действий…</string>
-    <string name="service_notification_title">XGesture запущен</string>
+    <string name="service_notification_title">MV Gesture запущен</string>
     <string name="service_notification_text">Служба жестов от края запущена. Нажмите, чтобы открыть настройки.</string>
     <string name="permission_usage_desc_excluded_apps">Рекомендуется для точного определения переднего плана. Найдите «%1$s» в списке и разрешите доступ. Если переключатель остаётся недоступным, обновите до последней версии или проверьте, не ограничивает ли система это разрешение. Некоторые функции работают и с включённой службой специальных возможностей.</string>
     <string name="gesture_switch">Переключатель жестов</string>
@@ -506,9 +506,9 @@
     <string name="permission_all_files_desc">Файловый менеджер и размытие обоев</string>
     <string name="permission_usage_short_desc">Переключатель приложений и рейтинг недавних приложений</string>
     <string name="permission_listener_short_desc">Доступ к уведомлениям для напоминаний о сообщениях</string>
-    <string name="secure_settings_title">Поддержание работы XGesture</string>
-    <string name="secure_settings_desc">Автоматически восстанавливать XGesture, если система его отключит (требуется WRITE_SECURE_SETTINGS)</string>
-    <string name="secure_settings_enabled_summary">Поддержание работы XGesture включено</string>
+    <string name="secure_settings_title">Поддержание работы MV Gesture</string>
+    <string name="secure_settings_desc">Автоматически восстанавливать MV Gesture, если система его отключит (требуется WRITE_SECURE_SETTINGS)</string>
+    <string name="secure_settings_enabled_summary">Поддержание работы MV Gesture включено</string>
     <string name="secure_settings_grant_success">Предоставлено через Shizuku</string>
     <string name="secure_settings_grant_failed">Не удалось предоставить. Выполните команду ADB вручную.</string>
     <string name="secure_settings_adb_dialog_title">Инструкция по выдаче через ADB</string>
@@ -535,13 +535,13 @@
     <string name="mic_toast_unmuted">Микрофон включён</string>
     <string name="hide_from_recents_title">Скрывать из недавних</string>
     <string name="hide_from_recents_desc">Если включено, экран настроек приложения не будет появляться в списке недавних</string>
-    <string name="permission_accessibility_title">XGesture</string>
+    <string name="permission_accessibility_title">MV Gesture</string>
     <string name="permission_accessibility_desc">Требуется для жестов от края и панелей боковой панели; также используется для «Назад», «Главная», «Недавние» и пропуска нажатий без Shizuku.</string>
-    <string name="permission_accessibility_service_desc">Включите службу XGesture в «Настройки → Специальные возможности». Она нужна для жестов от краёв и панелей, а также для «Назад», «Домой», «Недавние» и касаний у края без Shizuku.</string>
-    <string name="permission_accessibility_grant">Включить XGesture</string>
+    <string name="permission_accessibility_service_desc">Включите службу MV Gesture в «Настройки → Специальные возможности». Она нужна для жестов от краёв и панелей, а также для «Назад», «Домой», «Недавние» и касаний у края без Shizuku.</string>
+    <string name="permission_accessibility_grant">Включить MV Gesture</string>
     <string name="settings_section_service">Служба</string>
     <string name="hidden_apps_entry_desc">Скрыть приложения из списка индекса приложений</string>
-    <string name="hidden_apps_desc">Скрытые приложения не будут появляться в панелях XGesture, но их по-прежнему можно открыть с главного экрана и из других мест.</string>
+    <string name="hidden_apps_desc">Скрытые приложения не будут появляться в панелях MV Gesture, но их по-прежнему можно открыть с главного экрана и из других мест.</string>
     <string name="excluded_apps_entry_title">Отключение для приложений</string>
     <string name="excluded_apps_title">Отключение для приложений</string>
     <string name="excluded_apps_desc">Нажмите на приложение, чтобы настроить, что скрывать. Используйте «Добавить приложение» ниже, чтобы выбрать приложение и указать области.</string>
@@ -556,11 +556,11 @@
     <string name="excluded_apps_scope_physical_key_short">Физическая клавиша</string>
     <string name="excluded_apps_scope_none">Ничего не отключено</string>
     <string name="excluded_apps_scope_dialog_hint">Выберите, что скрывать в этом приложении. Оставьте хотя бы одну включённую опцию.</string>
-    <string name="accessibility_service_name">#XGesture👈</string>
+    <string name="accessibility_service_name">#MV Gesture👈</string>
     <string name="accessibility_service_desc">Требуется для жестов от края и панелей боковой панели, а также для «Назад», «Главная», «Недавние» и пропуска нажатий без Shizuku.</string>
     <string name="side_gestures_desc">Каждый слот жеста настраивается независимо, включая индекс приложений, ползунки громкости/яркости, быстрый лаунчер и многое другое.</string>
     <string name="gesture_action_open_index">Индекс приложений</string>
-    <string name="gesture_hint_style_capsule_desc">Скруглённая капсула раскрывается с XGesture</string>
+    <string name="gesture_hint_style_capsule_desc">Скруглённая капсула раскрывается с MV Gesture</string>
     <string name="settings_section_features">Функции</string>
     <string name="settings_section_feedback_appearance">Взаимодействие и внешний вид</string>
     <string name="gesture_angle_entry_title">Угол жеста</string>
@@ -760,16 +760,16 @@
     <string name="trigger_remove_side_confirm_title">Удалить %1$s?</string>
     <string name="trigger_remove_side_confirm_message">Это удалит триггер и его настройки жестов только с этой стороны.</string>
     <string name="gesture_action_floating_pointer">Плавающий указатель</string>
-    <string name="gesture_action_floating_pointer_permission">Требуется XGesture</string>
+    <string name="gesture_action_floating_pointer_permission">Требуется MV Gesture</string>
     <string name="gesture_action_pointer_gesture_recorder">Регистратор жестов указателя</string>
     <string name="gesture_action_pointer_gesture_recorder_desc">Удерживайте и ведите, чтобы воспроизвести как свайп от указателя</string>
     <string name="gesture_action_pointer_realtime_gesture">Жест указателя в реальном времени</string>
     <string name="gesture_action_pointer_realtime_gesture_desc">Удерживайте и ведите, чтобы имитировать касание в реальном времени от указателя</string>
     <string name="gesture_action_require_min_sdk_36">Требуется минимум Android 16 (SDK 36)</string>
-    <string name="gesture_action_pointer_gesture_record_permission">Требуется XGesture</string>
+    <string name="gesture_action_pointer_gesture_record_permission">Требуется MV Gesture</string>
     <string name="gesture_action_open_floating_pointer_radial_menu">Открыть кольцо действий</string>
     <string name="gesture_action_open_floating_pointer_radial_menu_desc">Открывать кольцо действий джойстика долгим нажатием</string>
-    <string name="gesture_action_open_floating_pointer_radial_menu_permission">Требуется XGesture</string>
+    <string name="gesture_action_open_floating_pointer_radial_menu_permission">Требуется MV Gesture</string>
     <string name="float_ball_settings_title">Плавающий шарик</string>
     <string name="float_ball_entry_desc">Экранный плавающий триггер, внешний вид и жесты</string>
     <string name="pick_settings_page_hint">Настройте панель, OCR, поисковые системы и ощущения выделения</string>
@@ -951,7 +951,7 @@
     <string name="search_engine_import_replace">Заменить</string>
     <string name="search_engine_import_failed">Импорт не удался: %1$s</string>
     <string name="search_engine_query_empty">Сначала выберите или введите текст для поиска</string>
-    <string name="search_engine_accessibility_required">Включите службу специальных возможностей XGesture, чтобы использовать эту функцию</string>
+    <string name="search_engine_accessibility_required">Включите службу специальных возможностей MV Gesture, чтобы использовать эту функцию</string>
     <string name="search_engine_add_title">Добавить поисковую систему</string>
     <string name="search_engine_add_subtitle">Настройте пользовательскую поисковую систему для текста</string>
     <string name="search_engine_edit_title">Изменить поисковую систему</string>
@@ -1304,7 +1304,7 @@
     <string name="share_image_ocr_target_label">Текст OCR</string>
     <string name="share_image_search_target_label">Поиск по изображению</string>
     <string name="share_image_edit_target_label">Редактор изображений</string>
-    <string name="share_image_ocr_service_required">Сначала включите службу специальных возможностей XGesture</string>
+    <string name="share_image_ocr_service_required">Сначала включите службу специальных возможностей MV Gesture</string>
     <string name="share_image_ocr_model_required">Сначала загрузите и выберите модель OCR в настройках выделения</string>
     <string name="share_image_ocr_image_load_failed">Не удалось прочитать отправленное изображение</string>
     <string name="share_image_ocr_background_action">Выполнить в фоне</string>
@@ -1360,7 +1360,7 @@
     <string name="diagnostic_report_copied_truncated">Отправка недоступна; усечённая копия сохранена в буфер обмена</string>
     <string name="diagnostic_report_export_failed">Не удалось экспортировать диагностический отчёт. Попробуйте ещё раз.</string>
     <string name="diagnostic_report_share_chooser_title">Поделиться диагностическим журналом</string>
-    <string name="diagnostic_report_share_subject">Диагностический журнал XGesture</string>
+    <string name="diagnostic_report_share_subject">Диагностический журнал MV Gesture</string>
     <string name="diagnostic_report_truncation_suffix">\n\n…(усечено)…</string>
     <string name="native_engine_packs_title">Движки времени выполнения</string>
     <string name="native_engine_packs_subtitle">Нативные библиотеки для OCR и офлайн-перевода</string>
@@ -1653,7 +1653,7 @@
     <string name="floating_pointer_radial_slot_top_left">Слева сверху</string>
     <string name="gesture_action_pointer_swipe">Свайп</string>
     <string name="gesture_action_pointer_swipe_desc">Имитировать свайп в позиции указателя</string>
-    <string name="gesture_action_pointer_swipe_permission">Требуется XGesture</string>
+    <string name="gesture_action_pointer_swipe_permission">Требуется MV Gesture</string>
     <string name="pointer_swipe_config_title">Настройки операции</string>
     <string name="pointer_swipe_config_desc">Свайп от текущей позиции указателя с выбранным направлением и дистанцией.</string>
     <string name="pointer_swipe_direction_title">Направление</string>
@@ -1957,7 +1957,7 @@
     <string name="otp_test_result_success">Извлечено: %1$s</string>
     <string name="otp_test_result_failed">Код не извлечён</string>
     <string name="otp_auto_input_entry_title">Автоввод</string>
-    <string name="otp_auto_input_entry_desc">Автозаполнение кодов через XGesture</string>
+    <string name="otp_auto_input_entry_desc">Автозаполнение кодов через MV Gesture</string>
     <string name="otp_auto_input_title">Автоввод</string>
     <string name="otp_auto_input_desc">Автоматически подставлять код в активное поле ввода</string>
     <string name="otp_auto_input_enabled_title">Автоввод кода подтверждения</string>
@@ -1971,7 +1971,7 @@
     <string name="otp_auto_input_interval_title">Интервал между символами</string>
     <string name="otp_auto_input_interval_value">%1$d мс</string>
     <string name="otp_auto_input_service_setup_title">Статус автозаполнения спецвозможностей</string>
-    <string name="otp_auto_input_service_setup_desc">Автозаполнение опирается на службу специальных возможностей XGesture; нажмите, чтобы включить её</string>
+    <string name="otp_auto_input_service_setup_desc">Автозаполнение опирается на службу специальных возможностей MV Gesture; нажмите, чтобы включить её</string>
     <string name="otp_rules_builtin_section">Встроенные правила</string>
     <string name="otp_rules_more">Ещё</string>
     <string name="otp_rules_official_not_bundled">Не включены</string>
@@ -1987,21 +1987,21 @@
     <string name="otp_advanced_section">Расширенные</string>
     <string name="otp_keywords_fallback_entry_title">Запасной список ключевых слов</string>
     <string name="otp_keywords_fallback_entry_desc">Используется, когда ни одно правило не подходит; обычно менять не нужно</string>
-    <string name="otp_fill_method_pipeline_inject">Порядок заполнения: системная инъекция LSPosed → XGesture SET_TEXT</string>
-    <string name="otp_fill_method_pipeline_a11y_only">Метод заполнения: XGesture SET_TEXT</string>
-    <string name="otp_fill_method_a11y_fallback_hint">XGesture SET_TEXT — запасной вариант, когда инъекция не удалась или отключена</string>
+    <string name="otp_fill_method_pipeline_inject">Порядок заполнения: системная инъекция LSPosed → MV Gesture SET_TEXT</string>
+    <string name="otp_fill_method_pipeline_a11y_only">Метод заполнения: MV Gesture SET_TEXT</string>
+    <string name="otp_fill_method_a11y_fallback_hint">MV Gesture SET_TEXT — запасной вариант, когда инъекция не удалась или отключена</string>
     <string name="otp_runtime_status_section">Статус времени выполнения</string>
     <string name="otp_runtime_status_disabled">Автозаполнение выключено</string>
-    <string name="otp_runtime_status_need_accessibility">Включите службу специальных возможностей XGesture для автозаполнения</string>
-    <string name="otp_runtime_status_inject_pipeline">Автозаполнение включено: сначала системная инъекция LSPosed, затем заполнение узла XGesture как запасной вариант</string>
-    <string name="otp_runtime_status_a11y_only">Автозаполнение включено: только заполнение узла XGesture</string>
+    <string name="otp_runtime_status_need_accessibility">Включите службу специальных возможностей MV Gesture для автозаполнения</string>
+    <string name="otp_runtime_status_inject_pipeline">Автозаполнение включено: сначала системная инъекция LSPosed, затем заполнение узла MV Gesture как запасной вариант</string>
+    <string name="otp_runtime_status_a11y_only">Автозаполнение включено: только заполнение узла MV Gesture</string>
     <string name="otp_runtime_status_sms_lsposed">Источник кодов: перехват SMS через LSPosed включён (уведомления по-прежнему работают)</string>
     <string name="otp_auto_fill_section">Автозаполнение</string>
     <string name="otp_lsposed_enhancements_section">Улучшения LSPosed</string>
     <string name="otp_lsposed_enhancements_desc">Необязательные дополнения. Они не заменяют главный переключатель автозаполнения. Системная инъекция — предпочтительный путь заполнения, когда включена.</string>
     <string name="otp_diagnostics_section">Диагностика</string>
     <string name="otp_lsposed_inject_title">Системная инъекция LSPosed</string>
-    <string name="otp_lsposed_inject_desc_short">Приоритет системной инъекции; запасной вариант — заполнение узла XGesture. Требуется область «Системный фреймворк»</string>
+    <string name="otp_lsposed_inject_desc_short">Приоритет системной инъекции; запасной вариант — заполнение узла MV Gesture. Требуется область «Системный фреймворк»</string>
     <string name="otp_lsposed_sms_title">Перехват SMS LSPosed</string>
     <string name="otp_lsposed_sms_desc_short">Чтение SMS из процесса телефона; требуется область com.android.phone</string>
     <string name="otp_lsposed_probe_title">Тест системной инъекции LSPosed</string>
@@ -2308,7 +2308,7 @@
     <string name="expand_panel_clear_slot">Очистить этот слот</string>
     <string name="expand_panel_editing_slot">Изменение слота %1$d · %2$s</string>
     <string name="expand_panel_slot_add_label">Добавить</string>
-    <string name="xposed_module_description">XGesture: автозаполнение OTP (включите область android)</string>
+    <string name="xposed_module_description">MV Gesture: автозаполнение OTP (включите область android)</string>
     <string name="otp_records_title">Записи кодов подтверждения</string>
     <string name="otp_records_entry_title">Записи кодов подтверждения</string>
     <string name="otp_records_entry_desc">Просмотр истории извлечённых кодов подтверждения</string>
@@ -2818,10 +2818,10 @@
     <string name="gesture_shell_command_config_title">Настройка shell-команды</string>
     <string name="gesture_shell_command_config_hint">Команда сохраняется для этого жеста и выполняется в фоне при срабатывании.</string>
     <string name="gesture_action_quick_tools_overlay">Быстрые инструменты (оверлей)</string>
-    <string name="gesture_action_quick_tools_overlay_permission">Требуется включённый XGesture</string>
+    <string name="gesture_action_quick_tools_overlay_permission">Требуется включённый MV Gesture</string>
     <string name="gesture_action_quick_menu">Открыть/закрыть быстрое меню</string>
     <string name="gesture_action_quick_menu_desc">Повседневные инструменты в одном месте: конвертер единиц и валют, QR-код, пароли, секундомер</string>
-    <string name="gesture_action_quick_menu_permission">Требуется включённый XGesture</string>
+    <string name="gesture_action_quick_menu_permission">Требуется включённый MV Gesture</string>
     <string name="gesture_search_quick_menu_1">Инструменты</string>
     <string name="gesture_search_quick_menu_2">Повседневные инструменты</string>
     <string name="quick_menu_search_hint">Поиск инструментов</string>
@@ -3092,18 +3092,18 @@
     <string name="quick_menu_unit_gib">Гибибайт</string>
     <string name="quick_menu_unit_tib">Тебибайт</string>
     <string name="gesture_action_widget_popup_overlay">Всплывающий виджет</string>
-    <string name="gesture_action_widget_popup_overlay_permission">Требуется включённый XGesture</string>
+    <string name="gesture_action_widget_popup_overlay_permission">Требуется включённый MV Gesture</string>
     <string name="gesture_action_stash_panel">Боковая панель</string>
     <string name="gesture_action_pin_collage">Коллаж из закреплённых</string>
     <string name="gesture_action_pin_collage_desc">Собрать все закреплённые на экране изображения и открыть их в редакторе коллажа</string>
     <string name="pin_collage_no_pins">На экране нет закреплённых изображений</string>
     <string name="pin_collage_close_pins_title">Закрыть закреплённые</string>
     <string name="pin_collage_close_pins_summary">После выполнения закрыть все закреплённые на экране изображения</string>
-    <string name="gesture_action_stash_panel_permission">Требуется включённый XGesture</string>
+    <string name="gesture_action_stash_panel_permission">Требуется включённый MV Gesture</string>
     <string name="gesture_action_clipboard_panel">Открыть буфер обмена</string>
-    <string name="gesture_action_clipboard_panel_permission">Требуется включённый XGesture</string>
+    <string name="gesture_action_clipboard_panel_permission">Требуется включённый MV Gesture</string>
     <string name="gesture_action_clipboard_float">Плавающий буфер обмена</string>
-    <string name="gesture_action_clipboard_float_permission">Требуется включённый XGesture и разрешение на оверлей</string>
+    <string name="gesture_action_clipboard_float_permission">Требуется включённый MV Gesture и разрешение на оверлей</string>
     <string name="clipboard_float_style_title">Стиль плавающего списка</string>
     <string name="clipboard_float_style_single_line">Компактный в одну строку</string>
     <string name="clipboard_float_style_card">Многострочные карточки</string>
@@ -3121,7 +3121,7 @@
     <string name="clipboard_float_style_toggle">Переключить стиль списка</string>
     <string name="gesture_action_clipboard_pick">Выделение из буфера обмена</string>
     <string name="gesture_action_clipboard_pick_desc">Прочитать системный буфер обмена и открыть панель выделения текста</string>
-    <string name="gesture_action_clipboard_pick_permission">Требуется включённый XGesture</string>
+    <string name="gesture_action_clipboard_pick_permission">Требуется включённый MV Gesture</string>
     <string name="gesture_action_clipboard_paste">Вставить</string>
     <string name="gesture_action_clipboard_paste_desc">Вставить текущее содержимое системного буфера обмена; нажмите на поле, если показано несколько</string>
     <string name="clipboard_paste_pick_content_desc">Нажмите на поле ввода, в которое хотите вставить</string>
@@ -3196,7 +3196,7 @@
     <string name="side_gestures_behavior_section">Расположение и поведение</string>
     <string name="default_trigger_mode">Режим срабатывания по умолчанию</string>
     <string name="default_trigger_mode_desc">Используется, когда у жеста нет собственного режима</string>
-    <string name="trigger_mode_default_slot_desc">Следовать умолчанию XGesture (%1$s)</string>
+    <string name="trigger_mode_default_slot_desc">Следовать умолчанию MV Gesture (%1$s)</string>
     <string name="slot_pick_action">Выберите тип действия</string>
     <string name="slot_pick_trigger_mode">Выберите режим срабатывания</string>
     <string name="trigger_mode_default">По умолчанию</string>
@@ -3245,7 +3245,7 @@
     <string name="android_back_color_source_title">Цвет капсулы</string>
     <string name="android_back_color_source_desc">Выберите, откуда капсула системной стрелки берёт цвета</string>
     <string name="android_back_color_source_app">По теме приложения</string>
-    <string name="android_back_color_source_app_desc">Использовать текущую тему XGesture (пользовательские и динамические цвета)</string>
+    <string name="android_back_color_source_app_desc">Использовать текущую тему MV Gesture (пользовательские и динамические цвета)</string>
     <string name="android_back_color_source_system">Как в системе</string>
     <string name="android_back_color_source_system_desc">Использовать цвета обоев, ближе к системному индикатору возврата</string>
     <string name="animation_style_select_desc">Выберите анимацию подсказки жеста от края</string>
@@ -3820,7 +3820,7 @@
     <string name="settings_backup_sensitive_hint">Включает записи OTP, историю уведомлений, буфер обмена, историю OCR отправленных изображений и историю вывода shell. Хранится только в вашем локальном файле резервной копии.</string>
     <string name="settings_backup_export">Экспорт настроек</string>
     <string name="settings_backup_import">Импорт настроек</string>
-    <string name="settings_backup_default_filename">XGesture-backup-%1$d.zip</string>
+    <string name="settings_backup_default_filename">MV Gesture-backup-%1$d.zip</string>
     <string name="settings_backup_entry_title">Резервная копия настроек</string>
     <string name="settings_backup_entry_desc">Экспорт или импорт ZIP-файла резервной копии</string>
     <string name="settings_backup_export_success">Настройки успешно экспортированы</string>
@@ -3983,7 +3983,7 @@
     <string name="cloud_backup_prune_result">Удалено старых резервных копий: %1$d</string>
     <string name="cloud_backup_prune_failed">Не удалось очистить старые резервные копии</string>
     <string name="onboarding_next">Далее</string>
-    <string name="onboarding_welcome_body">XGesture расширяет возможности вашего телефона жестами от края, действиями встрехивания и инструментами уведомлений. Далее потребуется несколько системных разрешений.</string>
+    <string name="onboarding_welcome_body">MV Gesture расширяет возможности вашего телефона жестами от края, действиями встрехивания и инструментами уведомлений. Далее потребуется несколько системных разрешений.</string>
     <string name="onboarding_overlay_title">Отображение поверх других приложений</string>
     <string name="onboarding_grant_overlay">Предоставить разрешение на оверлей</string>
     <string name="onboarding_accessibility_title">Служба специальных возможностей</string>
@@ -3993,7 +3993,7 @@
     <string name="onboarding_disclaimer_body">Это приложение и его модули предназначены исключительно для личного управления устройством и повышения продуктивности, а не для обхода правил, средств контроля доступа или несанкционированных операций.\n\nУбедитесь, что вы понимаете, как работают эти функции, и несёте ответственность за любые включённые правила, изменения или настройки.</string>
     <string name="onboarding_disclaimer_agree">Я прочитал(а) и согласен(на) с отказом от ответственности</string>
     <string name="onboarding_core_permissions_title">Основные разрешения</string>
-    <string name="onboarding_core_permissions_body">XGesture требует следующих разрешений для распознавания жестов от края, плавающих панелей срабатывания и надёжной работы в фоне. Предоставьте их в системных настройках.</string>
+    <string name="onboarding_core_permissions_body">MV Gesture требует следующих разрешений для распознавания жестов от края, плавающих панелей срабатывания и надёжной работы в фоне. Предоставьте их в системных настройках.</string>
     <string name="onboarding_permission_overlay_short">Для отображения краевых триггеров и плавающих панелей</string>
     <string name="onboarding_permission_accessibility_short">Для обнаружения жестов от края и запуска системных действий</string>
     <string name="onboarding_permission_notification_title">Уведомления и служба</string>
@@ -4050,7 +4050,7 @@
     <string name="privacy_policy_subtitle">Как обрабатываются данные и загружаются ли они</string>
     <string name="privacy_policy_entry_title">Политика конфиденциальности</string>
     <string name="privacy_policy_entry_desc">Обработка локальных данных и цели разрешений</string>
-    <string name="privacy_policy_body">XGesture построен вокруг обработки на устройстве.
+    <string name="privacy_policy_body">MV Gesture построен вокруг обработки на устройстве.
 
 • Уведомления и OTP: читаются, фильтруются, извлекаются и отображаются только локально. По умолчанию ничего не загружается.
 • Записи OTP и история уведомлений: хранятся в приватном хранилище приложения и по умолчанию исключены из системного резервного копирования; опциональный экспорт в резервной копии настроек.
@@ -4074,7 +4074,7 @@
     <string name="otp_autofill_stats_last_time">Время</string>
     <string name="otp_autofill_stats_last_strategy">Стратегия</string>
     <string name="otp_autofill_stats_last_reason">Причина</string>
-    <string name="otp_autofill_stats_help_pipeline">Порядок заполнения: когда включена системная инъекция LSPosed, она выполняется первой. Если она не удалась или отключена, XGesture ищет поле ввода через спецвозможности и записывает код.</string>
+    <string name="otp_autofill_stats_help_pipeline">Порядок заполнения: когда включена системная инъекция LSPosed, она выполняется первой. Если она не удалась или отключена, MV Gesture ищет поле ввода через спецвозможности и записывает код.</string>
     <string name="otp_autofill_stats_help_strategies">Стратегии: системная инъекция = хук LSPosed; сфокусированный/лучший/групповой узел = заполнение узла спецвозможностей.</string>
     <string name="otp_autofill_stats_help_failures">Частые сбои: тайм-аут = нет результата заполнения вовремя; нет редактируемого узла = поле ввода не найдено; нет стратегии = ни один приёмник не ответил.</string>
     <string name="otp_autofill_strategy_system_inject">Системная инъекция LSPosed</string>
@@ -4125,9 +4125,9 @@
     <string name="shell_panel_history_clear_confirm_message">Это удалит все сохранённые записи вывода команд. Действие нельзя отменить.</string>
     <string name="shell_panel_history_empty">Истории выполнения пока нет</string>
     <string name="shell_panel_history_exit_code">Код выхода %1$d</string>
-    <string name="tile_gesture_switch">XGesture</string>
+    <string name="tile_gesture_switch">MV Gesture</string>
     <string name="tile_shake_switch">XShake</string>
-    <string name="tile_shake_unavailable_hint">Сначала включите XGesture и службу специальных возможностей</string>
+    <string name="tile_shake_unavailable_hint">Сначала включите MV Gesture и службу специальных возможностей</string>
     <string name="shortcut_toggle_gesture">Переключить жесты</string>
     <string name="shortcut_toggle_float_ball">Переключить плавающий шарик</string>
     <string name="shortcut_notification_hub">Фильтр уведомлений</string>
@@ -4138,7 +4138,7 @@
     <string name="launcher_shortcut_menu_entry_title">Меню долгого нажатия лаунчера</string>
     <string name="launcher_shortcut_menu_entry_desc">Управляйте ярлыками, показываемыми при долгом нажатии на значок приложения</string>
     <string name="launcher_shortcut_menu_hint">Долгое нажатие и перетаскивание для изменения порядка. Выключенные элементы скрыты из меню долгого нажатия.</string>
-    <string name="shortcut_panel_open_failed">Не удалось открыть панель. Убедитесь, что XGesture включён.</string>
+    <string name="shortcut_panel_open_failed">Не удалось открыть панель. Убедитесь, что MV Gesture включён.</string>
     <string name="about_section_title">О приложении</string>
     <string name="about_version_format" translatable="false">v%1$s (%2$d)</string>
     <string name="about_release_notes_title">Примечания к выпуску</string>
@@ -4203,7 +4203,7 @@
     <string name="about_help_translate_desc">Помогите нам перевести это приложение</string>
     <string name="about_weblate_url">https://hosted.weblate.org/engage/XGesture/</string>
     <string name="about_telegram_chat_title">Чат в Telegram</string>
-    <string name="about_telegram_chat_desc">XGesture · X手势</string>
+    <string name="about_telegram_chat_desc">MV Gesture · X手势</string>
     <string name="about_telegram_chat_url">https://t.me/+NtcG5HPiKXVmNTU1</string>
     <string name="about_qq_group_title">Группа QQ</string>
     <string name="about_qq_group_desc">1042783385</string>
@@ -4644,7 +4644,7 @@
     <string name="clipboard_float_appearance_section">Внешний вид и взаимодействие</string>
     <string name="clipboard_float_enabled_title">Показывать окно при открытии клавиатуры</string>
     <string name="clipboard_float_enabled_desc">Показывает окно буфера обмена над областью ввода при открытии клавиатуры. Перетаскивайте, изменяйте размер и нажимайте на запись для вставки.</string>
-    <string name="clipboard_float_a11y_hint">Для определения клавиатуры и вставки в поля должна быть включена служба специальных возможностей XGesture.</string>
+    <string name="clipboard_float_a11y_hint">Для определения клавиатуры и вставки в поля должна быть включена служба специальных возможностей MV Gesture.</string>
     <string name="clipboard_float_show_chip_title">Сначала показывать мини-панель</string>
     <string name="clipboard_float_show_chip_desc">Если включено, сначала показывается небольшая мини-панель; нажмите, чтобы развернуть. Если отключено, разворачивается сразу при открытии клавиатуры.</string>
     <string name="clipboard_float_pin_title">Запоминать положение панели и мини-панели</string>
@@ -5159,13 +5159,13 @@
     <string name="clipboard_monitoring_mode_lsposed">LSPosed · Системный список разрешённых</string>
     <string name="clipboard_monitoring_mode_lsposed_desc">Использует модуль LSPosed, чтобы приложения из списка разрешённых выглядели как метод ввода по умолчанию, и они могли читать буфер обмена в фоне без перехвата фокуса; модуль должен быть активен с областью «Системный фреймворк»</string>
     <string name="clipboard_lsposed_whitelist">Список разрешённых LSPosed</string>
-    <string name="clipboard_lsposed_whitelist_page_desc">Приложения из списка разрешённых воспринимаются системой как метод ввода по умолчанию, поэтому могут читать буфер обмена в фоне без перехвата фокуса. Примечание: список применяется на системном уровне и влияет на все режимы мониторинга (продействует и после переключения на стандартный мониторинг). Удаление самого XGesture из списка лишает этого преимущества.</string>
+    <string name="clipboard_lsposed_whitelist_page_desc">Приложения из списка разрешённых воспринимаются системой как метод ввода по умолчанию, поэтому могут читать буфер обмена в фоне без перехвата фокуса. Примечание: список применяется на системном уровне и влияет на все режимы мониторинга (продействует и после переключения на стандартный мониторинг). Удаление самого MV Gesture из списка лишает этого преимущества.</string>
     <string name="clipboard_lsposed_whitelist_section">Разрешённые</string>
     <string name="clipboard_lsposed_whitelist_empty">Список разрешённых пуст, поэтому этот режим работать не будет</string>
     <string name="clipboard_lsposed_whitelist_remove">Удалить</string>
     <string name="clipboard_lsposed_whitelist_section_add">Добавить приложение</string>
     <string name="clipboard_lsposed_whitelist_subtitle">Только режим LSPosed · разрешено приложений: %1$d</string>
-    <string name="clipboard_lsposed_whitelist_self_missing">XGesture не в списке разрешённых, поэтому этот режим работать не будет</string>
+    <string name="clipboard_lsposed_whitelist_self_missing">MV Gesture не в списке разрешённых, поэтому этот режим работать не будет</string>
     <string name="clipboard_monitoring_lsposed_state_restart_needed">Модуль ожидает перезагрузки</string>
     <string name="clipboard_monitoring_lsposed_pill_restart_needed">Требуется перезагрузка</string>
     <string name="clipboard_monitoring_lsposed_detail_restart_needed">Модуль не синхронизирован с текущей версией: system_server всё ещё отвечает кодом модуля до обновления. Перезагрузите телефон, чтобы новый код вступил в силу.</string>
@@ -5198,7 +5198,7 @@
     <string name="clipboard_monitoring_principle_root_logs">Читает системные журналы через su, фильтрует события изменения буфера обмена, затем читает содержимое с помощью проверки фокуса.</string>
     <string name="clipboard_monitoring_principle_root_hidden_api">Регистрирует системный скрытый слушатель буфера обмена с root-привилегиями, затем читает содержимое с помощью проверки фокуса при поступлении изменения.</string>
     <string name="clipboard_monitoring_principle_lsposed">Модуль LSPosed подключается к системному ClipboardService: приложения из списка разрешённых воспринимаются как метод ввода по умолчанию и могут читать буфер обмена без перехвата фокуса.</string>
-    <string name="clipboard_monitoring_principle_standard">Использует только публичные системные API, привилегии не требуются. Чтение в фоне ограничено фокусом (добавление XGesture в список разрешённых LSPosed снимает это ограничение).</string>
+    <string name="clipboard_monitoring_principle_standard">Использует только публичные системные API, привилегии не требуются. Чтение в фоне ограничено фокусом (добавление MV Gesture в список разрешённых LSPosed снимает это ограничение).</string>
     <string name="clipboard_monitoring_diag_overlay">Разрешение «Отображение поверх других приложений»</string>
     <string name="clipboard_monitoring_diag_overlay_desc">Чтение буфера обмена кратковременно перехватывает фокус; без этого разрешения содержимое прочитать нельзя</string>
     <string name="clipboard_monitoring_diag_notification">Разрешение на публикацию уведомлений</string>
@@ -5227,7 +5227,7 @@
     <string name="clipboard_monitoring_channel_lsposed_desc">Модуль подключается к системной службе буфера обмена: без постоянно работающего процесса и без перехвата фокуса; область модуля должна включать «Системный фреймворк»</string>
     <string name="clipboard_monitoring_channel_standard">Стандартный публичный API · недоступен в фоне</string>
     <string name="clipboard_monitoring_channel_standard_desc">Читается только на переднем плане: копирование в другом приложении не записывается</string>
-    <string name="clipboard_monitoring_standard_warning">Примечание: этот уровень — не фоновый мониторинг. Содержимое записывается только пока XGesture на переднем плане (держит фокус). Для записи в фоне добавьте его в список разрешённых LSPosed или переключитесь на другой канал.</string>
+    <string name="clipboard_monitoring_standard_warning">Примечание: этот уровень — не фоновый мониторинг. Содержимое записывается только пока MV Gesture на переднем плане (держит фокус). Для записи в фоне добавьте его в список разрешённых LSPosed или переключитесь на другой канал.</string>
     <string name="clipboard_monitoring_capture_hidden_api">Скрытый системный API</string>
     <string name="clipboard_monitoring_capture_hidden_api_desc">Регистрирует системный низкоуровневый скрытый слушатель для более своевременных событий</string>
     <string name="clipboard_monitoring_capture_logcat">Чтение системных журналов</string>
@@ -7171,7 +7171,7 @@ RAM</string>
     <string name="link_edit_clipboard_var_time">Время</string>
     <string name="gesture_action_circle_to_search">Circle to Search</string>
     <string name="gesture_action_circle_to_search_desc">Запускает Circle to Search от Google через совместимый с MiCTS путь LSPosed. Требуются приложение Google и включённый модуль.</string>
-    <string name="gesture_action_require_circle_to_search">Требуются приложение Google и модуль XGesture LSPosed со всеми нужными областями.</string>
+    <string name="gesture_action_require_circle_to_search">Требуются приложение Google и модуль MV Gesture LSPosed со всеми нужными областями.</string>
     <string name="circle_to_search_trigger_failed">Не удалось запустить Circle to Search</string>
     <string name="circle_to_search_app_settings">Настройки приложения</string>
     <string name="circle_to_search_module_settings">Настройки модуля</string>

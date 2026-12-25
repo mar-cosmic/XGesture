@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dynamic_shortcuts_home_label">XGesture ショートカットアシスタント</string>
+    <string name="dynamic_shortcuts_home_label">MV Gesture ショートカットアシスタント</string>
     <string name="dynamic_shortcuts_title">動的ショートカットをインポート</string>
     <string name="dynamic_shortcuts_permission_card_title">既定のホームの権限</string>
-    <string name="dynamic_shortcuts_permission_needed_desc">Android の制限により、他のアプリが公開する動的ショートカット（WeChat のスキャン／支払いなど）を検出できるのは既定のホームアプリのみです。一時的に XGesture を既定のホームに設定し、必要なショートカットをピン留めしてから元のランチャーに戻してください。</string>
-    <string name="dynamic_shortcuts_permission_granted_desc">ホーム権限が有効です。下の「動的ショートカットをスキャン」をタップして検出してください。ピン留めすれば、既定のホームを戻した後も XGesture が起動権限を保持します。</string>
+    <string name="dynamic_shortcuts_permission_needed_desc">Android の制限により、他のアプリが公開する動的ショートカット（WeChat のスキャン／支払いなど）を検出できるのは既定のホームアプリのみです。一時的に MV Gesture を既定のホームに設定し、必要なショートカットをピン留めしてから元のランチャーに戻してください。</string>
+    <string name="dynamic_shortcuts_permission_granted_desc">ホーム権限が有効です。下の「動的ショートカットをスキャン」をタップして検出してください。ピン留めすれば、既定のホームを戻した後も MV Gesture が起動権限を保持します。</string>
     <string name="dynamic_shortcuts_grant_home">一時的なホームに設定</string>
     <string name="dynamic_shortcuts_restore_home">既定のホームに戻す</string>
     <string name="dynamic_shortcuts_scan">動的ショートカットをスキャン</string>

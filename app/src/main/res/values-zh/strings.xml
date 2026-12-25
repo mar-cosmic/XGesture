@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">X手势</string>
+    <string name="app_name">MV Gesture</string>
     <string name="main_nav_home">首页</string>
     <string name="main_nav_shake">晃动</string>
     <string name="main_nav_notification">消息</string>
@@ -3920,7 +3920,7 @@
     <string name="otp_lsposed_probe_timeout">超时：LSPosed 未在 system_server 注册注入接收器</string>
     <string name="otp_lsposed_probe_failed">系统注入检测失败：%1$s</string>
     <string name="otp_lsposed_probe_response">收到响应：%1$s / %2$s</string>
-    <string name="xposed_module_description">XGesture：OTP 自动填充（需勾选 android 作用域）</string>
+    <string name="xposed_module_description">MV Gesture：OTP 自动填充（需勾选 android 作用域）</string>
     <string name="otp_records_title">验证码记录</string>
     <string name="otp_records_entry_title">验证码记录</string>
     <string name="otp_records_entry_desc">查看已提取的验证码历史</string>
@@ -4030,7 +4030,7 @@
     <string name="settings_backup_sensitive_hint">包含验证码、通知历史、剪贴板、识图 OCR 历史、Shell 输出历史；仅保存在本地备份文件中。</string>
     <string name="settings_backup_export">导出设置</string>
     <string name="settings_backup_import">导入设置</string>
-    <string name="settings_backup_default_filename">XGesture-backup-%1$d.zip</string>
+    <string name="settings_backup_default_filename">MV Gesture-backup-%1$d.zip</string>
     <string name="settings_backup_entry_title">设置备份</string>
     <string name="settings_backup_entry_desc">导出或导入 ZIP 备份文件（含云端 API Key 与 OCR 提示词）</string>
     <string name="settings_backup_export_success">设置导出成功</string>
@@ -4267,7 +4267,7 @@
     <string name="privacy_policy_subtitle">数据如何处理、是否上传</string>
     <string name="privacy_policy_entry_title">隐私政策</string>
     <string name="privacy_policy_entry_desc">本地数据处理说明与权限用途</string>
-    <string name="privacy_policy_body">X手势（XGesture）以本地处理为基本原则。
+    <string name="privacy_policy_body">X手势（MV Gesture）以本地处理为基本原则。
 
 • 通知与验证码：仅在设备本地读取、过滤、提取与展示；默认不上传云端。
 • OTP 记录与通知历史：保存在应用私有目录，默认不纳入系统备份；可在设置备份中可选导出。
@@ -4419,7 +4419,7 @@
     <string name="about_help_translate_desc">帮助我们翻译此应用</string>
     <string name="about_weblate_url">https://hosted.weblate.org/engage/XGesture/</string>
     <string name="about_telegram_chat_title">Telegram 讨论群</string>
-    <string name="about_telegram_chat_desc">XGesture · X手势</string>
+    <string name="about_telegram_chat_desc">MV Gesture · X手势</string>
     <string name="about_telegram_chat_url">https://t.me/+NtcG5HPiKXVmNTU1</string>
     <string name="about_qq_group_title">QQ 交流群</string>
     <string name="about_qq_group_desc">1042783385</string>
@@ -7213,7 +7213,7 @@ RAM</string>
     <string name="link_edit_clipboard_var_time">时间</string>
     <string name="gesture_action_circle_to_search">即圈即搜</string>
     <string name="gesture_action_circle_to_search_desc">通过兼容 MiCTS 的 LSPosed 链路唤起 Google 即圈即搜。需要安装 Google 应用并启用模块。</string>
-    <string name="gesture_action_require_circle_to_search">需要安装 Google 应用，并启用 XGesture 的 LSPosed 模块及所列作用域。</string>
+    <string name="gesture_action_require_circle_to_search">需要安装 Google 应用，并启用 MV Gesture 的 LSPosed 模块及所列作用域。</string>
     <string name="circle_to_search_trigger_failed">触发即圈即搜失败</string>
     <string name="circle_to_search_app_settings">应用设置</string>
     <string name="circle_to_search_module_settings">模块设置</string>

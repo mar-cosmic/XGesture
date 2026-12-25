@@ -152,7 +152,7 @@ object DiagnosticReportExporter {
     private fun copyToClipboard(context: Context, text: String): Boolean {
         val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return false
         return runCatching {
-            clipboard.setPrimaryClip(ClipData.newPlainText("XGesture Diagnostic Report", text))
+            clipboard.setPrimaryClip(ClipData.newPlainText("MV Gesture Diagnostic Report", text))
             true
         }.getOrDefault(false)
     }

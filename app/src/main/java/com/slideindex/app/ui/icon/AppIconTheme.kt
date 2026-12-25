@@ -22,7 +22,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_lime_desc,
         iconRes = R.drawable.ic_launcher_preview_lime,
         componentSimpleName = "MainActivityLime",
-        heroRes = R.drawable.ic_hero_lime,
+        heroRes = R.drawable.ic_hero_mv,
     ),
     HOLE(
         id = 5,
@@ -30,7 +30,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_hole_desc,
         iconRes = R.drawable.ic_launcher_preview_hole,
         componentSimpleName = "MainActivityHole",
-        heroRes = R.drawable.ic_hero_hole,
+        heroRes = R.drawable.ic_hero_mv,
     ),
     // 默认主题（短臂）挂在本体 MainActivity 上（见 AndroidManifest 的 icon/theme）。
     ARM(
@@ -39,7 +39,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_arm_desc,
         iconRes = R.drawable.ic_launcher_preview_arm,
         componentSimpleName = "MainActivity",
-        heroRes = R.drawable.ic_hero_arm,
+        heroRes = R.drawable.ic_hero_mv,
     ),
     VIOLET(
         id = 0,
@@ -47,7 +47,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_violet_desc,
         iconRes = R.drawable.ic_launcher_preview_violet,
         componentSimpleName = "MainActivityViolet",
-        heroRes = R.drawable.ic_hero_phone,
+        heroRes = R.drawable.ic_hero_mv,
     ),
     OCEAN_BLUE(
         id = 1,
@@ -55,7 +55,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_blue_desc,
         iconRes = R.drawable.ic_launcher_preview_blue,
         componentSimpleName = "MainActivityBlue",
-        heroRes = R.drawable.ic_hero_phone,
+        heroRes = R.drawable.ic_hero_mv,
     ),
     CYBER_GREEN(
         id = 2,
@@ -63,7 +63,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_green_desc,
         iconRes = R.drawable.ic_launcher_preview_green,
         componentSimpleName = "MainActivityGreen",
-        heroRes = R.drawable.ic_hero_phone,
+        heroRes = R.drawable.ic_hero_mv,
     ),
     MATERIAL_YOU(
         id = 3,
@@ -71,7 +71,7 @@ enum class AppIconTheme(
         descRes = R.string.app_icon_monet_desc,
         iconRes = R.drawable.ic_launcher_preview_monet,
         componentSimpleName = "MainActivityMonet",
-        heroRes = R.drawable.ic_hero_phone,
+        heroRes = R.drawable.ic_hero_mv,
     );
 
     companion object {

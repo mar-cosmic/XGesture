@@ -281,7 +281,7 @@ private fun AboutContent(
                         scaleY = 1 - (p * 0.05f)
                     }
             ) {
-                Image(
+                MvWordmarkLogo(
                     modifier = Modifier
                         .fillMaxSize()
                         .then(
@@ -296,9 +296,8 @@ private fun AboutContent(
                                 )
                             } else Modifier
                         ),
-                    painter = painterResource(selectedIconTheme.heroRes),
-                    colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onBackground),
-                    contentDescription = stringResource(R.string.cd_app_icon)
+                    color = MiuixTheme.colorScheme.onBackground,
+                    contentDescription = stringResource(R.string.cd_app_icon),
                 )
             }
             Text(

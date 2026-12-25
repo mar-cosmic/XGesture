@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dynamic_shortcuts_home_label">XGesture Shortcut Assistant</string>
+    <string name="dynamic_shortcuts_home_label">MV Gesture Shortcut Assistant</string>
     <string name="dynamic_shortcuts_title">Import Dynamic Shortcuts</string>
     <string name="dynamic_shortcuts_permission_card_title">Default Home Permission</string>
-    <string name="dynamic_shortcuts_permission_needed_desc">Android system limitation: only the default home app can discover dynamic shortcuts published by other apps (such as WeChat scan/pay). Temporarily set XGesture as default home, pin desired shortcuts, and then restore your original launcher.</string>
-    <string name="dynamic_shortcuts_permission_granted_desc">Home permission active! Tap \"Scan Dynamic Shortcuts\" below to discover shortcuts. Once pinned, XGesture retains permission to launch them even after restoring your default home.</string>
+    <string name="dynamic_shortcuts_permission_needed_desc">Android system limitation: only the default home app can discover dynamic shortcuts published by other apps (such as WeChat scan/pay). Temporarily set MV Gesture as default home, pin desired shortcuts, and then restore your original launcher.</string>
+    <string name="dynamic_shortcuts_permission_granted_desc">Home permission active! Tap \"Scan Dynamic Shortcuts\" below to discover shortcuts. Once pinned, MV Gesture retains permission to launch them even after restoring your default home.</string>
     <string name="dynamic_shortcuts_grant_home">Set as Temporary Home</string>
     <string name="dynamic_shortcuts_restore_home">Restore Default Home</string>
     <string name="dynamic_shortcuts_scan">Scan Dynamic Shortcuts</string>

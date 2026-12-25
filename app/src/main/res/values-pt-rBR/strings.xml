@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="app_name">XGesture</string>
+<resources><string name="app_name">MV Gesture</string>
     
     <string name="main_nav_home">Início</string>
     <string name="main_nav_shake">Agitar</string>
@@ -33,7 +33,7 @@
     <string name="external_invocation_entry_title">Invocação externa</string>
     <string name="external_invocation_entry_desc">Deep links e ações de intent para Tasker e outros apps</string>
     <string name="external_invocation_title">Invocação externa</string>
-    <string name="external_invocation_hint">Abra recursos do XGesture de outros apps via links xgesture:// ou ações de intent. Painel de busca, Ideias e área de transferência exigem a barra lateral e o serviço de acessibilidade.</string>
+    <string name="external_invocation_hint">Abra recursos do MV Gesture de outros apps via links xgesture:// ou ações de intent. Painel de busca, Ideias e área de transferência exigem a barra lateral e o serviço de acessibilidade.</string>
     <string name="external_invocation_query_hint">Opcional: q pré-preenche uma busca, ex.: xgesture://open/search-panel?q=clima.</string>
     <string name="external_invocation_deeplink_section">Deep links (recomendado)</string>
     <string name="external_invocation_action_section">Ações de intent (avançado)</string>
@@ -453,7 +453,7 @@
     <string name="permissions_pending_title">Permissões pendentes</string>
     <string name="search_clear">Limpar busca</string>
     <string name="search_actions_hint">Buscar ações…</string>
-    <string name="service_notification_title">XGesture está em execução</string>
+    <string name="service_notification_title">MV Gesture está em execução</string>
     <string name="service_notification_text">O serviço de gestos por borda está em execução. Toque para abrir as configurações.</string>
     <string name="permission_usage_desc_excluded_apps">Recomendado para detecção precisa do app em primeiro plano. Encontre “%1$s” na lista e permita o acesso. Se o interruptor ficar cinza, atualize para a versão mais recente ou verifique se o sistema restringe esta permissão. Alguns recursos continuam funcionando com a acessibilidade ativada.</string>
     <string name="gesture_switch">Interruptor de gestos</string>
@@ -538,9 +538,9 @@
     <string name="permission_all_files_desc">Navegador de arquivos e desfoque de papel de parede</string>
     <string name="permission_usage_short_desc">Trocador de apps e classificação de apps recentes</string>
     <string name="permission_listener_short_desc">Ler notificações para lembretes de mensagens</string>
-    <string name="secure_settings_title">Manter o XGesture ativo</string>
-    <string name="secure_settings_desc">Restaurar automaticamente o XGesture se o sistema o desativar (exige WRITE_SECURE_SETTINGS)</string>
-    <string name="secure_settings_enabled_summary">Manter o XGesture ativo: ativado</string>
+    <string name="secure_settings_title">Manter o MV Gesture ativo</string>
+    <string name="secure_settings_desc">Restaurar automaticamente o MV Gesture se o sistema o desativar (exige WRITE_SECURE_SETTINGS)</string>
+    <string name="secure_settings_enabled_summary">Manter o MV Gesture ativo: ativado</string>
     <string name="secure_settings_grant_success">Concedido via Shizuku</string>
     <string name="secure_settings_grant_failed">Falha na concessão. Execute o comando ADB manualmente.</string>
     <string name="secure_settings_adb_dialog_title">Instruções de concessão via ADB</string>
@@ -567,13 +567,13 @@
     <string name="mic_toast_unmuted">Microfone reativado</string>
     <string name="hide_from_recents_title">Ocultar dos recentes</string>
     <string name="hide_from_recents_desc">Quando ativado, a tela de configurações deste app não aparecerá na lista de recentes do sistema</string>
-    <string name="permission_accessibility_title">XGesture</string>
+    <string name="permission_accessibility_title">MV Gesture</string>
     <string name="permission_accessibility_desc">Necessário para gestos por borda e painéis laterais; também usado para Voltar, Início, Recentes e passagem de toque sem Shizuku.</string>
-    <string name="permission_accessibility_service_desc">Ative o serviço XGesture em Configurações → Acessibilidade. Os gestos por borda e painéis precisam dele, assim como Voltar, Início, Recentes e a passagem de toque na borda sem Shizuku.</string>
-    <string name="permission_accessibility_grant">Ativar XGesture</string>
+    <string name="permission_accessibility_service_desc">Ative o serviço MV Gesture em Configurações → Acessibilidade. Os gestos por borda e painéis precisam dele, assim como Voltar, Início, Recentes e a passagem de toque na borda sem Shizuku.</string>
+    <string name="permission_accessibility_grant">Ativar MV Gesture</string>
     <string name="settings_section_service">Serviço</string>
     <string name="hidden_apps_entry_desc">Ocultar apps da lista do índice de apps</string>
-    <string name="hidden_apps_desc">Apps ocultos não aparecerão nos painéis do XGesture, mas ainda podem ser abertos da tela inicial e de outros lugares.</string>
+    <string name="hidden_apps_desc">Apps ocultos não aparecerão nos painéis do MV Gesture, mas ainda podem ser abertos da tela inicial e de outros lugares.</string>
     <string name="excluded_apps_entry_title">Desativar por app</string>
     <string name="excluded_apps_title">Desativar por app</string>
     <string name="excluded_apps_desc">Toque em um app para ajustar o que está oculto. Use Adicionar app abaixo para escolher um app e escopos.</string>
@@ -588,11 +588,11 @@
     <string name="excluded_apps_scope_physical_key_short">Tecla física</string>
     <string name="excluded_apps_scope_none">Nada desativado</string>
     <string name="excluded_apps_scope_dialog_hint">Escolha o que ocultar neste app. Mantenha pelo menos uma opção ativada.</string>
-    <string name="accessibility_service_name">#XGesture👈</string>
+    <string name="accessibility_service_name">#MV Gesture👈</string>
     <string name="accessibility_service_desc">Necessário para gestos por borda e painéis laterais, além de Voltar, Início, Recentes e passagem de toque sem Shizuku.</string>
     <string name="side_gestures_desc">Cada espaço de gesto pode ser configurado independentemente, incluindo índice de apps, controles de volume/brilho, iniciador rápido e mais.</string>
     <string name="gesture_action_open_index">Índice de apps</string>
-    <string name="gesture_hint_style_capsule_desc">Cápsula arredondada se expande com o XGesture</string>
+    <string name="gesture_hint_style_capsule_desc">Cápsula arredondada se expande com o MV Gesture</string>
     <string name="settings_section_features">Recursos</string>
     <string name="settings_section_feedback_appearance">Interação e aparência</string>
     <string name="gesture_angle_entry_title">Ângulo do gesto</string>
@@ -805,16 +805,16 @@
     <string name="trigger_remove_side_confirm_title">Remover %1$s?</string>
     <string name="trigger_remove_side_confirm_message">Isso remove o disparo e sua configuração de gestos somente deste lado.</string>
     <string name="gesture_action_floating_pointer">Ponteiro flutuante</string>
-    <string name="gesture_action_floating_pointer_permission">Exige XGesture</string>
+    <string name="gesture_action_floating_pointer_permission">Exige MV Gesture</string>
     <string name="gesture_action_pointer_gesture_recorder">Gravador de gestos do ponteiro</string>
     <string name="gesture_action_pointer_gesture_recorder_desc">Pressione e segure e deslize para repetir como Deslizar a partir do ponteiro</string>
     <string name="gesture_action_pointer_realtime_gesture">Gesto do ponteiro em tempo real</string>
     <string name="gesture_action_pointer_realtime_gesture_desc">Pressione e segure e deslize para simular toque em tempo real a partir do ponteiro</string>
     <string name="gesture_action_require_min_sdk_36">Versão mínima do Android necessária: Android 16 (SDK 36)</string>
-    <string name="gesture_action_pointer_gesture_record_permission">Exige XGesture</string>
+    <string name="gesture_action_pointer_gesture_record_permission">Exige MV Gesture</string>
     <string name="gesture_action_open_floating_pointer_radial_menu">Abrir anel de ações</string>
     <string name="gesture_action_open_floating_pointer_radial_menu_desc">Abrir o anel de ações do joystick ao pressionar e segurar</string>
-    <string name="gesture_action_open_floating_pointer_radial_menu_permission">Exige XGesture</string>
+    <string name="gesture_action_open_floating_pointer_radial_menu_permission">Exige MV Gesture</string>
     <string name="float_ball_settings_title">Bola flutuante</string>
     <string name="float_ball_entry_desc">Disparo flutuante na tela, aparência e gestos</string>
     <string name="pick_settings_page_hint">Painel de seleção, OCR, mecanismos de busca e sensação de seleção</string>
@@ -1014,7 +1014,7 @@
     <string name="search_engine_import_json_invalid">Falha na análise JSON</string>
     <string name="search_engine_import_json_no_engines">Nenhum mecanismo compatível encontrado. Uma importação de grupo precisa de seus mecanismos membros no mesmo JSON.</string>
     <string name="search_engine_query_empty">Selecione ou digite o texto para pesquisar primeiro</string>
-    <string name="search_engine_accessibility_required">Habilite o serviço de acessibilidade XGesture para usar este recurso</string>
+    <string name="search_engine_accessibility_required">Habilite o serviço de acessibilidade MV Gesture para usar este recurso</string>
     <string name="search_engine_add_title">Adicionar mecanismo de pesquisa</string>
     <string name="search_engine_add_subtitle">Configure um mecanismo de pesquisa de texto personalizado</string>
     <string name="search_engine_edit_title">Editar mecanismo de pesquisa</string>
@@ -1390,7 +1390,7 @@
     <string name="share_image_ocr_target_label">Texto OCR</string>
     <string name="share_image_search_target_label">Pesquisa de imagens</string>
     <string name="share_image_edit_target_label">Editor de imagens</string>
-    <string name="share_image_ocr_service_required">Habilite primeiro o serviço de acessibilidade XGesture</string>
+    <string name="share_image_ocr_service_required">Habilite primeiro o serviço de acessibilidade MV Gesture</string>
     <string name="share_image_ocr_model_required">Baixe e selecione um modelo de OCR em Escolher configurações primeiro</string>
     <string name="share_image_ocr_image_load_failed">Não foi possível ler a imagem compartilhada</string>
     <string name="share_image_ocr_background_action">Executar em segundo plano</string>
@@ -1446,7 +1446,7 @@
     <string name="diagnostic_report_copied_truncated">Compartilhar indisponível; cópia truncada salva na área de transferência</string>
     <string name="diagnostic_report_export_failed">Falha ao exportar o relatório de diagnóstico. Por favor, tente novamente.</string>
     <string name="diagnostic_report_share_chooser_title">Compartilhar log de diagnóstico</string>
-    <string name="diagnostic_report_share_subject">Registro de diagnóstico do XGesture</string>
+    <string name="diagnostic_report_share_subject">Registro de diagnóstico do MV Gesture</string>
     <string name="diagnostic_report_truncation_suffix">\n\n…(truncado)…</string>
     <string name="native_engine_packs_title">Mecanismos de tempo de execução</string>
     <string name="native_engine_packs_subtitle">Bibliotecas nativas para OCR e tradução offline</string>
@@ -1743,7 +1743,7 @@
     <string name="floating_pointer_radial_slot_top_left">Canto superior esquerdo</string>
     <string name="gesture_action_pointer_swipe">Deslizar</string>
     <string name="gesture_action_pointer_swipe_desc">Simule um deslizar na posição do ponteiro</string>
-    <string name="gesture_action_pointer_swipe_permission">Requer XGesture</string>
+    <string name="gesture_action_pointer_swipe_permission">Requer MV Gesture</string>
     <string name="pointer_swipe_config_title">Configurações de operação</string>
     <string name="pointer_swipe_config_desc">Deslize a partir da posição atual do ponteiro usando a direção e distância escolhidas.</string>
     <string name="pointer_swipe_direction_title">Direção</string>
@@ -2049,7 +2049,7 @@
     <string name="otp_test_result_success">Extraído: %1$s</string>
     <string name="otp_test_result_failed">Nenhum código extraído</string>
     <string name="otp_auto_input_entry_title">Entrada automática</string>
-    <string name="otp_auto_input_entry_desc">Preenchimento automático de códigos via XGesture</string>
+    <string name="otp_auto_input_entry_desc">Preenchimento automático de códigos via MV Gesture</string>
     <string name="otp_auto_input_title">Entrada automática</string>
     <string name="otp_auto_input_desc">Preencha automaticamente o código no campo de entrada em foco</string>
     <string name="otp_auto_input_enabled_title">Código de verificação de entrada automática</string>
@@ -2063,7 +2063,7 @@
     <string name="otp_auto_input_interval_title">Intervalo por caractere</string>
     <string name="otp_auto_input_interval_value">%1$d senhora</string>
     <string name="otp_auto_input_service_setup_title">Status de preenchimento automático de acessibilidade</string>
-    <string name="otp_auto_input_service_setup_desc">O preenchimento automático depende do serviço de acessibilidade XGesture; toque para ativá-lo quando estiver desligado</string>
+    <string name="otp_auto_input_service_setup_desc">O preenchimento automático depende do serviço de acessibilidade MV Gesture; toque para ativá-lo quando estiver desligado</string>
     <string name="otp_rules_builtin_section">Regras integradas</string>
     <string name="otp_rules_more">Mais</string>
     <string name="otp_rules_official_not_bundled">Não empacotado</string>
@@ -2079,21 +2079,21 @@
    <string name="otp_advanced_section">Avançado</string>
    <string name="otp_keywords_fallback_entry_title">Lista de palavras-chave substitutas</string>
    <string name="otp_keywords_fallback_entry_desc">Usado quando nenhuma regra corresponde; geralmente não há necessidade de mudar</string>
-    <string name="otp_fill_method_pipeline_inject">Ordem de preenchimento: injeção do sistema LSPosed → XGesture SET_TEXT</string>
-    <string name="otp_fill_method_pipeline_a11y_only">Método de preenchimento: XGesture SET_TEXT</string>
-    <string name="otp_fill_method_a11y_fallback_hint">XGesture SET_TEXT é o substituto quando a injeção falha ou está desativada</string>
+    <string name="otp_fill_method_pipeline_inject">Ordem de preenchimento: injeção do sistema LSPosed → MV Gesture SET_TEXT</string>
+    <string name="otp_fill_method_pipeline_a11y_only">Método de preenchimento: MV Gesture SET_TEXT</string>
+    <string name="otp_fill_method_a11y_fallback_hint">MV Gesture SET_TEXT é o substituto quando a injeção falha ou está desativada</string>
     <string name="otp_runtime_status_section">Status do tempo de execução</string>
     <string name="otp_runtime_status_disabled">O preenchimento automático está desativado</string>
-    <string name="otp_runtime_status_need_accessibility">Habilite o serviço de acessibilidade XGesture para preenchimento automático</string>
-    <string name="otp_runtime_status_inject_pipeline">Preenchimento automático ativado: o sistema LSPosed é injetado primeiro e, em seguida, o nó XGesture é preenchido como substituto</string>
-    <string name="otp_runtime_status_a11y_only">Preenchimento automático ativado: somente preenchimento do nó XGesture</string>
+    <string name="otp_runtime_status_need_accessibility">Habilite o serviço de acessibilidade MV Gesture para preenchimento automático</string>
+    <string name="otp_runtime_status_inject_pipeline">Preenchimento automático ativado: o sistema LSPosed é injetado primeiro e, em seguida, o nó MV Gesture é preenchido como substituto</string>
+    <string name="otp_runtime_status_a11y_only">Preenchimento automático ativado: somente preenchimento do nó MV Gesture</string>
     <string name="otp_runtime_status_sms_lsposed">Fonte do código: captura de SMS LSPosed habilitada (as notificações ainda funcionam)</string>
     <string name="otp_auto_fill_section">Preenchimento automático</string>
     <string name="otp_lsposed_enhancements_section">Aprimoramentos LSPosed</string>
     <string name="otp_lsposed_enhancements_desc">Extras opcionais. Eles não substituem o interruptor principal de preenchimento automático. A injeção do sistema é o caminho de preenchimento preferido quando ativado.</string>
     <string name="otp_diagnostics_section">Diagnóstico</string>
     <string name="otp_lsposed_inject_title">Injeção do sistema LSPosed</string>
-    <string name="otp_lsposed_inject_desc_short">Prefira injeção em nível de sistema; volta ao preenchimento do nó XGesture. Requer escopo da estrutura do sistema</string>
+    <string name="otp_lsposed_inject_desc_short">Prefira injeção em nível de sistema; volta ao preenchimento do nó MV Gesture. Requer escopo da estrutura do sistema</string>
     <string name="otp_lsposed_sms_title">Captura de SMS colocada em LS</string>
     <string name="otp_lsposed_sms_desc_short">Leia SMS do processo telefônico; requer escopo com.android.phone</string>
     <string name="otp_lsposed_probe_title">Teste a injeção do sistema LSPosed</string>
@@ -2408,7 +2408,7 @@
     <string name="expand_panel_clear_slot">Limpe este slot</string>
     <string name="expand_panel_editing_slot">Editando slot %1$d · %2$s</string>
     <string name="expand_panel_slot_add_label">Adicionar</string>
-    <string name="xposed_module_description">XGesture: preenchimento automático OTP (habilitar escopo Android)</string>
+    <string name="xposed_module_description">MV Gesture: preenchimento automático OTP (habilitar escopo Android)</string>
     <string name="otp_records_title">Registros de código de verificação</string>
     <string name="otp_records_entry_title">Registros de código de verificação</string>
     <string name="otp_records_entry_desc">Ver o histórico do código de verificação extraído</string>
@@ -3004,10 +3004,10 @@
     <string name="gesture_shell_command_config_title">Configurar comando shell</string>
     <string name="gesture_shell_command_config_hint">O comando é salvo para este gesto e executa em segundo plano quando acionado.</string>
     <string name="gesture_action_quick_tools_overlay">Ferramentas rápidas (sobreposição)</string>
-    <string name="gesture_action_quick_tools_overlay_permission">Requer o XGesture ativado</string>
+    <string name="gesture_action_quick_tools_overlay_permission">Requer o MV Gesture ativado</string>
     <string name="gesture_action_quick_menu">Abrir/fechar menu rápido</string>
     <string name="gesture_action_quick_menu_desc">Ferramentas do dia a dia em um só lugar: conversão de unidades &amp; moedas, código QR, senha, cronômetro</string>
-    <string name="gesture_action_quick_menu_permission">Requer o XGesture ativado</string>
+    <string name="gesture_action_quick_menu_permission">Requer o MV Gesture ativado</string>
     <string name="gesture_search_quick_menu_1">Ferramentas</string>
     <string name="gesture_search_quick_menu_2">Ferramentas do dia a dia</string>
     <string name="quick_menu_search_hint">Buscar ferramentas</string>
@@ -3278,18 +3278,18 @@
     <string name="quick_menu_unit_gib">Gibibyte</string>
     <string name="quick_menu_unit_tib">Tebibyte</string>
     <string name="gesture_action_widget_popup_overlay">Pop-up de widget</string>
-    <string name="gesture_action_widget_popup_overlay_permission">Requer o XGesture ativado</string>
+    <string name="gesture_action_widget_popup_overlay_permission">Requer o MV Gesture ativado</string>
     <string name="gesture_action_stash_panel">Barra lateral</string>
     <string name="gesture_action_pin_collage">Fixar colagem</string>
     <string name="gesture_action_pin_collage_desc">Coleta todas as imagens fixadas na tela e abre na ferramenta de colagem</string>
     <string name="pin_collage_no_pins">Nenhuma imagem fixada na tela</string>
     <string name="pin_collage_close_pins_title">Fechar imagens fixadas</string>
     <string name="pin_collage_close_pins_summary">Fechar todas as imagens fixadas na tela após esta ação</string>
-    <string name="gesture_action_stash_panel_permission">Requer o XGesture ativado</string>
+    <string name="gesture_action_stash_panel_permission">Requer o MV Gesture ativado</string>
     <string name="gesture_action_clipboard_panel">Abrir área de transferência</string>
-    <string name="gesture_action_clipboard_panel_permission">Requer o XGesture ativado</string>
+    <string name="gesture_action_clipboard_panel_permission">Requer o MV Gesture ativado</string>
     <string name="gesture_action_clipboard_float">Área de transferência flutuante</string>
-    <string name="gesture_action_clipboard_float_permission">Requer o XGesture ativado e permissão de sobreposição</string>
+    <string name="gesture_action_clipboard_float_permission">Requer o MV Gesture ativado e permissão de sobreposição</string>
     <string name="clipboard_float_style_title">Estilo da lista flutuante</string>
     <string name="clipboard_float_style_single_line">Compacto em linha única</string>
     <string name="clipboard_float_style_card">Cartões multilinha</string>
@@ -3307,7 +3307,7 @@
     <string name="clipboard_float_style_toggle">Alternar estilo da lista</string>
     <string name="gesture_action_clipboard_pick">Seleção da área de transferência</string>
     <string name="gesture_action_clipboard_pick_desc">Lê a área de transferência do sistema e abre o painel de seleção de texto</string>
-    <string name="gesture_action_clipboard_pick_permission">Requer o XGesture ativado</string>
+    <string name="gesture_action_clipboard_pick_permission">Requer o MV Gesture ativado</string>
     <string name="gesture_action_clipboard_paste">Colar</string>
     <string name="gesture_action_clipboard_paste_desc">Cola o conteúdo atual da área de transferência do sistema; toque em um campo quando vários campos de entrada forem exibidos</string>
     <string name="clipboard_paste_pick_content_desc">Toque no campo de entrada onde deseja colar</string>
@@ -3379,7 +3379,7 @@
     <string name="side_gestures_behavior_section">Layout &amp; comportamento</string>
     <string name="default_trigger_mode">Modo de acionamento padrão</string>
     <string name="default_trigger_mode_desc">Usado quando um gesto não tem modo próprio</string>
-    <string name="trigger_mode_default_slot_desc">Seguir o padrão do XGesture (%1$s)</string>
+    <string name="trigger_mode_default_slot_desc">Seguir o padrão do MV Gesture (%1$s)</string>
     <string name="slot_pick_action">Escolher tipo de ação</string>
     <string name="slot_pick_trigger_mode">Escolher modo de acionamento</string>
     <string name="trigger_mode_default">Padrão</string>
@@ -3428,7 +3428,7 @@
     <string name="android_back_color_source_title">Cor da cápsula</string>
     <string name="android_back_color_source_desc">Escolher de onde a cápsula da seta do sistema obtém suas cores</string>
     <string name="android_back_color_source_app">Seguir o tema do app</string>
-    <string name="android_back_color_source_app_desc">Usar o tema atual do XGesture (cores personalizadas e dinâmicas)</string>
+    <string name="android_back_color_source_app_desc">Usar o tema atual do MV Gesture (cores personalizadas e dinâmicas)</string>
     <string name="android_back_color_source_system">Seguir o sistema</string>
     <string name="android_back_color_source_system_desc">Usar as cores do papel de parede, mais próximo do indicador de voltar do sistema</string>
     <string name="animation_style_select_desc">Escolher a animação de dica do gesto lateral</string>
@@ -4025,7 +4025,7 @@
     <string name="settings_backup_sensitive_hint">Inclui registros OTP, histórico de notificações, área de transferência, histórico de OCR de imagem compartilhada e histórico de saída do shell. Armazenado apenas em seu arquivo de backup local.</string>
     <string name="settings_backup_export">Exportar configurações</string>
     <string name="settings_backup_import">Importar configurações</string>
-    <string name="settings_backup_default_filename">XGesture-backup-%1$d.zip</string>
+    <string name="settings_backup_default_filename">MV Gesture-backup-%1$d.zip</string>
     <string name="settings_backup_entry_title">Backup de configurações</string>
     <string name="settings_backup_entry_desc">Exportar ou importar um arquivo de backup ZIP</string>
     <string name="settings_backup_export_success">Configurações exportadas com sucesso</string>
@@ -4188,7 +4188,7 @@
     <string name="cloud_backup_prune_result">%1$d backups antigos removidos</string>
     <string name="cloud_backup_prune_failed">Não foi possível limpar backups antigos</string>
     <string name="onboarding_next">Próximo</string>
-    <string name="onboarding_welcome_body">XGesture aprimora seu telefone com gestos de borda, ações de agitação e ferramentas de notificação. Algumas permissões do sistema são necessárias a seguir.</string>
+    <string name="onboarding_welcome_body">MV Gesture aprimora seu telefone com gestos de borda, ações de agitação e ferramentas de notificação. Algumas permissões do sistema são necessárias a seguir.</string>
     <string name="onboarding_overlay_title">Exibir sobre outros aplicativos</string>
     <string name="onboarding_grant_overlay">Conceder permissão de sobreposição</string>
     <string name="onboarding_accessibility_title">Serviço de acessibilidade</string>
@@ -4198,7 +4198,7 @@
     <string name="onboarding_disclaimer_body">Este aplicativo e seus módulos destinam-se exclusivamente ao gerenciamento de dispositivos pessoais e aprimoramentos de produtividade, não para contornar regulamentos, controles de acesso ou operações não autorizadas.\n\nPor favor, certifique-se de entender como esses recursos funcionam e assuma a responsabilidade por quaisquer regras, modificações ou configurações ativadas.</string>
     <string name="onboarding_disclaimer_agree">Eu li e concordo com o aviso legal</string>
     <string name="onboarding_core_permissions_title">Permissões principais</string>
-    <string name="onboarding_core_permissions_body">XGesture requer as seguintes permissões para oferecer suporte ao reconhecimento de gestos de borda, barras de gatilho flutuantes e operações em segundo plano confiáveis. Por favor, conceda-os nas configurações do sistema.</string>
+    <string name="onboarding_core_permissions_body">MV Gesture requer as seguintes permissões para oferecer suporte ao reconhecimento de gestos de borda, barras de gatilho flutuantes e operações em segundo plano confiáveis. Por favor, conceda-os nas configurações do sistema.</string>
     <string name="onboarding_permission_overlay_short">Para exibir gatilhos de borda e painéis flutuantes</string>
     <string name="onboarding_permission_accessibility_short">Para detectar gestos de borda e acionar ações do sistema</string>
     <string name="onboarding_permission_notification_title">Notificação &amp; Serviço</string>
@@ -4255,7 +4255,7 @@
     <string name="privacy_policy_subtitle">Como os dados são tratados e se são carregados</string>
     <string name="privacy_policy_entry_title">Política de Privacidade</string>
     <string name="privacy_policy_entry_desc">Tratamento de dados locais e finalidades de permissão</string>
-    <string name="privacy_policy_body">XGesture foi projetado com base no processamento no dispositivo.
+    <string name="privacy_policy_body">MV Gesture foi projetado com base no processamento no dispositivo.
 
 • Notificações e OTP: lidas, filtradas, extraídas e exibidas apenas localmente. Nada é carregado por padrão.
 • Registros OTP e histórico de notificações: armazenados no armazenamento privado do aplicativo e excluídos do backup do sistema por padrão; exportação opcional no backup de configurações.
@@ -4279,7 +4279,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="otp_autofill_stats_last_time">Tempo</string>
     <string name="otp_autofill_stats_last_strategy">Estratégia</string>
     <string name="otp_autofill_stats_last_reason">Razão</string>
-    <string name="otp_autofill_stats_help_pipeline">Ordem de preenchimento: quando a injeção do sistema LSPosed está habilitada, ela é executada primeiro. Se falhar ou estiver desativado, a acessibilidade XGesture procura um campo de entrada e escreve o código.</string>
+    <string name="otp_autofill_stats_help_pipeline">Ordem de preenchimento: quando a injeção do sistema LSPosed está habilitada, ela é executada primeiro. Se falhar ou estiver desativado, a acessibilidade MV Gesture procura um campo de entrada e escreve o código.</string>
     <string name="otp_autofill_stats_help_strategies">Estratégias: injeção de sistema = gancho LSPosed; nós focados/melhores/grupo = preenchimento do nó de acessibilidade.</string>
     <string name="otp_autofill_stats_help_failures">Falhas comuns: timeout = nenhum resultado de preenchimento no tempo; nenhum nó editável = nenhum campo de entrada encontrado; nenhuma estratégia = nenhum receptor respondeu.</string>
     <string name="otp_autofill_strategy_system_inject">Injeção do sistema LSPosed</string>
@@ -4330,9 +4330,9 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="shell_panel_history_clear_confirm_message">Isso exclui todos os registros de saída de comando salvos. Isto não pode ser desfeito.</string>
     <string name="shell_panel_history_empty">Ainda não há histórico de execução</string>
     <string name="shell_panel_history_exit_code">Código de saída %1$d</string>
-    <string name="tile_gesture_switch">XGesture</string>
+    <string name="tile_gesture_switch">MV Gesture</string>
     <string name="tile_shake_switch">XShake</string>
-    <string name="tile_shake_unavailable_hint">Ative XGesture e seu serviço de acessibilidade primeiro</string>
+    <string name="tile_shake_unavailable_hint">Ative MV Gesture e seu serviço de acessibilidade primeiro</string>
     <string name="shortcut_toggle_gesture">Alternar gestos</string>
     <string name="shortcut_toggle_float_ball">Alternar bola flutuante</string>
     <string name="shortcut_notification_hub">Filtro de notificação</string>
@@ -4343,7 +4343,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="launcher_shortcut_menu_entry_title">Menu de toque longo do iniciador</string>
     <string name="launcher_shortcut_menu_entry_desc">Gerencie os atalhos mostrados quando você mantém pressionado o ícone do aplicativo</string>
     <string name="launcher_shortcut_menu_hint">Mantenha pressionado e arraste para reordenar. Os itens desativados ficam ocultos no menu pressionado longamente.</string>
-    <string name="shortcut_panel_open_failed">Não foi possível abrir o painel. Certifique-se de que XGesture esteja ativado.</string>
+    <string name="shortcut_panel_open_failed">Não foi possível abrir o painel. Certifique-se de que MV Gesture esteja ativado.</string>
     <string name="about_section_title">Sobre</string>
     <string name="about_version_format" translatable="false">v%1$s (%2$d)</string>
     <string name="about_release_notes_title">Notas de lançamento</string>
@@ -4355,9 +4355,9 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="app_icon_lime">Lima</string>
     <string name="app_icon_lime_desc">Plano &amp; negrito</string>
     <string name="app_icon_hole">Buraco Redondo</string>
-    <string name="app_icon_hole_desc">X sólido · um buraco no cruzamento</string>
+    <string name="app_icon_hole_desc">Fundo escuro com o MV branco</string>
     <string name="app_icon_arm">Braço curto</string>
-    <string name="app_icon_arm_desc">Um golpe longo · dois braços curtos · novo padrão</string>
+    <string name="app_icon_arm_desc">Logo MV no verde-lima · novo padrão</string>
     <string name="app_icon_violet">Tecnologia Violeta</string>
     <string name="app_icon_violet_desc">Vibrante &amp; padrão</string>
     <string name="app_icon_blue">Oceano Azul</string>
@@ -4408,7 +4408,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="about_help_translate_desc">Ajude-nos a traduzir este aplicativo</string>
     <string name="about_weblate_url">https://hosted.weblate.org/engage/XGesture/</string>
     <string name="about_telegram_chat_title">Bate-papo por telegrama</string>
-    <string name="about_telegram_chat_desc">XGesture comunidade</string>
+    <string name="about_telegram_chat_desc">MV Gesture comunidade</string>
     <string name="about_telegram_chat_url">https://t.me/+NtcG5HPiKXVmNTU1</string>
     <string name="about_qq_group_title">Grupo QQ</string>
     <string name="about_qq_group_desc">1042783385</string>
@@ -4885,7 +4885,7 @@ Dúvidas: abra um Issue GitHub no repositório do projeto.</string>
     <string name="clipboard_float_appearance_section">Aparência e interação</string>
     <string name="clipboard_float_enabled_title">Mostrar janela quando o teclado abre</string>
     <string name="clipboard_float_enabled_desc">Mostra uma janela da área de transferência acima da área de entrada quando o teclado abre. Arraste, redimensione e toque em uma entrada para colar.</string>
-    <string name="clipboard_float_a11y_hint">A acessibilidade do XGesture precisa estar ativada para detectar o teclado e colar em campos.</string>
+    <string name="clipboard_float_a11y_hint">A acessibilidade do MV Gesture precisa estar ativada para detectar o teclado e colar em campos.</string>
     <string name="clipboard_float_show_chip_title">Mostrar chip da entrada primeiro</string>
     <string name="clipboard_float_show_chip_desc">Quando ligado, mostra um chip pequeno primeiro; toque para expandir. Quando desligado, expande imediatamente ao abrir o teclado.</string>
     <string name="clipboard_float_pin_title">Lembrar posição do painel e do chip</string>
@@ -5402,13 +5402,13 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="clipboard_monitoring_mode_lsposed">LSPosed · Lista de permissões do sistema</string>
     <string name="clipboard_monitoring_mode_lsposed_desc">Usa o módulo LSPosed para fazer apps da lista parecerem o IME padrão, permitindo ler a área de transferência em segundo plano sem roubar o foco; o módulo precisa estar ativo com escopo System Framework</string>
     <string name="clipboard_lsposed_whitelist">Lista de permissões do LSPosed</string>
-    <string name="clipboard_lsposed_whitelist_page_desc">Apps da lista são tratados pelo sistema como o IME padrão, podendo ler a área de transferência em segundo plano sem tomar o foco. Observação: a lista é aplicada no nível do sistema e afeta todos os modos de monitoramento (continua valendo após alternar para o monitoramento padrão). Remover o próprio XGesture da lista abre mão dessa isenção.</string>
+    <string name="clipboard_lsposed_whitelist_page_desc">Apps da lista são tratados pelo sistema como o IME padrão, podendo ler a área de transferência em segundo plano sem tomar o foco. Observação: a lista é aplicada no nível do sistema e afeta todos os modos de monitoramento (continua valendo após alternar para o monitoramento padrão). Remover o próprio MV Gesture da lista abre mão dessa isenção.</string>
     <string name="clipboard_lsposed_whitelist_section">Permitidos</string>
     <string name="clipboard_lsposed_whitelist_empty">A lista de permissões está vazia, então este modo não funcionará</string>
     <string name="clipboard_lsposed_whitelist_remove">Remover</string>
     <string name="clipboard_lsposed_whitelist_section_add">Adicionar app</string>
     <string name="clipboard_lsposed_whitelist_subtitle">Somente modo LSPosed · %1$d apps permitidos</string>
-    <string name="clipboard_lsposed_whitelist_self_missing">O XGesture não está na lista de permissões, então este modo não funcionará</string>
+    <string name="clipboard_lsposed_whitelist_self_missing">O MV Gesture não está na lista de permissões, então este modo não funcionará</string>
     <string name="clipboard_monitoring_lsposed_state_restart_needed">Módulo aguardando reinicialização</string>
     <string name="clipboard_monitoring_lsposed_pill_restart_needed">Reinicialização necessária</string>
     <string name="clipboard_monitoring_lsposed_detail_restart_needed">O módulo não está sincronizado com a versão atual: o system_server ainda responde com o código do módulo anterior à atualização. Reinicie o aparelho para garantir que o novo código entre em vigor.</string>
@@ -5441,7 +5441,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="clipboard_monitoring_principle_root_logs">Lê os logs do sistema via su, filtra eventos de mudança da área de transferência e então lê o conteúdo com uma sondagem de foco.</string>
     <string name="clipboard_monitoring_principle_root_hidden_api">Registra o ouvinte oculto de área de transferência do sistema com privilégios root e então lê o conteúdo com uma sondagem de foco ao chegar uma mudança.</string>
     <string name="clipboard_monitoring_principle_lsposed">O módulo LSPosed faz hook no ClipboardService do sistema: apps da lista são tratados como o IME padrão e podem ler a área de transferência sem tomar o foco.</string>
-    <string name="clipboard_monitoring_principle_standard">Usa apenas APIs públicas do sistema, sem privilégios. Leituras em segundo plano são limitadas pelo foco (adicionar o XGesture à lista do LSPosed remove essa limitação).</string>
+    <string name="clipboard_monitoring_principle_standard">Usa apenas APIs públicas do sistema, sem privilégios. Leituras em segundo plano são limitadas pelo foco (adicionar o MV Gesture à lista do LSPosed remove essa limitação).</string>
     <string name="clipboard_monitoring_diag_overlay">Permissão para exibir sobre outros apps</string>
     <string name="clipboard_monitoring_diag_overlay_desc">Ler a área de transferência toma o foco brevemente; sem esta permissão nenhum conteúdo pode ser lido</string>
     <string name="clipboard_monitoring_diag_notification">Permissão para postar notificações</string>
@@ -5470,7 +5470,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="clipboard_monitoring_channel_lsposed_desc">O módulo se conecta ao serviço de área de transferência do sistema: sem processo sempre ativo e sem roubar foco; o escopo do módulo precisa incluir System Framework</string>
     <string name="clipboard_monitoring_channel_standard">API pública padrão · indisponível em segundo plano</string>
     <string name="clipboard_monitoring_channel_standard_desc">Legível apenas em primeiro plano: cópias feitas em outro app não são registradas</string>
-    <string name="clipboard_monitoring_standard_warning">Observação: este nível não é monitoramento em segundo plano. O conteúdo só é registrado enquanto o XGesture está em primeiro plano (com foco). Para registrar em segundo plano, adicione-o à lista de permissão do LSPosed ou mude para outro canal.</string>
+    <string name="clipboard_monitoring_standard_warning">Observação: este nível não é monitoramento em segundo plano. O conteúdo só é registrado enquanto o MV Gesture está em primeiro plano (com foco). Para registrar em segundo plano, adicione-o à lista de permissão do LSPosed ou mude para outro canal.</string>
     <string name="clipboard_monitoring_capture_hidden_api">API oculta do sistema</string>
     <string name="clipboard_monitoring_capture_hidden_api_desc">Registra o listener oculto de baixo nível do sistema para eventos mais oportunos</string>
     <string name="clipboard_monitoring_capture_logcat">Leitura do log do sistema</string>
@@ -7224,7 +7224,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="link_edit_clipboard_var_time">Tempo</string>
     <string name="gesture_action_circle_to_search">Circule para pesquisar</string>
     <string name="gesture_action_circle_to_search_desc">Acione o Google Circle para pesquisar através do caminho LSPosed compatível com MiCTS. Requer o Google app e o módulo ativado.</string>
-    <string name="gesture_action_require_circle_to_search">Requer o Google app e o módulo XGesture LSPosed com todos os escopos necessários.</string>
+    <string name="gesture_action_require_circle_to_search">Requer o Google app e o módulo MV Gesture LSPosed com todos os escopos necessários.</string>
     <string name="circle_to_search_trigger_failed">Falha no acionador do círculo para pesquisa</string>
     <string name="circle_to_search_app_settings">Configurações do aplicativo</string>
     <string name="circle_to_search_module_settings">Configurações do módulo</string>

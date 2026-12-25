@@ -648,7 +648,7 @@ private fun writeClipboardText(context: Context, text: String) {
     runCatching { manager.setPrimaryClip(ClipData.newPlainText(CLIPBOARD_LABEL, text)) }
 }
 
-private const val CLIPBOARD_LABEL = "XGesture"
+private const val CLIPBOARD_LABEL = "MV Gesture"
 
 /** 组合页的一条路径：短滑档 + 可选长滑档（折返只有短滑档）。 */
 private data class CompoundSlotPath(

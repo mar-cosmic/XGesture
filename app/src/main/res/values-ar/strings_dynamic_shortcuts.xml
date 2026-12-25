@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dynamic_shortcuts_home_label">مساعد اختصارات XGesture</string>
+    <string name="dynamic_shortcuts_home_label">مساعد اختصارات MV Gesture</string>
     <string name="dynamic_shortcuts_title">استيراد الاختصارات الديناميكية</string>
     <string name="dynamic_shortcuts_permission_card_title">إذن الشاشة الرئيسية الافتراضية</string>
-    <string name="dynamic_shortcuts_permission_needed_desc">قيد في Android: لا يمكن إلا لتطبيق الشاشة الرئيسية الافتراضي اكتشاف الاختصارات الديناميكية التي تنشرها التطبيقات الأخرى (مثل مسح/دفع WeChat). عيّن XGesture مؤقتًا كشاشة رئيسية، وثبّت الاختصارات المطلوبة، ثم أعد المشغّل الأصلي.</string>
-    <string name="dynamic_shortcuts_permission_granted_desc">إذن الشاشة الرئيسية مفعّل! اضغط «فحص الاختصارات الديناميكية» أدناه لاكتشافها. بعد التثبيت، يحتفظ XGesture بإذن تشغيلها حتى بعد استعادة الشاشة الرئيسية الافتراضية.</string>
+    <string name="dynamic_shortcuts_permission_needed_desc">قيد في Android: لا يمكن إلا لتطبيق الشاشة الرئيسية الافتراضي اكتشاف الاختصارات الديناميكية التي تنشرها التطبيقات الأخرى (مثل مسح/دفع WeChat). عيّن MV Gesture مؤقتًا كشاشة رئيسية، وثبّت الاختصارات المطلوبة، ثم أعد المشغّل الأصلي.</string>
+    <string name="dynamic_shortcuts_permission_granted_desc">إذن الشاشة الرئيسية مفعّل! اضغط «فحص الاختصارات الديناميكية» أدناه لاكتشافها. بعد التثبيت، يحتفظ MV Gesture بإذن تشغيلها حتى بعد استعادة الشاشة الرئيسية الافتراضية.</string>
     <string name="dynamic_shortcuts_grant_home">تعيين كشاشة رئيسية مؤقتة</string>
     <string name="dynamic_shortcuts_restore_home">استعادة الشاشة الرئيسية الافتراضية</string>
     <string name="dynamic_shortcuts_scan">فحص الاختصارات الديناميكية</string>

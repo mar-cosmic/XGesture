@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dynamic_shortcuts_home_label">Помощник ярлыков XGesture</string>
+    <string name="dynamic_shortcuts_home_label">Помощник ярлыков MV Gesture</string>
     <string name="dynamic_shortcuts_title">Импорт динамических ярлыков</string>
     <string name="dynamic_shortcuts_permission_card_title">Разрешение домашнего экрана по умолчанию</string>
-    <string name="dynamic_shortcuts_permission_needed_desc">Ограничение Android: только приложение домашнего экрана по умолчанию может обнаруживать динамические ярлыки других приложений (например, сканер/оплату WeChat). Временно назначьте XGesture домашним приложением, закрепите нужные ярлыки, а затем верните исходный лаунчер.</string>
-    <string name="dynamic_shortcuts_permission_granted_desc">Разрешение домашнего экрана активно! Нажмите «Сканировать динамические ярлыки» ниже. После закрепления XGesture сохранит право запускать их даже после возврата лаунчера по умолчанию.</string>
+    <string name="dynamic_shortcuts_permission_needed_desc">Ограничение Android: только приложение домашнего экрана по умолчанию может обнаруживать динамические ярлыки других приложений (например, сканер/оплату WeChat). Временно назначьте MV Gesture домашним приложением, закрепите нужные ярлыки, а затем верните исходный лаунчер.</string>
+    <string name="dynamic_shortcuts_permission_granted_desc">Разрешение домашнего экрана активно! Нажмите «Сканировать динамические ярлыки» ниже. После закрепления MV Gesture сохранит право запускать их даже после возврата лаунчера по умолчанию.</string>
     <string name="dynamic_shortcuts_grant_home">Сделать временным домашним экраном</string>
     <string name="dynamic_shortcuts_restore_home">Вернуть домашний экран по умолчанию</string>
     <string name="dynamic_shortcuts_scan">Сканировать динамические ярлыки</string>
