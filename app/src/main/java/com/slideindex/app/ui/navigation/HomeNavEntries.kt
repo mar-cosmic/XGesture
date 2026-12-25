@@ -199,18 +199,6 @@ fun NavEntryBuilder.homeNavEntries(ctx: MainNavContext) {
             onRequestOverlay = { ctx.openOverlaySettings() },
             onRequestBatteryOptimization = { ctx.requestBatteryOptimization() },
             onGestureEnabledChange = { enabled -> viewModel.setServiceEnabled(enabled) },
-            onNavBarVisibleChange = { visible ->
-                if (!com.slideindex.app.util.TaskManagerUtil.hasPrivilegedAccess()) {
-                    android.widget.Toast.makeText(
-                        ctx.activity,
-                        R.string.settings_nav_bar_permission,
-                        android.widget.Toast.LENGTH_SHORT,
-                    ).show()
-                } else {
-                    viewModel.setNavBarVisible(visible)
-                    com.slideindex.app.util.NavBarVisibilityController.apply(visible)
-                }
-            },
             onOpenBackgroundPermissions = { ctx.navigate(AppNavKey.HomeBackgroundPermissions) },
             onOpenFloatBallSettings = { ctx.navigate(AppNavKey.FloatBall) },
             onOpenPickSettings = { ctx.navigate(AppNavKey.FloatBallPick) },
@@ -535,7 +523,7 @@ fun NavEntryBuilder.homeNavEntries(ctx: MainNavContext) {
                 if (!com.slideindex.app.util.TaskManagerUtil.hasPrivilegedAccess()) {
                     android.widget.Toast.makeText(
                         ctx.activity,
-                        R.string.settings_nav_bar_permission,
+                        R.string.privilege_required_message,
                         android.widget.Toast.LENGTH_SHORT,
                     ).show()
                 } else {

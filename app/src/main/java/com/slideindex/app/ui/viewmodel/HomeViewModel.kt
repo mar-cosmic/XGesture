@@ -311,9 +311,6 @@ class HomeViewModel @AssistedInject constructor(
         settingsRepository.setAppUiLanguage(language)
     }
 
-    fun setNavBarVisible(enabled: Boolean) = launchSettingsWrite {
-        settingsRepository.setNavBarVisible(enabled)
-    }
 
     fun setSwipeDismissEnabled(enabled: Boolean) = launchSettingsWrite {
         settingsRepository.setSwipeDismissEnabled(enabled)

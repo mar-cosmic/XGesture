@@ -60,6 +60,7 @@ fun PhysicalKeySettingsScreen(
     onEnabledChange: (Boolean) -> Unit,
     onInterceptNativeEventsChange: (Boolean) -> Unit,
     onScreenOffTriggerChange: (Boolean) -> Unit = {},
+    onShowActionPopupChange: (Boolean) -> Unit = {},
     onMediaPlaybackPrioritizedChange: (Boolean) -> Unit,
     onLongPressTimeoutChange: (Long) -> Unit,
     onDoubleClickTimeoutChange: (Long) -> Unit,
@@ -97,6 +98,8 @@ fun PhysicalKeySettingsScreen(
 
     val enableTitle = stringResource(R.string.physical_key_enable_title)
     val enableSummary = stringResource(R.string.physical_key_enable_summary)
+    val actionPopupTitle = stringResource(R.string.physical_key_show_action_popup_title)
+    val actionPopupSummary = stringResource(R.string.physical_key_show_action_popup_summary)
     val statusTitle = stringResource(R.string.physical_key_status_title)
     val statusDisabled = stringResource(R.string.physical_key_status_disabled)
     val statusRunning = stringResource(R.string.physical_key_status_running)
@@ -180,6 +183,17 @@ fun PhysicalKeySettingsScreen(
                             checked = settings.enabled,
                             enabled = true,
                             onCheckedChange = onEnabledChange,
+                        )
+                    }
+                )
+                add(
+                    settingsCardScopeItem("physicalkey-show-popup") {
+                        SettingSwitchRow(
+                            title = actionPopupTitle,
+                            subtitle = actionPopupSummary,
+                            checked = settings.showActionPopup,
+                            enabled = true,
+                            onCheckedChange = onShowActionPopupChange,
                         )
                     }
                 )

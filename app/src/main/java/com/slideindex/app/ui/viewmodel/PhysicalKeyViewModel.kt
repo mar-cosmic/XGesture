@@ -85,6 +85,10 @@ class PhysicalKeyViewModel @Inject constructor(
         settingsStore.setScreenOffTriggerEnabled(enabled)
     }
 
+    fun setShowActionPopup(enabled: Boolean) {
+        settingsStore.setShowActionPopup(enabled)
+    }
+
     fun setLongPressTimeout(ms: Long) {
         settingsStore.setLongPressTimeoutMs(ms)
     }

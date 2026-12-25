@@ -309,7 +309,6 @@ class SettingsRepository @Inject constructor(
     suspend fun setEdgeLongPressMs(value: Int) = edge.setEdgeLongPressMs(value)
     suspend fun setHapticEnabled(enabled: Boolean) = edge.setHapticEnabled(enabled)
     suspend fun setHideFromRecents(enabled: Boolean) = edge.setHideFromRecents(enabled)
-    suspend fun setNavBarVisible(enabled: Boolean) = edge.setNavBarVisible(enabled)
 
     suspend fun setPrivilegeMode(mode: PrivilegeMode): Result<Unit> =
         editor.edit { prefs ->

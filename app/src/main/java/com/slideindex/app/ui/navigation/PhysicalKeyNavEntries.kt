@@ -54,6 +54,7 @@ fun NavEntryBuilder.physicalKeyNavEntries(ctx: MainNavContext, backKey: AppNavKe
             onEnabledChange = viewModel::setEnabled,
             onInterceptNativeEventsChange = viewModel::setInterceptNativeEvents,
             onScreenOffTriggerChange = viewModel::setScreenOffTriggerEnabled,
+            onShowActionPopupChange = viewModel::setShowActionPopup,
             onMediaPlaybackPrioritizedChange = viewModel::setMediaPlaybackPrioritized,
             onLongPressTimeoutChange = viewModel::setLongPressTimeout,
             onDoubleClickTimeoutChange = viewModel::setDoubleClickTimeout,

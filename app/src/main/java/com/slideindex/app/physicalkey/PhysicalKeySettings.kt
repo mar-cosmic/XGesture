@@ -59,6 +59,8 @@ data class PhysicalKeySettings(
     val mediaPlaybackPrioritized: Boolean = true,
     val interceptNativeEvents: Boolean = false,
     val screenOffTriggerEnabled: Boolean = true,
+    /** Exibe o pop-up de estado da ação (ex.: "Lanterna: ligada/desligada"). */
+    val showActionPopup: Boolean = true,
 ) {
     companion object {
         fun defaultEntries(): Map<PhysicalKeyGesture, PhysicalKeyEntry> {
@@ -170,6 +172,12 @@ class PhysicalKeySettingsStore @Inject constructor(
         _state.value = _state.value.copy(screenOffTriggerEnabled = enabled)
     }
 
+    fun setShowActionPopup(enabled: Boolean) {
+        if (_state.value.showActionPopup == enabled) return
+        prefs.edit().putBoolean(KEY_SHOW_ACTION_POPUP, enabled).apply()
+        _state.value = _state.value.copy(showActionPopup = enabled)
+    }
+
     fun updateEntry(
         gesture: PhysicalKeyGesture,
         enabled: Boolean,
@@ -265,6 +273,7 @@ class PhysicalKeySettingsStore @Inject constructor(
         val mediaPrioritized = prefs.getBoolean(KEY_MEDIA_PRIORITIZED, true)
         val interceptNative = prefs.getBoolean(KEY_INTERCEPT_NATIVE, false)
         val screenOffTrigger = prefs.getBoolean(KEY_SCREEN_OFF_TRIGGER, true)
+        val showActionPopup = prefs.getBoolean(KEY_SHOW_ACTION_POPUP, true)
         val entriesRaw = prefs.getString(KEY_ENTRIES, null)
         val entries = if (entriesRaw.isNullOrBlank()) {
             PhysicalKeySettings.defaultEntries()
@@ -280,6 +289,7 @@ class PhysicalKeySettingsStore @Inject constructor(
             mediaPlaybackPrioritized = mediaPrioritized,
             interceptNativeEvents = interceptNative,
             screenOffTriggerEnabled = screenOffTrigger,
+            showActionPopup = showActionPopup,
         )
     }
 
@@ -367,5 +377,6 @@ class PhysicalKeySettingsStore @Inject constructor(
         private const val KEY_MEDIA_PRIORITIZED = "media_prioritized"
         private const val KEY_INTERCEPT_NATIVE = "intercept_native"
         private const val KEY_SCREEN_OFF_TRIGGER = "screen_off_trigger"
+        private const val KEY_SHOW_ACTION_POPUP = "show_action_popup"
     }
 }

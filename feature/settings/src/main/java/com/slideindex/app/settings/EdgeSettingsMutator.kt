@@ -602,7 +602,7 @@ class EdgeSettingsMutator @Inject constructor(
     }
     suspend fun setHapticEnabled(enabled: Boolean) = editor.edit { it[SettingsPreferenceKeys.HAPTIC_ENABLED] = enabled }
     suspend fun setHideFromRecents(enabled: Boolean) = editor.edit { it[SettingsPreferenceKeys.HIDE_FROM_RECENTS] = enabled }
-    suspend fun setNavBarVisible(enabled: Boolean) = editor.edit { it[SettingsPreferenceKeys.NAV_BAR_VISIBLE] = enabled }
+
     suspend fun setPredictiveBackEnabled(enabled: Boolean) =
         editor.edit { it[SettingsPreferenceKeys.PREDICTIVE_BACK_ENABLED] = enabled }
 

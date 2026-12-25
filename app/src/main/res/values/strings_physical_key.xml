@@ -10,6 +10,8 @@
     <!-- Settings: Toggle and Status -->
     <string name="physical_key_enable_title">Enable Physical Key Gestures</string>
     <string name="physical_key_enable_summary">Monitor low-level physical key events and trigger custom actions</string>
+    <string name="physical_key_show_action_popup_title">Show action pop-up</string>
+    <string name="physical_key_show_action_popup_summary">Show a brief pop-up with the new state, e.g. “Flashlight: on/off”</string>
     <string name="physical_key_status_title">Status</string>
     <string name="physical_key_status_disabled">Disabled</string>
     <string name="physical_key_status_running">Observing</string>

@@ -69,7 +69,6 @@ fun MainScreen(
     onRequestOverlay: () -> Unit,
     onRequestBatteryOptimization: () -> Unit = {},
     onGestureEnabledChange: (Boolean) -> Unit,
-    onNavBarVisibleChange: (Boolean) -> Unit = {},
     onOpenBackgroundPermissions: () -> Unit,
     onOpenFloatBallSettings: () -> Unit,
     onOpenPickSettings: () -> Unit,
@@ -262,22 +261,6 @@ fun MainScreen(
                                     onGestureEnabledChange(false)
                                 }
                             },
-                            )
-                        }
-                    },
-                )
-                add(
-                    settingsCardItem("nav-bar-visible") {
-                        SettingsCardScopeContent {
-                            SettingSwitchRow(
-                                title = stringResource(R.string.settings_nav_bar_title),
-                                subtitle = stringResource(R.string.settings_nav_bar_hint),
-                                icon = { label ->
-                                    Icon(HomeLeadingIcons.dock(true), contentDescription = label)
-                                },
-                                checked = settings.navBarVisible,
-                                enabled = true,
-                                onCheckedChange = onNavBarVisibleChange,
                             )
                         }
                     },

@@ -458,9 +458,7 @@
     <string name="permission_usage_desc_excluded_apps">Recomendado para detecção precisa do app em primeiro plano. Encontre “%1$s” na lista e permita o acesso. Se o interruptor ficar cinza, atualize para a versão mais recente ou verifique se o sistema restringe esta permissão. Alguns recursos continuam funcionando com a acessibilidade ativada.</string>
     <string name="gesture_switch">Interruptor de gestos</string>
     <string name="gesture_switch_hint">Os gestos por borda só funcionam quando isto está ativado</string>
-    <string name="settings_nav_bar_title">Barra de navegação</string>
-    <string name="settings_nav_bar_hint">Mostrar ou ocultar a barra de 3 botões (requer Shizuku ou root)</string>
-    <string name="settings_nav_bar_permission">A barra de navegação requer acesso Shizuku ou root</string>
+    <string name="privilege_required_message">Requer acesso Root ou Shizuku</string>
     <string name="battery_optimization_title">Otimização de bateria</string>
     <string name="battery_optimization_desc">Permitir atividade em segundo plano sem restrições para o serviço de gestos não ser encerrado</string>
     <string name="permission_battery_optimization_grant">Ignorar</string>

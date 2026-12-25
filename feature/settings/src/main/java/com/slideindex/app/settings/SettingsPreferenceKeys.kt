@@ -143,7 +143,6 @@ internal object SettingsPreferenceKeys {
     val HAPTIC_CONFIRM_LAUNCH_ENABLED = booleanPreferencesKey("haptic_confirm_launch_enabled")
     val SELECTED_HINT_ICON_SIZE_DP = intPreferencesKey("selected_hint_icon_size_dp")
     val HIDE_FROM_RECENTS = booleanPreferencesKey("hide_from_recents")
-    val NAV_BAR_VISIBLE = booleanPreferencesKey("nav_bar_visible")
     val PRIVILEGE_MODE = stringPreferencesKey("privilege_mode")
     val PREDICTIVE_BACK_ENABLED = booleanPreferencesKey("predictive_back_enabled")
     val APP_UI_LANGUAGE_TAG = stringPreferencesKey("app_ui_language_tag")

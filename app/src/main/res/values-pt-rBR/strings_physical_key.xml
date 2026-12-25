@@ -8,6 +8,8 @@
     
     <string name="physical_key_enable_title">Ativar gestos com teclas físicas</string>
     <string name="physical_key_enable_summary">Monitora eventos de baixo nível das teclas físicas e dispara ações personalizadas</string>
+    <string name="physical_key_show_action_popup_title">Mostrar pop-up de ação</string>
+    <string name="physical_key_show_action_popup_summary">Exibe um aviso breve com o novo estado, ex.: “Lanterna: ligada/desligada”</string>
     <string name="physical_key_status_title">Status</string>
     <string name="physical_key_status_disabled">Desativado</string>
     <string name="physical_key_status_running">Observando</string>

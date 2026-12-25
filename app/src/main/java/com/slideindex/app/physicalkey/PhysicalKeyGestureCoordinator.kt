@@ -704,6 +704,7 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
             executor.execute(
                 action = action,
                 settings = settingsRepository.readSnapshot(),
+                showToggleFeedback = settingsStore.state.value.showActionPopup,
             )
         }.onFailure {
             Log.w(TAG, "perform physical key action failed: ${it.message}")

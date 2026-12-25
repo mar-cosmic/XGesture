@@ -459,9 +459,7 @@
     <string name="permission_usage_desc_excluded_apps">Recommended for accurate foreground detection. Find \"%1$s\" in the list and allow access. If the switch stays greyed out, update to the latest version or check whether the system restricts this permission. Some features still work with accessibility enabled.</string>
     <string name="gesture_switch">Gesture switch</string>
     <string name="gesture_switch_hint">Edge gestures run only when this is on</string>
-    <string name="settings_nav_bar_title">Navigation bar</string>
-    <string name="settings_nav_bar_hint">Show or hide the 3-button navigation bar (requires Shizuku or root)</string>
-    <string name="settings_nav_bar_permission">Navigation bar requires Shizuku or root access</string>
+    <string name="privilege_required_message">Root or Shizuku access required</string>
     <string name="battery_optimization_title">Battery optimization</string>
     <string name="battery_optimization_desc">Allow unrestricted background activity so the gesture service is not killed</string>
     <string name="permission_battery_optimization_grant">Ignore</string>

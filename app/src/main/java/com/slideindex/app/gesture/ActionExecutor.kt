@@ -196,7 +196,9 @@ class ActionExecutor(
         gestureTouchDownRawX: Float? = null,
         gestureTouchDownRawY: Float? = null,
         // 触发方（悬浮球手势）已经震过：启动器浮层开场不再叠第二下。
-        triggerHapticked: Boolean = false
+        triggerHapticked: Boolean = false,
+        /** Quando false, não mostra o pop-up de estado (ex.: teclas físicas com pop-up desligado). */
+        showToggleFeedback: Boolean = true,
     ): Boolean {
         val resolvedSide = panelSide ?: side
         val touchDownAnchor = FloatBallOverlayAnchorPolicy.anchorsAtTouchDown(
@@ -1083,7 +1085,7 @@ class ActionExecutor(
                 SlideIndexAccessibilityService.performSmartScreenshot()
             }
         }
-        if (executed) ToggleStateFeedback.afterExecute(context, action)
+        if (executed && showToggleFeedback) ToggleStateFeedback.afterExecute(context, action)
         return executed
     }
 

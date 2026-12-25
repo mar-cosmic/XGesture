@@ -87,7 +87,6 @@ data class AppSettings(
     val hapticSlotSelectionEnabled: Boolean = true,
     val hapticConfirmLaunchEnabled: Boolean = true,
     val hideFromRecents: Boolean = false,
-    val navBarVisible: Boolean = true,
     val privilegeMode: PrivilegeMode = PrivilegeMode.SHIZUKU,
     /** Android 14+ 侧滑返回跟手动画（需系统预测性返回可用）。 */
     val predictiveBackEnabled: Boolean = false,
