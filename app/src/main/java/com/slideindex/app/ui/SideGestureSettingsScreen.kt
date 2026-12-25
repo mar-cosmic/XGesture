@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import com.slideindex.app.ui.miuix.MiuixAdaptiveDialog
 import com.slideindex.app.R
 import com.slideindex.app.gesture.GestureAction
+import com.slideindex.app.gesture.ActionInvocation
+import com.slideindex.app.gesture.ActionInvokeResult
 import com.slideindex.app.gesture.GestureSlotClipboardCodec
 import com.slideindex.app.gesture.SideGestureDefaults
 import com.slideindex.app.gesture.GestureTriggerMode
@@ -59,9 +61,11 @@ import com.slideindex.app.settings.triggerGroupCount
 import com.slideindex.app.settings.triggerGroupIndexOf
 import com.slideindex.app.settings.triggerHandle
 import com.slideindex.app.ui.miuix.CardItem
+import com.slideindex.app.ui.miuix.CardSegment
 import com.slideindex.app.ui.miuix.MiuixHintText
 import com.slideindex.app.ui.miuix.MiuixInsetCardComponentMargin
 import com.slideindex.app.ui.miuix.MiuixSliderRow
+import com.slideindex.app.ui.miuix.MiuixBottomSheet
 import com.slideindex.app.ui.miuix.MiuixGroupedTabSettingsCard
 import com.slideindex.app.ui.miuix.MiuixDialogActionButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
@@ -72,6 +76,7 @@ import com.slideindex.app.ui.settings.components.MiuixNavigationRow
 import com.slideindex.app.ui.settings.components.SettingNavigationRow
 import com.slideindex.app.ui.settings.components.SettingSwitchRow
 import com.slideindex.app.ui.settings.components.SettingsCardScope
+import com.slideindex.app.ui.settings.components.SettingsCardScopeContent
 import com.slideindex.app.ui.settings.components.SettingsLazyScreenScaffold
 import com.slideindex.app.ui.settings.components.settingsCardScopeItem
 import com.slideindex.app.ui.settings.components.settingsLazySmallTitle
@@ -494,143 +499,155 @@ fun SideGestureSettingsScreen(
         },
     )
 
-    val slotMenuAction = slotMenuTrigger?.let { settings.slotAction(slotSide, it, handleId) } ?: GestureAction.None
-    val slotMenuDefaultAction = slotMenuTrigger?.let { trigger ->
-        SideGestureDefaults.rulesFor(side).firstOrNull { it.trigger == trigger }?.action
-    } ?: GestureAction.None
-    SlotClipboardDialog(
-        show = slotMenuTrigger != null,
-        title = slotMenuTrigger?.let { triggerLabel(side, it) }.orEmpty(),
-        actionSummary = stringResource(R.string.side_gestures_slot_current_action, gestureActionLabel(slotMenuAction)),
-        clipboardAvailable = slotClipboardAvailable,
-        canClear = slotMenuAction !is GestureAction.None,
-        canRestoreDefault = slotMenuDefaultAction !is GestureAction.None &&
-            slotMenuAction != slotMenuDefaultAction,
-        onClear = {
-            val trigger = slotMenuTrigger
-            if (trigger != null) {
-                onApplySlotConfig(
-                    trigger,
-                    GestureAction.None,
-                    settings.defaultTriggerModeFor(slotSide),
-                )
-                Toast.makeText(context, R.string.side_gestures_slot_cleared, Toast.LENGTH_SHORT).show()
-            }
-            slotMenuTrigger = null
-        },
-        onRestoreDefault = {
-            val trigger = slotMenuTrigger
-            if (trigger != null && slotMenuDefaultAction !is GestureAction.None) {
-                onApplySlotConfig(
-                    trigger,
-                    slotMenuDefaultAction,
-                    settings.defaultTriggerModeFor(slotSide),
-                )
-                Toast.makeText(context, R.string.side_gestures_slot_restored, Toast.LENGTH_SHORT).show()
-            }
-            slotMenuTrigger = null
-        },
-        onCopy = {
-            val trigger = slotMenuTrigger
-            if (trigger != null) {
-                val action = settings.slotAction(slotSide, trigger, handleId)
-                val mode = settings.slotTriggerMode(slotSide, trigger, handleId)
-                writeClipboardText(context, GestureSlotClipboardCodec.encode(action, mode))
-                Toast.makeText(
-                    context,
-                    R.string.side_gestures_slot_copy_done,
-                    Toast.LENGTH_SHORT,
-                ).show()
-            }
-            slotMenuTrigger = null
-        },
-        onPaste = {
-            val trigger = slotMenuTrigger
-            val snapshot = GestureSlotClipboardCodec.decode(readClipboardText(context))
-            if (trigger != null && snapshot != null) {
-                onApplySlotConfig(
-                    trigger,
-                    snapshot.action,
-                    GestureSlotClipboardCodec.resolvePasteMode(snapshot, trigger),
-                )
-                Toast.makeText(
-                    context,
-                    R.string.side_gestures_slot_paste_done,
-                    Toast.LENGTH_SHORT,
-                ).show()
-            } else if (trigger != null) {
-                Toast.makeText(
-                    context,
-                    R.string.side_gestures_slot_paste_empty,
-                    Toast.LENGTH_SHORT,
-                ).show()
-            }
-            slotMenuTrigger = null
-        },
-        onDismiss = { slotMenuTrigger = null },
-    )
-}
-
-/**
- * 长按手势行弹出的「复制 / 粘贴」菜单。
- *
- * 复制的只有**操作类型 + 触发模式**（看见的那一行副标题就是这两样），
- * 所以粘贴可以跨触钮、跨左右侧、跨「按应用分档」，因为它只是一段文本。
- */
-@Composable
-private fun SlotClipboardDialog(
-    show: Boolean,
-    title: String,
-    actionSummary: String,
-    clipboardAvailable: Boolean,
-    canClear: Boolean,
-    canRestoreDefault: Boolean,
-    onClear: () -> Unit,
-    onRestoreDefault: () -> Unit,
-    onCopy: () -> Unit,
-    onPaste: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    MiuixAdaptiveDialog(
-        show = show,
-        title = title,
-        onDismissRequest = onDismiss,
-        summary = actionSummary,
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+    val ctxTrigger = slotMenuTrigger
+    if (ctxTrigger != null) {
+        val slotMenuAction = settings.slotAction(slotSide, ctxTrigger, handleId)
+        val slotMenuDefaultAction = SideGestureDefaults.rulesFor(slotSide)
+            .firstOrNull { it.trigger == ctxTrigger }?.action ?: GestureAction.None
+        val ctxHasAction = slotMenuAction !is GestureAction.None
+        val canRestoreDefault = slotMenuDefaultAction !is GestureAction.None &&
+            slotMenuAction != slotMenuDefaultAction
+        MiuixBottomSheet(
+            show = true,
+            title = stringResource(
+                R.string.side_gestures_slot_context_title,
+                triggerLabel(side, ctxTrigger),
+            ),
+            onDismissRequest = { slotMenuTrigger = null },
         ) {
-            MiuixDialogActionButton(
-                text = stringResource(R.string.side_gestures_slot_copy),
-                onClick = onCopy,
-                modifier = Modifier.fillMaxWidth(),
-                role = GlassDialogButtonRole.Primary,
-            )
-            // 剪贴板里不是手势设置时直接置灰，避免点了没反应。
-            MiuixDialogActionButton(
-                text = stringResource(R.string.side_gestures_slot_paste),
-                onClick = onPaste,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = clipboardAvailable,
-            )
-            MiuixDialogActionButton(
-                text = stringResource(R.string.side_gestures_slot_clear),
-                onClick = onClear,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = canClear,
-            )
-            MiuixDialogActionButton(
-                text = stringResource(R.string.side_gestures_slot_restore_default),
-                onClick = onRestoreDefault,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = canRestoreDefault,
-            )
-            MiuixDialogActionButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Column(modifier = Modifier.padding(bottom = 16.dp)) {
+                CardSegment(isFirst = true, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.side_gestures_slot_clear),
+                            summary = stringResource(R.string.side_gestures_slot_clear_desc),
+                            enabled = ctxHasAction,
+                            onClick = {
+                                slotMenuTrigger = null
+                                onApplySlotConfig(
+                                    ctxTrigger,
+                                    GestureAction.None,
+                                    settings.defaultTriggerModeFor(slotSide),
+                                )
+                                Toast.makeText(
+                                    context,
+                                    R.string.side_gestures_slot_cleared,
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.side_gestures_slot_copy),
+                            summary = stringResource(R.string.side_gestures_slot_copy_desc),
+                            enabled = ctxHasAction,
+                            onClick = {
+                                slotMenuTrigger = null
+                                val action = settings.slotAction(slotSide, ctxTrigger, handleId)
+                                val mode = settings.slotTriggerMode(slotSide, ctxTrigger, handleId)
+                                writeClipboardText(
+                                    context,
+                                    GestureSlotClipboardCodec.encode(action, mode),
+                                )
+                                Toast.makeText(
+                                    context,
+                                    R.string.side_gestures_slot_copy_done,
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.side_gestures_slot_paste),
+                            summary = stringResource(R.string.side_gestures_slot_paste_desc),
+                            enabled = slotClipboardAvailable,
+                            onClick = {
+                                slotMenuTrigger = null
+                                val snapshot = GestureSlotClipboardCodec.decode(
+                                    readClipboardText(context),
+                                )
+                                if (snapshot != null) {
+                                    onApplySlotConfig(
+                                        ctxTrigger,
+                                        snapshot.action,
+                                        GestureSlotClipboardCodec.resolvePasteMode(
+                                            snapshot,
+                                            ctxTrigger,
+                                        ),
+                                    )
+                                    Toast.makeText(
+                                        context,
+                                        R.string.side_gestures_slot_paste_done,
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                } else {
+                                    Toast.makeText(
+                                        context,
+                                        R.string.side_gestures_slot_paste_empty,
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = false, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.side_gestures_slot_test),
+                            summary = stringResource(R.string.side_gestures_slot_test_desc),
+                            enabled = ctxHasAction,
+                            onClick = {
+                                slotMenuTrigger = null
+                                val result = ActionInvocation.invoke(
+                                    context,
+                                    slotMenuAction,
+                                    settings,
+                                )
+                                val msg = when (result) {
+                                    ActionInvokeResult.EXECUTED ->
+                                        R.string.side_gestures_slot_test_done
+                                    ActionInvokeResult.FAILED ->
+                                        R.string.side_gestures_slot_test_failed
+                                    ActionInvokeResult.UNAVAILABLE ->
+                                        R.string.side_gestures_slot_test_unavailable
+                                }
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            },
+                        )
+                    }
+                }
+                CardSegment(isFirst = false, isLast = true, outerHorizontalPadding = 0.dp) {
+                    SettingsCardScopeContent {
+                        MiuixNavigationRow(
+                            title = stringResource(R.string.side_gestures_slot_restore_default),
+                            summary = stringResource(R.string.side_gestures_slot_restore_desc),
+                            enabled = canRestoreDefault,
+                            onClick = {
+                                slotMenuTrigger = null
+                                if (slotMenuDefaultAction !is GestureAction.None) {
+                                    onApplySlotConfig(
+                                        ctxTrigger,
+                                        slotMenuDefaultAction,
+                                        settings.defaultTriggerModeFor(slotSide),
+                                    )
+                                    Toast.makeText(
+                                        context,
+                                        R.string.side_gestures_slot_restored,
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            },
+                        )
+                    }
+                }
+            }
         }
     }
 }

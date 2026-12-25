@@ -32,14 +32,15 @@ class OnboardingPracticeBindingTest {
     }
 
     @Test
-    fun untouchedDefaultsRebindTheLongDiagonalAndMoveItsActionToTheShortOne() {
+    fun untouchedDefaultsBindTheLongDiagonalWithoutDisplacingAnything() {
         val plan = planWith()
 
         assertEquals(FloatingPointerBindOutcome.BIND_NEW, plan.outcome)
         assertEquals(GestureTriggerType.LONG_SWIPE_DOWN_RIGHT, plan.trigger)
         // 出厂这根是任务切换器，覆盖它必须把它搬到空着的短斜下滑
-        assertEquals(GestureAction.TaskSwitcher, plan.replacesAction)
-        assertEquals(GestureTriggerType.SHORT_SWIPE_DOWN_RIGHT, plan.relocateTo)
+        // Long/compound slots start empty, so there is no action to relocate.
+        assertNull(plan.replacesAction)
+        assertNull(plan.relocateTo)
     }
 
     @Test
@@ -58,8 +59,8 @@ class OnboardingPracticeBindingTest {
 
         assertEquals(FloatingPointerBindOutcome.BIND_NEW, plan.outcome)
         assertEquals(GestureTriggerType.LONG_SWIPE_IN, plan.trigger)
-        assertEquals(GestureAction.Back, plan.replacesAction)
-        assertEquals(GestureTriggerType.SHORT_SWIPE_DOWN_RIGHT, plan.relocateTo)
+        assertNull(plan.replacesAction)
+        assertNull(plan.relocateTo)
     }
 
     @Test
@@ -84,7 +85,7 @@ class OnboardingPracticeBindingTest {
         )
 
         assertEquals(FloatingPointerBindOutcome.BIND_NEW, plan.outcome)
-        assertEquals(GestureAction.TaskSwitcher, plan.replacesAction)
+        assertNull(plan.replacesAction)
         assertNull(plan.relocateTo)
     }
 }

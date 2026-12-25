@@ -2738,6 +2738,16 @@
     <string name="side_gestures_slot_cleared">Ação limpa</string>
     <string name="side_gestures_slot_restored">Padrão restaurado</string>
     <string name="side_gestures_slot_current_action">Ação atual: %1$s</string>
+    <string name="side_gestures_slot_context_title">Ações de · %1$s</string>
+    <string name="side_gestures_slot_clear_desc">Limpar a ação deste gesto</string>
+    <string name="side_gestures_slot_copy_desc">Copiar a ação deste gesto para colar em outro</string>
+    <string name="side_gestures_slot_paste_desc">Aplicar a ação copiada neste gesto</string>
+    <string name="side_gestures_slot_test">Testar ação</string>
+    <string name="side_gestures_slot_test_desc">Disparar agora a ação deste gesto</string>
+    <string name="side_gestures_slot_test_done">Executado</string>
+    <string name="side_gestures_slot_test_failed">Falha ao executar</string>
+    <string name="side_gestures_slot_test_unavailable">Serviço indisponível para executar esta ação</string>
+    <string name="side_gestures_slot_restore_desc">Restaurar só a ação padrão deste gesto</string>
     <string name="side_gestures_slot_paste">Colar neste gesto</string>
     <string name="side_gestures_slot_copy_done">Copiado para a área de transferência</string>
     <string name="side_gestures_slot_paste_done">Colado</string>

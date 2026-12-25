@@ -3,43 +3,21 @@ package com.slideindex.app.gesture
 import com.slideindex.app.overlay.PanelSide
 
 object SideGestureDefaults {
+    /**
+     * Defaults: everything starts as [GestureAction.None] (no action), except the short
+     * left/right arrows (← / →), which default to [GestureAction.Back].
+     *
+     * - Left/right handles: the short inward swipe is the ← / → arrow.
+     * - Bottom/top handles: short swipe left/right are the ← / → arrows.
+     * - Long-distance and compound slots never have a default action.
+     */
     fun rulesFor(side: PanelSide): List<GestureRule> = when (side) {
-        PanelSide.BOTTOM -> listOf(
-            slotRule(side, GestureTriggerType.SHORT_SWIPE_IN, GestureAction.Home),
-            slotRule(side, GestureTriggerType.LONG_SWIPE_IN, GestureAction.Recents),
-            slotRule(side, GestureTriggerType.SHORT_SINGLE_TAP, GestureAction.ClickPassthrough),
+        PanelSide.BOTTOM, PanelSide.TOP -> listOf(
+            slotRule(side, GestureTriggerType.SHORT_SWIPE_UP, GestureAction.Back),
+            slotRule(side, GestureTriggerType.SHORT_SWIPE_DOWN, GestureAction.Back),
         )
-        PanelSide.TOP -> listOf(
-            slotRule(side, GestureTriggerType.SHORT_SINGLE_TAP, GestureAction.ClickPassthrough),
-        )
-        else -> listOf(
-            slotRule(side, GestureTriggerType.SHORT_SINGLE_TAP, GestureAction.ClickPassthrough),
+        PanelSide.LEFT, PanelSide.RIGHT -> listOf(
             slotRule(side, GestureTriggerType.SHORT_SWIPE_IN, GestureAction.Back),
-            slotRule(side, GestureTriggerType.LONG_SWIPE_IN, GestureAction.Back),
-            slotRule(
-                side,
-                GestureTriggerType.SHORT_SWIPE_UP,
-                GestureAction.QuickMenu,
-                triggerMode = GestureTriggerMode.ON_RELEASE,
-            ),
-            slotRule(
-                side,
-                GestureTriggerType.SHORT_SWIPE_DOWN,
-                GestureAction.OpenIndex,
-                triggerMode = GestureTriggerMode.CONTINUOUS,
-            ),
-            slotRule(
-                side,
-                GestureTriggerType.LONG_SWIPE_UP,
-                GestureAction.OpenIndex,
-                triggerMode = GestureTriggerMode.CONTINUOUS,
-            ),
-            slotRule(
-                side,
-                GestureTriggerType.LONG_SWIPE_DOWN,
-                GestureAction.QuickLauncher(),
-            ),
-            slotRule(side, GestureTriggerType.LONG_SWIPE_DOWN_RIGHT, GestureAction.TaskSwitcher),
         )
     }
 
