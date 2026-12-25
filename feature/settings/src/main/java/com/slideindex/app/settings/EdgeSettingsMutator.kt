@@ -82,7 +82,7 @@ class EdgeSettingsMutator @Inject constructor(
             trigger = trigger,
             action = action,
             priority = 0,
-            enabled = action.isEffective(),
+            enabled = action !is GestureAction.None,
             triggerMode = mode,
             handleId = TriggerHandle.DEFAULT_ID,
         )
