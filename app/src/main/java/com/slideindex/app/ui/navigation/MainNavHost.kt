@@ -466,6 +466,21 @@ fun MainNavHost(
             onNavRouteConsumed()
             return@SideEffect
         }
+        if (initialNavRoute == MainActivity.NAV_ROUTE_OCR_MODELS) {
+            val homeTab = MainBottomNavDestination.Home.name
+            if (savedBottomNavTab != homeTab) {
+                savedBottomNavTab = homeTab
+            }
+            val target = AppNavKey.OcrModels
+            if (homeBackStack.lastOrNull() != target) {
+                homeBackStack.clear()
+                homeBackStack.add(AppNavKey.HomeMain)
+                homeBackStack.add(AppNavKey.FloatBallPick)
+                homeBackStack.add(target)
+            }
+            onNavRouteConsumed()
+            return@SideEffect
+        }
         when (initialNavRoute) {
             MainActivity.NAV_ROUTE_EXTENSION_FREEZER -> {
                 val extensionTab = MainBottomNavDestination.Extension.name
