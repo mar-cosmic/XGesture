@@ -192,13 +192,15 @@ class ActionExecutor(
         anchorRawY: Float? = null,
         continueTouch: Boolean = false,
         panelSide: PanelSide? = null,
-        // 悬浮球手势的「手指按下位置」；只有悬浮球手势派发会传，其它入口为 null。
+        // 悬浮球和边缘手势的按下点。
         gestureTouchDownRawX: Float? = null,
         gestureTouchDownRawY: Float? = null,
         // 触发方（悬浮球手势）已经震过：启动器浮层开场不再叠第二下。
         triggerHapticked: Boolean = false,
         /** Quando false, não mostra o pop-up de estado (ex.: teclas físicas com pop-up desligado). */
         showToggleFeedback: Boolean = true,
+        triggerCenterRawX: Float? = null,
+        triggerCenterRawY: Float? = null,
     ): Boolean {
         val resolvedSide = panelSide ?: side
         val touchDownAnchor = FloatBallOverlayAnchorPolicy.anchorsAtTouchDown(
@@ -244,6 +246,8 @@ class ActionExecutor(
                 panelSide = panelSide,
                 gestureTouchDownRawX = gestureTouchDownRawX,
                 gestureTouchDownRawY = gestureTouchDownRawY,
+                triggerCenterRawX = triggerCenterRawX,
+                triggerCenterRawY = triggerCenterRawY,
             )
             is GestureAction.Composite -> executeComposite(
                 action = action,
@@ -255,6 +259,8 @@ class ActionExecutor(
                 panelSide = panelSide,
                 gestureTouchDownRawX = gestureTouchDownRawX,
                 gestureTouchDownRawY = gestureTouchDownRawY,
+                triggerCenterRawX = triggerCenterRawX,
+                triggerCenterRawY = triggerCenterRawY,
             )
             GestureAction.OpenIndex,
             GestureAction.TaskSwitcher,
@@ -448,10 +454,10 @@ class ActionExecutor(
                         shape = action.shape,
                         manualSectorMask = action.manualSectorMask,
                         anchorMode = action.anchorMode,
-                        // 「按下的位置」锚点：悬浮球手势派发时已带上按下点，这里透传给轮盘；
-                        // 其它入口没有按下点，窗口会退回触发点。
                         touchDownRawX = gestureTouchDownRawX,
                         touchDownRawY = gestureTouchDownRawY,
+                        triggerCenterRawX = triggerCenterRawX,
+                        triggerCenterRawY = triggerCenterRawY,
                     )
                 }
             }
@@ -1179,6 +1185,8 @@ class ActionExecutor(
         panelSide: PanelSide?,
         gestureTouchDownRawX: Float?,
         gestureTouchDownRawY: Float?,
+        triggerCenterRawX: Float?,
+        triggerCenterRawY: Float?,
     ): Boolean {
         val preset = com.slideindex.app.ui.composite.CompositeActionPresetStore
             .load(context)
@@ -1197,6 +1205,8 @@ class ActionExecutor(
             panelSide = panelSide,
             gestureTouchDownRawX = gestureTouchDownRawX,
             gestureTouchDownRawY = gestureTouchDownRawY,
+            triggerCenterRawX = triggerCenterRawX,
+            triggerCenterRawY = triggerCenterRawY,
         )
     }
 
@@ -1210,6 +1220,8 @@ class ActionExecutor(
         panelSide: PanelSide?,
         gestureTouchDownRawX: Float?,
         gestureTouchDownRawY: Float?,
+        triggerCenterRawX: Float?,
+        triggerCenterRawY: Float?,
     ): Boolean {
         val children = action.actions.filter {
             it.type != GestureActionType.NONE && it !is GestureAction.Composite
@@ -1227,6 +1239,7 @@ class ActionExecutor(
             }
             if (hasScheduledAction) atMs += 180L
             val run = Runnable {
+                // 组合动作沿用触发它的那次手势几何，子动作里的快捷轮盘才能拿到触钮中心。
                 execute(
                     action = child,
                     settings = settings,
@@ -1237,6 +1250,8 @@ class ActionExecutor(
                     panelSide = panelSide,
                     gestureTouchDownRawX = gestureTouchDownRawX,
                     gestureTouchDownRawY = gestureTouchDownRawY,
+                    triggerCenterRawX = triggerCenterRawX,
+                    triggerCenterRawY = triggerCenterRawY,
                 )
             }
             if (atMs <= 0L) run.run() else handler.postDelayed(run, atMs)
