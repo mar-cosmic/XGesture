@@ -208,9 +208,7 @@ fun NavEntryBuilder.homeNavEntries(ctx: MainNavContext) {
                     ).show()
                 } else {
                     viewModel.setNavBarVisible(visible)
-                    Thread {
-                        com.slideindex.app.util.NavBarVisibilityController.apply(visible)
-                    }.start()
+                    com.slideindex.app.util.NavBarVisibilityController.apply(visible)
                 }
             },
             onOpenBackgroundPermissions = { ctx.navigate(AppNavKey.HomeBackgroundPermissions) },
