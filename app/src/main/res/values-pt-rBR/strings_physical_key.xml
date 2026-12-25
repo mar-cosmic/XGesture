@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources><string name="physical_key_title">Assistente de teclas físicas</string>
-    <string name="physical_key_home_summary">Pressionar e segurar, toque duplo e combinações das teclas de liga/desliga e volume (Root / Shizuku, funciona com a tela desligada)</string>
+    <string name="physical_key_home_summary">Toque longo, toque duplo e combinações nas teclas Ligar/desligar e Volume (Root / Shizuku, funciona com a tela apagada)</string>
 
     
-    <string name="physical_key_tip">Lê diretamente os eventos de entrada subjacentes do Linux por canais privilegiados (Shizuku / Root).\nSuporta totalmente pressionar e segurar, toque duplo e combinações das teclas de liga/desliga e volume mesmo com a tela desligada.\nCliques simples normais são passados diretamente ao sistema sem atraso, preservando as funções nativas de liga/desliga e volume.</string>
+    <string name="physical_key_tip">Lê diretamente os eventos de entrada do Linux por canais privilegiados (Shizuku / Root).\nSuporta totalmente toque longo, toque duplo e combinações das teclas Ligar/desligar e Volume, mesmo com a tela apagada.\nCliques simples são repassados direto ao sistema, sem atraso, preservando as funções nativas das teclas.</string>
 
     
     <string name="physical_key_enable_title">Ativar gestos com teclas físicas</string>
@@ -13,18 +13,18 @@
     <string name="physical_key_status_running">Observando</string>
     <string name="physical_key_status_stopped">Parado</string>
     <string name="physical_key_status_channel_fallback">Canal privilegiado</string>
-    <string name="physical_key_status_channel_detail">Canal: %1$s · driver de baixo nível ouvindo</string>
-    <string name="physical_key_status_not_running">Não está em execução (%1$s). Toque para tentar novamente ou ver o diagnóstico.</string>
+    <string name="physical_key_status_channel_detail">Canal: %1$s · driver de baixo nível recebendo eventos</string>
+    <string name="physical_key_status_not_running">Não está em execução (%1$s). Toque para tentar de novo ou ver o diagnóstico.</string>
 
     
     <string name="physical_key_section_power">Tecla liga/desliga</string>
     <string name="physical_key_section_volume">Teclas de volume</string>
     <string name="physical_key_section_advanced">Avançado e sensibilidade</string>
     <string name="physical_key_section_screen_off_actions">Ações com a tela desligada</string>
-    <string name="physical_key_follow_screen_on">Seguir a ação da tela ativa</string>
+    <string name="physical_key_follow_screen_on">Usar a ação da tela ativa</string>
     <string name="physical_key_gesture_detail_title">Opções da tecla física · %1$s</string>
     <string name="physical_key_screen_on_action">Tela ativa (desbloqueada)</string>
-    <string name="physical_key_locked_action">Telefone bloqueado (tela ligada)</string>
+    <string name="physical_key_locked_action">Aparelho bloqueado (tela ligada)</string>
     <string name="physical_key_screen_off_action">Tela apagada</string>
     <string name="physical_key_action_unset">Não definido</string>
     <string name="physical_key_tab_title">Estado da tela</string>
@@ -35,15 +35,15 @@
     <string name="physical_key_tab_disabled_badge">Desativado</string>
     <string name="physical_key_context_title">Ações de · %1$s</string>
     <string name="physical_key_menu_clear">Limpar ações</string>
-    <string name="physical_key_menu_clear_desc">Zerar os três estados deste gesto</string>
+    <string name="physical_key_menu_clear_desc">Limpar as ações dos três estados deste gesto</string>
     <string name="physical_key_menu_copy">Copiar ações</string>
     <string name="physical_key_menu_copy_desc">Copiar as ações deste gesto para colar em outro</string>
     <string name="physical_key_menu_paste">Colar ações</string>
     <string name="physical_key_menu_paste_desc">Aplicar as ações copiadas neste gesto</string>
     <string name="physical_key_menu_test">Testar ação principal</string>
-    <string name="physical_key_menu_test_desc">Disparar agora a ação da tela ativa</string>
-    <string name="physical_key_menu_copy_active">Copiar ação ativa para bloqueado/apagado</string>
-    <string name="physical_key_menu_copy_active_desc">Usar a mesma ação da tela ativa quando bloqueado e com tela apagada</string>
+    <string name="physical_key_menu_test_desc">Disparar agora a ação do estado selecionado</string>
+    <string name="physical_key_menu_copy_active">Copiar ação da tela ativa para bloqueada/apagada</string>
+    <string name="physical_key_menu_copy_active_desc">Usar a mesma ação da tela ativa quando bloqueado e com a tela apagada</string>
     <string name="physical_key_menu_restore">Restaurar padrão</string>
     <string name="physical_key_menu_restore_desc">Restaurar só a ação padrão deste gesto</string>
     <string name="physical_key_menu_disable">Desativar gesto</string>
@@ -53,29 +53,29 @@
     <string name="physical_key_menu_copied">Ações copiadas</string>
     <string name="physical_key_menu_pasted">Ações coladas</string>
     <string name="physical_key_menu_nothing_copied">Nada copiado ainda</string>
-    <string name="physical_key_screen_off_expand">Expandir ações com a tela desligada</string>
-    <string name="physical_key_screen_off_collapse">Recolher ações com a tela desligada</string>
+    <string name="physical_key_screen_off_expand">Expandir ações com a tela apagada</string>
+    <string name="physical_key_screen_off_collapse">Recolher ações com a tela apagada</string>
     <string name="physical_key_screen_off_configured">%1$d configuradas</string>
 
     <string name="physical_key_gesture_power_single">Ligar/desligar: toque simples</string>
-    <string name="physical_key_gesture_power_long">Ligar/desligar: pressionar e segurar</string>
+    <string name="physical_key_gesture_power_long">Ligar/desligar: toque longo</string>
     <string name="physical_key_gesture_power_double">Ligar/desligar: toque duplo</string>
     <string name="physical_key_gesture_vol_up_single">Volume +: toque simples</string>
-    <string name="physical_key_gesture_vol_up_long">Volume +: pressionar e segurar</string>
+    <string name="physical_key_gesture_vol_up_long">Volume +: toque longo</string>
     <string name="physical_key_gesture_vol_up_double">Volume +: toque duplo</string>
     <string name="physical_key_gesture_vol_down_single">Volume −: toque simples</string>
-    <string name="physical_key_gesture_vol_down_long">Volume −: pressionar e segurar</string>
+    <string name="physical_key_gesture_vol_down_long">Volume −: toque longo</string>
     <string name="physical_key_gesture_vol_down_double">Volume −: toque duplo</string>
-    <string name="physical_key_gesture_vol_both_press">Volume + e − combinados</string>
+    <string name="physical_key_gesture_vol_both_press">Volume + e −: combinação</string>
 
     
     <string name="physical_key_intercept_native_title">Interceptar eventos nativos de teclas</string>
-    <string name="physical_key_intercept_native_summary">Impede a resposta nativa do sistema (ex.: ocultar o painel de volume, suprimir o diálogo de liga/desliga) ao disparar gestos</string>
-    <string name="physical_key_screen_off_trigger_title">Permitir acionamento com a tela desligada</string>
-    <string name="physical_key_screen_off_trigger_summary">Responde a gestos com teclas físicas (ex.: pular música às cegas, alternar lanterna) mesmo com a tela desligada</string>
-    <string name="physical_key_media_priority_title">Trocar faixa de mídia ao segurar o volume</string>
-    <string name="physical_key_media_priority_summary">Quando há música ativa, segurar volume +/− pula/avança para a anterior (substitui a ação personalizada)</string>
-    <string name="physical_key_long_press_duration_title">Tempo de pressionar e segurar</string>
+    <string name="physical_key_intercept_native_summary">Impede que o sistema execute a ação nativa (ex.: ocultar o painel de volume, suprimir o diálogo de ligar/desligar) quando o gesto é disparado</string>
+    <string name="physical_key_screen_off_trigger_title">Permitir gestos com a tela apagada</string>
+    <string name="physical_key_screen_off_trigger_summary">Responde a gestos das teclas físicas (ex.: trocar de faixa sem olhar, alternar a lanterna) mesmo com a tela apagada</string>
+    <string name="physical_key_media_priority_title">Trocar faixa ao fazer toque longo no volume</string>
+    <string name="physical_key_media_priority_summary">Com música tocando, toque longo em Volume +/− passa para a próxima faixa/anterior (substitui a ação personalizada)</string>
+    <string name="physical_key_long_press_duration_title">Tempo do toque longo</string>
     <string name="physical_key_double_tap_duration_title">Intervalo do toque duplo</string>
     <string name="physical_key_diagnostics_title">Diagnóstico de dispositivo e privilégios</string>
     <string name="physical_key_diagnostics_dialog_title">Diagnóstico de teclas físicas</string>
@@ -85,5 +85,5 @@
     <string name="physical_key_close">Fechar</string>
     <string name="physical_key_refresh">Atualizar</string>
 
-    <string name="physical_key_hint">Dica: os serviços privilegiados se reconectam automaticamente e retomam a observação.\nCliques simples regulares passam imediatamente ao sistema.\nPara suprimir gestos com teclas físicas em apps específicos (ex.: câmera, jogos), configure escopos por app em Apps excluídos.</string>
+    <string name="physical_key_hint">Dica: os serviços privilegiados se reconectam automaticamente e retomam a observação.\nCliques simples são repassados imediatamente ao sistema.\nPara desativar gestos das teclas físicas em apps específicos (ex.: câmera, jogos), configure escopos por app em Apps excluídos.</string>
 </resources>

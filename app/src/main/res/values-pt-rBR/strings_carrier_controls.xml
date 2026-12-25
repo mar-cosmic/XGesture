@@ -115,8 +115,8 @@
     <string name="carrier_tab_profile">Perfil</string>
     <string name="carrier_this_month_amount">Este mês — %1$s</string>
     <string name="carrier_this_month_empty">Este mês --</string>
-    <string name="carrier_total_gb_full">Total %1$sGB</string>
-    <string name="carrier_total_gb_g">Total %1$sG</string>
+    <string name="carrier_total_gb_full">Total %1$s GB</string>
+    <string name="carrier_total_gb_g">Total %1$s G</string>
     <string name="carrier_total_messages">Total de %1$d mensagens</string>
     <string name="carrier_total_minutes">Total de %1$d min</string>
     <string name="carrier_type_mobile">China Mobile</string>
