@@ -50,18 +50,18 @@
     <string name="file_browser_error_privilege_root_hint">O Root não foi concedido. Autorize o Root nas configurações do app e tente novamente.</string>
     <string name="file_browser_error_not_found">Pasta não encontrada</string>
     <string name="file_browser_error_not_dir">Não é uma pasta</string>
-    <string name="file_browser_error_timeout">A leitura expirou</string>
+    <string name="file_browser_error_timeout">Tempo esgotado ao ler</string>
     <string name="file_browser_error_unknown">Falha ao ler esta pasta</string>
 
     <string name="file_browser_kind_folder">Pasta</string>
-    <string name="file_browser_kind_link">Atalho</string>
+    <string name="file_browser_kind_link">Link simbólico</string>
     <string name="file_browser_kind_file">Arquivo</string>
 
     <string name="file_browser_details_title">Detalhes</string>
     <string name="file_browser_detail_name">Nome</string>
     <string name="file_browser_detail_path">Caminho</string>
     <string name="file_browser_detail_size">Tamanho</string>
-    <string name="file_browser_detail_modified">Modificado</string>
+    <string name="file_browser_detail_modified">Modificado em</string>
     <string name="file_browser_detail_permissions">Permissões</string>
     <string name="file_browser_detail_type">Tipo</string>
     <string name="file_browser_copy_path">Copiar caminho</string>

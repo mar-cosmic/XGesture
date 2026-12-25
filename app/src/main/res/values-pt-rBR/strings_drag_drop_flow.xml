@@ -4,7 +4,7 @@
     
     <string name="drag_drop_flow_section_basic">Básico</string>
     <string name="drag_drop_flow_enable_title">Ativar barra de fluxo</string>
-    <string name="drag_drop_flow_enable_summary">Pressione e arraste um texto ou imagem para abrir a barra de fluxo.</string>
+    <string name="drag_drop_flow_enable_summary">Toque longo e arraste um texto ou imagem para abrir a barra de fluxo.</string>
     <string name="drag_drop_flow_section_layout">Aparência e posição</string>
     <string name="drag_drop_flow_position_title">Posição da barra de fluxo</string>
     <string name="drag_drop_flow_position_summary">Escolha uma borda.</string>
@@ -56,7 +56,7 @@
     <string name="drag_drop_flow_action_tint_white">Branco</string>
     <string name="drag_drop_flow_action_tint_gray">Cinza</string>
     <string name="drag_drop_flow_action_tint_blue">Azul</string>
-    <string name="drag_drop_flow_action_tint_sky">Céu</string>
+    <string name="drag_drop_flow_action_tint_sky">Azul-céu</string>
     <string name="drag_drop_flow_action_tint_green">Verde</string>
     <string name="drag_drop_flow_action_tint_orange">Laranja</string>
     <string name="drag_drop_flow_action_tint_purple">Roxo</string>
@@ -71,21 +71,21 @@
     <string name="drag_drop_flow_action_order_title">Ordem das ações integradas</string>
     <string name="drag_drop_flow_action_save_image">Salvar imagem</string>
     <string name="drag_drop_flow_action_edit_image">Editar imagem</string>
-    <string name="drag_drop_flow_guide">• Rolagem nas bordas: quando há muitos destinos na barra, arraste até uma borda para rolar suavemente.\n• Cancelar ou restaurar: solte em Cancelar para descartar este fluxo sem incomodar o app de origem; solte em Restaurar para manter tudo como estava.</string>
+    <string name="drag_drop_flow_guide">• Rolagem nas bordas: quando há muitos destinos na barra, arraste até uma borda para rolar suavemente.\n• Cancelar ou restaurar: solte em “Cancelar” para descartar este fluxo sem afetar o app de origem; solte em “Restaurar” para manter tudo como estava.</string>
 
     
-    <string name="drag_drop_flow_hub_status_bottom">Ativado — Pressione e arraste para abrir — Barra inferior</string>
-    <string name="drag_drop_flow_hub_status_left">Ativado — Pressione e arraste para abrir — Barra esquerda</string>
-    <string name="drag_drop_flow_hub_status_right">Ativado — Pressione e arraste para abrir — Barra direita</string>
-    <string name="drag_drop_flow_hub_status_ring">Ativado — Pressione e arraste para abrir — Compasso em anel</string>
-    <string name="drag_drop_flow_hub_status_off">Desativado — Pressione e arraste texto ou imagens para abrir a barra de fluxo</string>
+    <string name="drag_drop_flow_hub_status_bottom">Ativado · Toque longo e arraste para abrir · Barra inferior</string>
+    <string name="drag_drop_flow_hub_status_left">Ativado · Toque longo e arraste para abrir · Barra esquerda</string>
+    <string name="drag_drop_flow_hub_status_right">Ativado · Toque longo e arraste para abrir · Barra direita</string>
+    <string name="drag_drop_flow_hub_status_ring">Ativado · Toque longo e arraste para abrir · Compasso em anel</string>
+    <string name="drag_drop_flow_hub_status_off">Desativado · Toque longo e arraste texto ou imagens para abrir a barra de fluxo</string>
 
     
-    <string name="drag_drop_flow_trigger_hint">Pressione e arraste um texto ou imagem em um app compatível para abrir a barra de fluxo. Se o toque longo só abrir um menu, arrastar não é compatível.</string>
-    <string name="drag_drop_flow_enabled_toast">Ativado: pressione e arraste texto ou imagem em um app compatível para abrir a barra</string>
+    <string name="drag_drop_flow_trigger_hint">Toque longo e arraste um texto ou imagem em um app compatível para abrir a barra de fluxo. Se o toque longo só abrir um menu, o app não aceita arrastar.</string>
+    <string name="drag_drop_flow_enabled_toast">Ativado: toque longo e arraste texto ou imagem em um app compatível para abrir a barra</string>
     <string name="drag_drop_flow_demo_title">Experimente</string>
-    <string name="drag_drop_flow_demo_body">Pressione e segure o texto abaixo e arraste-o: a barra de fluxo deve deslizar a partir da borda da tela. Solte sobre um destino para enviar.</string>
-    <string name="drag_drop_flow_demo_sample">Pressione e segure aqui e arraste para a barra de fluxo</string>
+    <string name="drag_drop_flow_demo_body">Toque longo no texto abaixo e arraste-o: a barra de fluxo deve deslizar a partir da borda da tela. Solte sobre um destino para enviar.</string>
+    <string name="drag_drop_flow_demo_sample">Toque longo aqui e arraste para a barra de fluxo</string>
 
     
     <string name="drag_drop_flow_restore">Restaurar</string>

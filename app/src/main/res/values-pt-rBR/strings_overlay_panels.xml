@@ -3,7 +3,7 @@
     <string name="clipboard_float_multi_select">Selecionar vários</string>
     <string name="clipboard_float_select_all">Selecionar tudo</string>
     <string name="clipboard_float_selected_count">%1$d selecionados</string>
-    <string name="clipboard_float_selection_done">Concluir</string>
+    <string name="clipboard_float_selection_done">Concluído</string>
     <string name="pick_word_granularity_word">Palavras</string>
     <string name="pick_word_granularity_character">Caracteres</string>
     <string name="smart_screenshot_shape_freeform">Forma livre</string>

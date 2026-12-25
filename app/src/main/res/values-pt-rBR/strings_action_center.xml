@@ -28,7 +28,7 @@
     <string name="action_center_test_pointer_reason">Só funciona dentro do ponteiro flutuante</string>
     <string name="action_center_test_corner_reason">Só funciona na roda do canto</string>
     <string name="action_center_test_single_tap_reason">Só funciona com toque único</string>
-    <string name="action_center_test_shake_reason">Só funciona ao balançar</string>
+    <string name="action_center_test_shake_reason">Só funciona ao agitar</string>
     <string name="action_center_test_context_reason">Só funciona a partir de um gesto</string>
     <string name="action_center_test_macro_reason">Crie e selecione uma macro primeiro</string>
 
@@ -45,8 +45,8 @@
 
     <string name="action_center_special_pointer">Disponível em: ponteiro flutuante</string>
     <string name="action_center_special_corner">Disponível em: roda do canto</string>
-    <string name="action_center_special_single_tap">Disponível em: toque único</string>
-    <string name="action_center_special_shake">Disponível em: balançar</string>
+    <string name="action_center_special_single_tap">Disponível em: toque simples</string>
+    <string name="action_center_special_shake">Disponível em: agitar</string>
     <string name="gesture_action_open_index_desc">Abre o painel de índice de apps.</string>
     <string name="gesture_action_quick_launcher_desc">Abre o Iniciador rápido para iniciar apps favoritos.</string>
     <string name="gesture_action_task_switcher_desc">Abre o alternador de tarefas do sistema.</string>
@@ -63,7 +63,7 @@
     <string name="gesture_action_xiaomi_mini_window">Mini janela Xiaomi</string>
     <string name="gesture_action_xiaomi_mini_window_desc">Fixa o app atual na mini janela do MIUI (requer Shizuku; apenas Xiaomi)</string>
     <string name="gesture_action_long_screenshot">Captura de tela longa</string>
-    <string name="gesture_action_long_screenshot_desc">Percorre e une a tela atual em uma imagem longa</string>
+    <string name="gesture_action_long_screenshot_desc">Rola e une a tela atual em uma imagem longa</string>
     <string name="long_screenshot_failed">Não foi possível capturar a tela longa. Verifique se a página pode rolar.</string>
     <string name="long_screenshot_pause">Pausar</string>
     <string name="long_screenshot_start">Iniciar</string>
@@ -73,9 +73,9 @@
     <string name="long_screenshot_finish">Concluir</string>
     <string name="long_screenshot_frame_count">%1$d quadros</string>
     <string name="long_screenshot_preview">Prévia da captura longa</string>
-    <string name="long_screenshot_preview_hint">Arraste para mover • belisque para ampliar • salve ou compartilhe</string>
+    <string name="long_screenshot_preview_hint">Arraste para mover · use dois dedos para ampliar · salve ou compartilhe</string>
     <string name="gesture_action_delay">Esperar</string>
-    <string name="gesture_action_delay_desc">Pausa antes da próxima etapa combinada</string>
+    <string name="gesture_action_delay_desc">Pausa antes do próximo passo de uma ação combinada</string>
     <string name="gesture_action_click_passthrough_desc">Permite que este toque passe para a camada abaixo.</string>
     <string name="gesture_action_flashlight_desc">Alternar a lanterna.</string>
     <string name="gesture_action_launch_assistant_desc">Ativa o assistente de voz do sistema.</string>
@@ -89,7 +89,7 @@
     <string name="previous_app_mode_task">Trocar tarefa (requer Shizuku/root)</string>
     <string name="previous_app_mode_relaunch">Reabrir app</string>
     <string name="previous_app_mode_requires_privilege">A troca de tarefas requer Shizuku ou acesso root</string>
-    <string name="gesture_action_open_notifications_desc">Abre a central de notificações.</string>
+    <string name="gesture_action_open_notifications_desc">Abre o painel de notificações.</string>
     <string name="gesture_action_open_quick_settings_desc">Abre o painel de Configurações rápidas.</string>
     <string name="gesture_action_lock_screen_desc">Bloqueia a tela.</string>
     <string name="gesture_action_screenshot_desc">Faz uma captura de tela do sistema.</string>
@@ -107,17 +107,17 @@
     <string name="gesture_action_open_stash_panel_desc">Abre a barra lateral; a aba segue a configuração de abertura da alça.</string>
     <string name="gesture_action_execute_shell_command_desc">Executa um comando Shell.</string>
     <string name="gesture_action_open_clipboard_panel_desc">Abre o histórico da área de transferência.</string>
-    <string name="gesture_action_honeycomb_launcher_desc">Abre o iniciador Favo de mel.</string>
+    <string name="gesture_action_honeycomb_launcher_desc">Abre o iniciador Colmeia.</string>
     <string name="gesture_action_app_ring_launcher_desc">Abre o iniciador em anel.</string>
     <string name="gesture_action_open_clipboard_float_desc">Abre o histórico da área de transferência em uma janela flutuante.</string>
     <string name="gesture_action_holographic_launcher_desc">Abre o iniciador Holográfico.</string>
     <string name="gesture_action_run_macro_desc">Executa a macro selecionada.</string>
     <string name="gesture_action_page_scroll_desc">Rola a página continuamente com a barra flutuante.</string>
-    <string name="gesture_action_shake_menu_desc">Abre um menu ao balançar e balance novamente para escolher um item.</string>
+    <string name="gesture_action_shake_menu_desc">Abre um menu ao agitar; agite de novo para escolher um item.</string>
     <string name="gesture_action_toggle_nfc_desc">Alterna o NFC.</string>
     <string name="gesture_action_toggle_bluetooth_desc">Alterna o Bluetooth.</string>
     <string name="action_center_special_fingertip">Disponível em: anel na ponta do dedo</string>
-    <string name="action_center_special_regional">Disponível em: captura de tela regional</string>
+    <string name="action_center_special_regional">Disponível em: captura de região</string>
     <string name="key_event_presets_title">Teclas comuns</string>
     <string name="magnifier_scale_title">Escala de ampliação</string>
     <string name="magnifier_scale_summary">Define a escala de ampliação</string>
@@ -134,5 +134,5 @@
     <string name="switch_input_method_target_summary_picker">Mostra o seletor de método de entrada do sistema</string>
     <string name="switch_input_method_target_summary">Troca direto para: %1$s</string>
     <string name="cycle_input_method_rotation_title">Métodos de entrada em rotação</string>
-    <string name="cycle_input_method_rotation_tip">Só se aplica quando o destino é Todos. Desmarque um método de entrada para pulá-lo na rotação.</string>
+    <string name="cycle_input_method_rotation_tip">Só se aplica quando o destino é Todos. Desmarque um método de entrada para ignorá-lo no ciclo.</string>
 </resources>

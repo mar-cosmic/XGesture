@@ -3,6 +3,6 @@
     <string name="gesture_action_move_screen_desc">Gatilho contínuo: congele a tela e mova-a com o dedo; mire com a lupa superior e toque na mira ao soltar.</string>
     <string name="move_screen_rate">Velocidade de movimento</string>
     <string name="move_screen_popup_enabled">Menu flutuante</string>
-    <string name="move_screen_popup_enabled_summary">Passe o cursor para escolher toque, toque duplo ou toque longo; desligado significa toque ao soltar.</string>
-    <string name="move_screen_hover_delay">Atraso ao passar o cursor</string>
+    <string name="move_screen_popup_enabled_summary">Passe o dedo para escolher toque, toque duplo ou toque longo; desligado significa tocar ao soltar.</string>
+    <string name="move_screen_hover_delay">Atraso ao passar o dedo</string>
 </resources>

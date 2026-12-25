@@ -51,23 +51,23 @@
     <string name="multitouch_detail_conflict">\n⚠ Conflito: %1$s (ativar os dois dispara duas vezes; se ele capturar a tela de toque exclusivamente, este recurso não recebe eventos)</string>
 
     
-    <string name="multitouch_kind_pinch">Beliscar</string>
-    <string name="multitouch_kind_spread">Abrir</string>
+    <string name="multitouch_kind_pinch">Pinça</string>
+    <string name="multitouch_kind_spread">Afastar</string>
     <string name="multitouch_kind_swipe_up">Deslizar para cima</string>
     <string name="multitouch_kind_swipe_down">Deslizar para baixo</string>
     <string name="multitouch_kind_swipe_left">Deslizar para a esquerda</string>
     <string name="multitouch_kind_swipe_right">Deslizar para a direita</string>
     <string name="multitouch_kind_rotate_clockwise">Girar no sentido horário</string>
     <string name="multitouch_kind_rotate_counter_clockwise">Girar no sentido anti-horário</string>
-    <string name="multitouch_kind_swipe_up_left">Deslizar para cima-esquerda</string>
-    <string name="multitouch_kind_swipe_up_right">Deslizar para cima-direita</string>
-    <string name="multitouch_kind_swipe_down_left">Deslizar para baixo-esquerda</string>
-    <string name="multitouch_kind_swipe_down_right">Deslizar para baixo-direita</string>
-    <string name="multitouch_kind_tap">Tocar</string>
+    <string name="multitouch_kind_swipe_up_left">Diagonal para cima-esquerda</string>
+    <string name="multitouch_kind_swipe_up_right">Diagonal para cima-direita</string>
+    <string name="multitouch_kind_swipe_down_left">Diagonal para baixo-esquerda</string>
+    <string name="multitouch_kind_swipe_down_right">Diagonal para baixo-direita</string>
+    <string name="multitouch_kind_tap">Toque</string>
     <string name="multitouch_kind_double_tap">Toque duplo</string>
     <string name="multitouch_kind_triple_tap">Toque triplo</string>
-    <string name="multitouch_kind_long_press">Pressionar e segurar</string>
-    <string name="multitouch_kind_touch">Tocar</string>
+    <string name="multitouch_kind_long_press">Toque longo</string>
+    <string name="multitouch_kind_touch">Toque</string>
     <string name="multitouch_kind_path">Desenhar gesto</string>
 
     
@@ -85,7 +85,7 @@
     <string name="multitouch_protocol_type_a">Tipo A</string>
     <string name="multitouch_protocol_type_b">Tipo B</string>
     <string name="multitouch_diagnostics_title">Diagnóstico de toque</string>
-    <string name="multitouch_diagnostics_empty">Nenhum diagnóstico ainda — tente ativar o toque global e deslizar um dedo</string>
+    <string name="multitouch_diagnostics_empty">Nenhum diagnóstico ainda — tente ativar o toque global e testar com um dedo</string>
     <string name="multitouch_diagnostics_last_run">último estado conhecido</string>
     <string name="multitouch_diagnostics_current">estado atual</string>
     <string name="multitouch_diagnostics_retry">Reiniciar</string>
@@ -104,7 +104,7 @@
     <string name="multitouch_trigger_top">Metade superior</string>
     <string name="multitouch_trigger_bottom">Metade inferior</string>
     <string name="multitouch_avoid_edges_title">Evitar as bordas da tela</string>
-    <string name="multitouch_avoid_edges_summary">Os inícios de gesto ficam longe das quatro bordas da tela; gestos desenhados também usam apenas o ponto inicial. A margem aumenta para cobrir botões de acionamento naquela borda.</string>
+    <string name="multitouch_avoid_edges_summary">Os gestos não começam perto das quatro bordas da tela; gestos desenhados usam apenas o ponto inicial. A margem aumenta para cobrir botões de acionamento naquela borda.</string>
     <string name="multitouch_avoid_edges_width_title">Largura da borda</string>
     <string name="multitouch_avoid_edges_width_summary">Distância mínima de cada borda da tela. Se um botão de acionamento estiver naquela borda, a margem aumenta para cobrir sua largura mais 4dp.</string>
     <string name="multitouch_keyboard_blocked">Desativar gestos</string>

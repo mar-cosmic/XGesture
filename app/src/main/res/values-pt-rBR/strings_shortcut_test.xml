@@ -16,7 +16,7 @@
     <string name="shortcut_test_no_privilege">É necessário acesso Shizuku ou root. Ative-o nas Configurações primeiro.</string>
     <string name="shortcut_test_command_failed">dumpsys shortcut falhou: %1$s</string>
     <string name="shortcut_test_empty_output">dumpsys shortcut não retornou saída</string>
-    <string name="shortcut_test_parse_empty">Não foi possível analisar nenhum bloco ShortcutInfo (%1$s)</string>
+    <string name="shortcut_test_parse_empty">Nenhum bloco ShortcutInfo pôde ser lido (%1$s)</string>
     <string name="shortcut_test_kind_pinned">Fixado</string>
     <string name="shortcut_test_kind_dynamic">Dinâmico</string>
     <string name="shortcut_test_kind_static">Estático</string>

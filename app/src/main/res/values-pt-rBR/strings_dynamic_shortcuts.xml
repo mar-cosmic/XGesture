@@ -3,11 +3,11 @@
     <string name="dynamic_shortcuts_title">Importar atalhos dinâmicos</string>
     <string name="dynamic_shortcuts_permission_card_title">Permissão de tela inicial padrão</string>
     <string name="dynamic_shortcuts_permission_needed_desc">Limitação do sistema Android: só o app de tela inicial padrão pode descobrir atalhos dinâmicos publicados por outros apps (como escanear/pagar no WeChat). Defina temporariamente o MV Gesture como tela inicial padrão, fixe os atalhos desejados e depois restaure seu lançador original.</string>
-    <string name="dynamic_shortcuts_permission_granted_desc">Permissão de tela inicial ativa! Toque em \"Escanear atalhos dinâmicos\" abaixo para descobri-los. Depois de fixados, o MV Gesture mantém a permissão para iniciá-los mesmo após restaurar sua tela inicial padrão.</string>
+    <string name="dynamic_shortcuts_permission_granted_desc">Permissão de tela inicial ativa! Toque em \"Procurar atalhos dinâmicos\" abaixo para descobri-los. Depois de fixados, o MV Gesture mantém a permissão para iniciá-los mesmo após restaurar sua tela inicial padrão.</string>
     <string name="dynamic_shortcuts_grant_home">Definir como tela inicial temporária</string>
     <string name="dynamic_shortcuts_restore_home">Restaurar tela inicial padrão</string>
-    <string name="dynamic_shortcuts_scan">Escanear atalhos dinâmicos</string>
-    <string name="dynamic_shortcuts_scanning">Escaneando atalhos dinâmicos do sistema…</string>
+    <string name="dynamic_shortcuts_scan">Procurar atalhos dinâmicos</string>
+    <string name="dynamic_shortcuts_scanning">Procurando atalhos dinâmicos do sistema…</string>
     <string name="dynamic_shortcuts_import_selected">Importar e fixar selecionados (%1$d)</string>
     <string name="dynamic_shortcuts_import_success">%1$d atalhos fixados e importados com sucesso</string>
     <string name="dynamic_shortcuts_no_selection">Selecione pelo menos um atalho</string>

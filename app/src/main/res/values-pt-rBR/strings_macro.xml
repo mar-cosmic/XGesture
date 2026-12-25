@@ -3,7 +3,7 @@
     <string name="macro_run_already_running">Uma macro já está em execução.</string>
     <string name="macro_run_service_unavailable">O serviço de acessibilidade não está conectado.</string>
     <string name="macro_run_target_not_found">Não foi possível abrir o app de destino.</string>
-    <string name="macro_run_app_timeout">O app de destino não veio para a frente a tempo.</string>
+    <string name="macro_run_app_timeout">O app de destino não abriu a tempo.</string>
     <string name="macro_run_foreground_changed">Macro interrompida: o app em primeiro plano mudou.</string>
     <string name="macro_run_step_failed">Falha na etapa da macro: %1$s</string>
     <string name="macro_run_completed">Macro concluída: %1$s</string>

@@ -4,7 +4,7 @@
 
     
     <string name="macro_list_title">Macros de gestos</string>
-    <string name="macro_list_hint">Uma macro é um script de toques, deslizes e esperas que roda dentro do app de destino. Toque em uma linha para editá-la, pressione e segure para excluí-la.</string>
+    <string name="macro_list_hint">Uma macro é um script de toques, deslizes e esperas que roda dentro do app de destino. Toque em uma linha para editá-la; toque longo para excluí-la.</string>
     <string name="macro_search_hint">Pesquisar macros…</string>
     <string name="macro_list_empty">Nenhuma macro ainda</string>
     <string name="macro_list_no_match">Nenhuma macro corresponde a esta pesquisa</string>
@@ -42,7 +42,7 @@
     
     <string name="macro_target_pick_title">App de destino</string>
     <string name="macro_target_pick_subtitle">Somente apps que podem ser abertos da tela inicial são listados.</string>
-    <string name="macro_target_empty">Nenhum app que pode ser aberto encontrado</string>
+    <string name="macro_target_empty">Nenhum app inicializável encontrado</string>
     <string name="macro_target_selected">Selecionado · %1$s</string>
     <string name="macro_target_pick_none">Nenhum app</string>
     <string name="macro_target_pick_none_desc">A gravação e a reprodução começam da tela atual</string>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="widget_adjust_default_hint">Arraste para mover · Arraste as bordas para mudar linhas e colunas · Belisque com dois dedos</string>
+<resources><string name="widget_adjust_default_hint">Arraste para mover · Arraste as bordas para mudar linhas e colunas · Use dois dedos para pinçar</string>
     <string name="widget_adjust_hud_cell_size">Tamanho da célula %1$d%% · %2$ddp</string>
     <string name="widget_adjust_hud_grid">%1$d colunas · %2$d linhas visíveis%3$s</string>
     <string name="widget_adjust_hud_hidden_suffix">" · %1$d widgets ocultos"</string>
@@ -22,22 +22,22 @@
     <string name="widget_drag_stack_into">Solte para empilhar em “%1$s”</string>
     <string name="widget_item_change_action">Mudar ação</string>
     <string name="widget_item_click_action">Ação ao tocar</string>
-    <string name="widget_item_click_empty_hint">Quando limpo, o bloco usa seu destino padrão</string>
+    <string name="widget_item_click_empty_hint">Quando vazio, o bloco usa o destino padrão</string>
     <string name="widget_item_exit_discard">Sair sem salvar</string>
     <string name="widget_item_exit_message">Tem certeza de que deseja sair da edição? As alterações não salvas serão perdidas.</string>
     <string name="widget_item_exit_save">Salvar e sair</string>
     <string name="widget_item_exit_title">Confirmar saída</string>
-    <string name="widget_item_long_action">Ação ao pressionar e segurar</string>
-    <string name="widget_item_long_empty_hint">Quando limpo, pressionar e segurar segue a ação ao tocar</string>
+    <string name="widget_item_long_action">Ação de toque longo</string>
+    <string name="widget_item_long_empty_hint">Quando vazio, o toque longo segue a ação de toque</string>
     <string name="widget_item_not_found">Configuração do item correspondente não encontrada</string>
     <string name="widget_item_saved_toast">Salvo</string>
     <string name="widget_item_swap">Trocar</string>
     <string name="widget_item_swapped">Configurações trocadas</string>
     <string name="widget_item_sync_down">Copiar para baixo</string>
-    <string name="widget_item_sync_hint">Copiar para baixo copia tocar para pressionar e segurar · Copiar para cima faz o inverso · Trocar troca os dois</string>
+    <string name="widget_item_sync_hint">Copiar para baixo copia a ação de toque para o toque longo · Copiar para cima faz o inverso · Trocar troca as duas</string>
     <string name="widget_item_sync_up">Copiar para cima</string>
-    <string name="widget_item_synced_click">Copiado para tocar</string>
-    <string name="widget_item_synced_long">Copiado para pressionar e segurar</string>
+    <string name="widget_item_synced_click">Copiado para o toque</string>
+    <string name="widget_item_synced_long">Copiado para o toque longo</string>
     <string name="widget_item_title">Configurações do bloco</string>
     <string name="widget_item_type_app">App / atividade</string>
     <string name="widget_item_type_builtin">Ação integrada</string>
@@ -45,7 +45,7 @@
     <string name="widget_item_type_none">Nenhuma ação</string>
     <string name="widget_item_type_unset">Não definido</string>
     <string name="widget_item_window_follow">Seguir configurações</string>
-    <string name="widget_item_window_freeform">Flutuante livre</string>
+    <string name="widget_item_window_freeform">Janela livre</string>
     <string name="widget_item_window_fullscreen">Tela cheia</string>
     <string name="widget_item_window_mode">Modo de janela</string>
     <string name="widget_layout_cell_width">Largura da célula</string>
@@ -53,7 +53,7 @@
     <string name="widget_layout_done">Concluído</string>
     <string name="widget_layout_grid_title">Layout em grade</string>
     <string name="widget_layout_landscape">Paisagem</string>
-    <string name="widget_layout_landscape_note">Colunas e total de linhas são compartilhados com a retrato</string>
+    <string name="widget_layout_landscape_note">Colunas e total de linhas são compartilhados com o modo retrato</string>
     <string name="widget_layout_margin_left">Margem esquerda</string>
     <string name="widget_layout_margin_top">Margem superior</string>
     <string name="widget_layout_portrait">Retrato</string>

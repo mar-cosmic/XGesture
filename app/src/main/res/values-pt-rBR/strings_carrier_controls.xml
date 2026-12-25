@@ -26,7 +26,7 @@
     <string name="carrier_error_telecom_slider_image_failed">Falha ao obter a imagem do controle deslizante</string>
     <string name="carrier_error_telecom_slider_params">Parâmetros incompletos do controle deslizante retornados</string>
     <string name="carrier_error_telecom_slider_piece_decode">Falha ao decodificar a peça do quebra-cabeça deslizante</string>
-    <string name="carrier_error_telecom_slider_verify">Falha na verificação deslizante. Tente novamente.</string>
+    <string name="carrier_error_telecom_slider_verify">Falha na verificação do controle deslizante. Tente novamente.</string>
     <string name="carrier_error_telecom_sms_login">Falha no login por SMS da China Telecom (%1$s)</string>
     <string name="carrier_error_telecom_sms_send">Falha ao enviar o SMS (%1$s)</string>
     <string name="carrier_error_too_frequent">Solicitações demais. Tente novamente mais tarde.</string>
@@ -36,7 +36,7 @@
     <string name="carrier_error_unicom_no_response">A China Unicom não está respondendo no momento. Tente novamente mais tarde.</string>
     <string name="carrier_error_unicom_phone_invalid">Digite um número da China Unicom com 11 dígitos</string>
     <string name="carrier_error_unicom_session_expired">Sessão da China Unicom expirada. Entre novamente.</string>
-    <string name="carrier_error_unicom_slider_code">Falha na verificação deslizante (%1$s)</string>
+    <string name="carrier_error_unicom_slider_code">Falha na verificação do controle deslizante (%1$s)</string>
     <string name="carrier_free_data">Dados gratuitos</string>
     <string name="carrier_free_data_exclusive">Dados gratuitos exclusivos</string>
     <string name="carrier_gauge_directed">Dedicado</string>
@@ -45,7 +45,7 @@
     <string name="carrier_list_separator">", "</string>
     <string name="carrier_login_check_phone_password">Falha no login. Verifique o número de telefone e a senha de serviço.</string>
     <string name="carrier_login_code_sent">Código de verificação por SMS enviado. Verifique e digite-o.</string>
-    <string name="carrier_login_complete_official_slider">Complete a verificação deslizante oficial abaixo. Um SMS será enviado automaticamente após a verificação.</string>
+    <string name="carrier_login_complete_official_slider">Complete a verificação oficial por deslize abaixo. Um SMS será enviado automaticamente após a verificação.</string>
     <string name="carrier_login_current_status">Status atual: %1$s</string>
     <string name="carrier_login_drag_slider_gap">Arraste o controle deslizante para a direita para preencher a lacuna</string>
     <string name="carrier_login_get_code">Receber código</string>
@@ -68,11 +68,11 @@
     <string name="carrier_login_signing_telecom">Entrando na China Telecom…</string>
     <string name="carrier_login_signing_unicom">Entrando na China Unicom…</string>
     <string name="carrier_login_slider_cancelled">Verificação deslizante cancelada. Você pode tocar no botão verificar novamente.</string>
-    <string name="carrier_login_slider_failed_retry">Falha na verificação deslizante. Arraste novamente.</string>
+    <string name="carrier_login_slider_failed_retry">Falha na verificação do controle deslizante. Arraste novamente.</string>
     <string name="carrier_login_slider_fetch_failed">Falha ao obter o controle deslizante</string>
     <string name="carrier_login_slider_load_failed">Falha ao carregar o controle deslizante: %1$s</string>
     <string name="carrier_login_slider_or_sms_failed">Falha na verificação deslizante ou no envio do SMS</string>
-    <string name="carrier_login_slider_passed_sending_sms">Controle deslizante aprovado. Enviando código por SMS…</string>
+    <string name="carrier_login_slider_passed_sending_sms">Verificação aprovada. Enviando código por SMS…</string>
     <string name="carrier_login_sms_code">Código por SMS</string>
     <string name="carrier_login_sms_login_failed">Falha no login por SMS</string>
     <string name="carrier_login_sms_recommended">Código por SMS (recomendado)</string>
@@ -113,7 +113,7 @@
     <string name="carrier_tab_details">Detalhes</string>
     <string name="carrier_tab_overview">Visão geral</string>
     <string name="carrier_tab_profile">Perfil</string>
-    <string name="carrier_this_month_amount">Este mês — %1$s</string>
+    <string name="carrier_this_month_amount">Este mês — ¥%1$s</string>
     <string name="carrier_this_month_empty">Este mês --</string>
     <string name="carrier_total_gb_full">Total %1$s GB</string>
     <string name="carrier_total_gb_g">Total %1$s G</string>
@@ -127,10 +127,10 @@
     <string name="carrier_type_unicom_short">Unicom</string>
     <string name="carrier_unit_messages">mensagens</string>
     <string name="carrier_unit_minutes">min</string>
-    <string name="carrier_used_gb_full">Usado %1$sGB</string>
-    <string name="carrier_used_gb_g">Usado %1$sG</string>
+    <string name="carrier_used_gb_full">Usado %1$s GB</string>
+    <string name="carrier_used_gb_g">Usado %1$s G</string>
     <string name="carrier_used_messages">%1$d mensagens usadas</string>
     <string name="carrier_used_minutes">%1$d min usados</string>
     <string name="carrier_used_prefix">Usado</string>
-    <string name="carrier_used_total_gb_full">Usado %1$sGB — Total %2$sGB</string>
+    <string name="carrier_used_total_gb_full">Usado %1$s GB — Total %2$s GB</string>
 </resources>
