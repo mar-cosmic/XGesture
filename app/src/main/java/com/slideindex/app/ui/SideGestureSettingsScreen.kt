@@ -512,7 +512,7 @@ fun SideGestureSettingsScreen(
                 onApplySlotConfig(
                     trigger,
                     GestureAction.None,
-                    defaultTriggerModeFor(slotSide),
+                    settings.defaultTriggerModeFor(slotSide),
                 )
                 Toast.makeText(context, R.string.side_gestures_slot_cleared, Toast.LENGTH_SHORT).show()
             }
@@ -524,7 +524,7 @@ fun SideGestureSettingsScreen(
                 onApplySlotConfig(
                     trigger,
                     slotMenuDefaultAction,
-                    defaultTriggerModeFor(slotSide),
+                    settings.defaultTriggerModeFor(slotSide),
                 )
                 Toast.makeText(context, R.string.side_gestures_slot_restored, Toast.LENGTH_SHORT).show()
             }
