@@ -123,6 +123,11 @@ fun AdvancedHandlesSettingsScreen(
     }
     val badgeDisabled = stringResource(R.string.advanced_handles_disabled_badge)
     val actionNone = stringResource(R.string.advanced_handles_action_none)
+    val warningText = stringResource(R.string.advanced_handles_warning)
+    val sidesTitle = stringResource(R.string.advanced_handles_sides_title)
+    val editSideTitle = stringResource(R.string.advanced_handles_edit_side_title)
+    val triggersTitle = stringResource(R.string.advanced_handles_triggers_title)
+    val actionsTitle = stringResource(R.string.advanced_handles_actions_title)
 
     SettingsScreenScaffold(
         title = stringResource(R.string.advanced_handles_title),
@@ -130,7 +135,7 @@ fun AdvancedHandlesSettingsScreen(
     ) {
         settingsLazyHint(
             key = "advanced_handles_warning",
-            text = stringResource(R.string.advanced_handles_warning),
+            text = warningText,
         )
 
         groupedCardItems(
@@ -150,7 +155,7 @@ fun AdvancedHandlesSettingsScreen(
 
         settingsLazySmallTitle(
             key = "advanced_handles_sides_title",
-            title = stringResource(R.string.advanced_handles_sides_title),
+            title = sidesTitle,
         )
         groupedCardItems(
             keyPrefix = "advanced_handles_sides",
@@ -170,7 +175,7 @@ fun AdvancedHandlesSettingsScreen(
         if (activeSides.isNotEmpty()) {
             settingsLazySmallTitle(
                 key = "advanced_handles_side_tabs_title",
-                title = stringResource(R.string.advanced_handles_edit_side_title),
+                title = editSideTitle,
             )
             groupedCardItems(
                 keyPrefix = "advanced_handles_side_tabs",
@@ -191,7 +196,7 @@ fun AdvancedHandlesSettingsScreen(
 
             settingsLazySmallTitle(
                 key = "advanced_handles_triggers_title",
-                title = stringResource(R.string.advanced_handles_triggers_title),
+                title = triggersTitle,
             )
             groupedCardItems(
                 keyPrefix = "advanced_handles_groups_${selectedSide.name}",
@@ -230,7 +235,7 @@ fun AdvancedHandlesSettingsScreen(
 
             settingsLazySmallTitle(
                 key = "advanced_handles_actions_title_${selectedSide.name}",
-                title = stringResource(R.string.advanced_handles_actions_title),
+                title = actionsTitle,
             )
             groupedCardItems(
                 keyPrefix = "advanced_handles_actions_${selectedSide.name}",
