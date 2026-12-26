@@ -2,7 +2,6 @@ package com.slideindex.app.ui.viewmodel
 
 import android.content.Context
 import androidx.core.net.toUri
-import com.slideindex.app.activity.ActivityShortcutPinHelper
 import com.slideindex.app.gesture.GestureAction
 import com.slideindex.app.gesture.GestureTriggerMode
 import com.slideindex.app.gesture.isModeCapable
@@ -322,9 +321,7 @@ class ExtensionSettingsViewModel @Inject constructor(
     }
 
     fun setActivityShortcuts(items: List<com.slideindex.app.activity.ActivityShortcut>) = launchSettingsWrite {
-        settingsRepository.setActivityShortcuts(items).onSuccess {
-            ActivityShortcutPinHelper.syncPinnedShortcuts(appContext, items)
-        }
+        settingsRepository.setActivityShortcuts(items)
     }
 
     fun setLauncherShortcutMenuOrder(ids: List<String>) = launchSettingsWrite {
@@ -996,10 +993,6 @@ class ExtensionSettingsViewModel @Inject constructor(
 
     fun setFloatBallPickClearSelectionOnCopy(enabled: Boolean) = launchSettingsWrite {
         settingsRepository.setFloatBallPickClearSelectionOnCopy(enabled)
-    }
-
-    fun setFloatBallPickBarcodeFirst(enabled: Boolean) = launchSettingsWrite {
-        settingsRepository.setFloatBallPickBarcodeFirst(enabled)
     }
 
     fun setFloatBallPickCopyButtonPosition(position: com.slideindex.app.settings.PickResultCopyButtonPosition) =

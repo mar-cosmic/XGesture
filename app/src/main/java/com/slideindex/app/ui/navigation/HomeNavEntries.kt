@@ -212,6 +212,7 @@ fun NavEntryBuilder.homeNavEntries(ctx: MainNavContext) {
             onOpenPreviousAppBlacklist = { ctx.navigate(AppNavKey.HomePreviousAppBlacklist) },
             onOpenInteractionAppearanceSettings = { ctx.navigate(AppNavKey.HomeInteractionAppearance) },
             onOpenTriggerCollection = { ctx.navigate(AppNavKey.HomeTriggerCollection) },
+            onOpenAdvancedHandles = { ctx.navigate(AppNavKey.AdvancedHandlesSettings) },
             onOpenGestureAppProfiles = { ctx.navigate(AppNavKey.HomeGestureAppProfiles) },
             gestureAppProfileCount = appSettings.gestureProfiles.size,
             onOpenCornerWheel = { ctx.navigate(AppNavKey.HomeCornerGesture) },
@@ -583,6 +584,7 @@ fun NavEntryBuilder.homeNavEntries(ctx: MainNavContext) {
 
     multiTouchNavEntries(ctx, AppNavKey.HomeMain)
     physicalKeyNavEntries(ctx, AppNavKey.HomeMain)
+    advancedHandlesNavEntries(ctx, AppNavKey.HomeMain)
 
     hiltEntry<AppNavKey.HomeCornerGesture> {
         val viewModel: HomeDetailSettingsViewModel = hiltViewModel()

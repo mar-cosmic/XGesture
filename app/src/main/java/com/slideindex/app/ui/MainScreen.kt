@@ -82,6 +82,7 @@ fun MainScreen(
     onOpenPreviousAppBlacklist: () -> Unit,
     onOpenInteractionAppearanceSettings: () -> Unit,
     onOpenTriggerCollection: () -> Unit,
+    onOpenAdvancedHandles: () -> Unit = {},
     onOpenGestureAppProfiles: () -> Unit = {},
     gestureAppProfileCount: Int = 0,
     onOpenCornerWheel: () -> Unit,
@@ -297,6 +298,23 @@ fun MainScreen(
                             title = stringResource(R.string.trigger_collection_title),
                             subtitle = stringResource(R.string.trigger_collection_desc),
                             onClick = onOpenTriggerCollection,
+                            )
+                        }
+                    },
+                )
+                add(
+                    settingsCardItem("advanced-handles") {
+                        SettingsCardScopeContent {
+                            SettingNavigationRow(
+                                icon = { label ->
+                                    Icon(
+                                        HomeLeadingIcons.triggerCollection(true),
+                                        contentDescription = label,
+                                    )
+                                },
+                                title = stringResource(R.string.advanced_handles_title),
+                                subtitle = stringResource(R.string.advanced_handles_entry_summary),
+                                onClick = onOpenAdvancedHandles,
                             )
                         }
                     },

@@ -181,9 +181,6 @@ internal fun GestureSession.trackContinuousGesture(
                     // 「按下的位置」锚点：用本次手势的 DOWN 点，而不是处理动作时的当前位置。
                     touchDownRawX = sessionTouchDownRawX,
                     touchDownRawY = sessionTouchDownRawY,
-                    // 「触钮中心」锚点：本次命中触钮的 capture 条带中心。
-                    triggerCenterRawX = sessionTriggerCenterRawX,
-                    triggerCenterRawY = sessionTriggerCenterRawY,
                 )
                 if (shown) {
                     sessionContinuousPick.quickWheel = true
@@ -330,16 +327,7 @@ internal fun GestureSession.handleClassifiedGesture(
 
         // 组合动作：交给执行器顺序执行。
         is GestureAction.Composite, is GestureAction.CompositeRef ->
-            sessionActionExecutor.execute(
-                action,
-                sessionSettings,
-                anchorRawX = rawX,
-                anchorRawY = rawY,
-                gestureTouchDownRawX = sessionTouchDownRawX,
-                gestureTouchDownRawY = sessionTouchDownRawY,
-                triggerCenterRawX = sessionTriggerCenterRawX,
-                triggerCenterRawY = sessionTriggerCenterRawY,
-            )
+            sessionActionExecutor.execute(action, sessionSettings, anchorRawX = rawX, anchorRawY = rawY)
 
         // 指针专属动作：只有悬浮指针能执行；从边缘手势走到这里直接忽略。
         GestureAction.PointerPinchZoom, GestureAction.PointerRealtimeScroll -> Unit
@@ -462,10 +450,6 @@ internal fun GestureSession.handleClassifiedGesture(
                 anchorRawY = rawY,
                 continueTouch = false,
                 panelSide = sessionSide,
-                gestureTouchDownRawX = sessionTouchDownRawX,
-                gestureTouchDownRawY = sessionTouchDownRawY,
-                triggerCenterRawX = sessionTriggerCenterRawX,
-                triggerCenterRawY = sessionTriggerCenterRawY,
             )
             val triggerMode = sessionSettings.resolvedTriggerMode(
                 sessionSide,

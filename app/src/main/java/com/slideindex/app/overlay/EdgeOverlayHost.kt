@@ -16,6 +16,8 @@ import com.slideindex.app.monitoring.OverlayPerformanceMonitorBinding
 import com.slideindex.app.settings.AppSettings
 import com.slideindex.app.settings.GestureProfileCatalog
 import com.slideindex.app.settings.withActiveGestureProfile
+import com.slideindex.app.advancedhandles.AdvancedHandlesStore
+import com.slideindex.app.advancedhandles.withAdvancedHandles
 import com.slideindex.app.settings.withActiveFloatBallAppGestures
 import android.util.Log
 import com.slideindex.app.overlay.corner.CornerGestureHost
@@ -89,6 +91,7 @@ class EdgeOverlayHost(
     private var stopRequested = false
 
     fun start() {
+        AdvancedHandlesStore.init(context)
         // 进程内只允许一份浮层宿主。系统重绑 / 重复 onServiceConnected 时，新宿主不能只是
         // 把旧引用覆盖掉：旧宿主的触钮捕获窗与协程会继续活着，和新宿主叠成两套完全重合的
         // 窗口（点击穿透注入的那一下会被旧层吞掉，真机表现就是「触钮消失底下还有一层」）。
@@ -345,6 +348,7 @@ class EdgeOverlayHost(
             .withActiveFloatBallAppGestures(OverlayService.foregroundPackage)
             .withGestureAnglesPreview()
             .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value)
         floatBallController?.apply(effectiveSettings)
         dockController?.updateExcludedRecentPackages(settings.previousAppExcludedPackages)
         dockController?.setGlobalHapticEnabled(effectiveSettings.hapticEnabled)
@@ -405,7 +409,8 @@ class EdgeOverlayHost(
                                 .withActiveGestureProfile(OverlayService.foregroundPackage)
             .withActiveFloatBallAppGestures(OverlayService.foregroundPackage)
                                 .withGestureAnglesPreview()
-                                .withOverlayLayoutPreview(),
+                                .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value),
                         )
                     }
                 }
@@ -457,7 +462,7 @@ class EdgeOverlayHost(
         }
         if (settingsJob == null) {
             settingsJob = scope.launch {
-                deps.settingsRepository.settings.distinctOverlaySettings().collectLatest { settings ->
+                kotlinx.coroutines.flow.combine(deps.settingsRepository.settings.distinctOverlaySettings(), AdvancedHandlesStore.state) { settings, _ -> settings }.collectLatest { settings ->
                     Log.d("XGStartup", "settings emission serviceEnabled=" +
                         settings.serviceEnabled + " manager=" + (overlayManager != null))
                     if (!PermissionHelper.isAccessibilityServiceEnabled(context)) {
@@ -693,6 +698,7 @@ class EdgeOverlayHost(
             .withActiveFloatBallAppGestures(OverlayService.foregroundPackage)
             .withGestureAnglesPreview()
             .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value)
         overlayManager?.applySettings(settings)
     }
 
@@ -709,6 +715,7 @@ class EdgeOverlayHost(
             .copy(serviceEnabled = enabled)
             .withGestureAnglesPreview()
             .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value)
         floatBallController?.apply(settings)
         updatePerformanceMonitor(settings.debugPerformanceMonitorEnabled)
         overlayManager?.applySettings(settings)
@@ -797,6 +804,7 @@ class EdgeOverlayHost(
             .withActiveFloatBallAppGestures(OverlayService.foregroundPackage)
             .withGestureAnglesPreview()
             .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value)
         floatBallController?.apply(settings)
         overlayManager?.applySettings(settings)
         cornerGestureHost?.applySettings(settings)
@@ -808,6 +816,7 @@ class EdgeOverlayHost(
             .withActiveFloatBallAppGestures(OverlayService.foregroundPackage)
             .withGestureAnglesPreview()
             .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value)
         dockController?.setForegroundAppSuppressed(shouldSuppressDock(settings))
         cornerGestureHost?.refreshSuppression()
         if (!FloatBallPickResultPanel.isShowing) {
@@ -903,6 +912,7 @@ class EdgeOverlayHost(
             .withActiveFloatBallAppGestures(OverlayService.foregroundPackage)
             .withGestureAnglesPreview()
             .withOverlayLayoutPreview()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value)
         overlayManager?.applySettings(settings)
         overlayManager?.refreshTriggerVisuals()
     }

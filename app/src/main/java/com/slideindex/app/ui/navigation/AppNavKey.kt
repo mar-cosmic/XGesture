@@ -429,6 +429,11 @@ sealed interface AppNavKey : NavKey {
         val entryId: String = "",
     ) : AppNavKey
     /** 实体按键助手设置页。 */
+    @Serializable data object AdvancedHandlesSettings : AppNavKey
+    @Serializable data class AdvancedHandlesActionPick(
+        val sideOrdinal: Int,
+        val triggerId: Int,
+    ) : AppNavKey
     @Serializable data object PhysicalKeySettings : AppNavKey
     // screenOff：本次动作选择写的是「熄屏时动作」还是「亮屏动作」（反馈 #395），
     // 选择页内部的二级路由都要把它一路带下去，否则选完会写回亮屏那套。
