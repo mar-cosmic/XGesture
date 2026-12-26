@@ -73,10 +73,12 @@ fun AppSettings.withAdvancedHandles(advanced: AdvancedHandlesSettings): AppSetti
         } else {
             et.topTriggerHandles
         },
-        gestureRules = keptRules + advancedRules,
         gestureRulesLandscape = et.gestureRulesLandscape.filterNot { it.side in active } + advancedRules,
     )
-    return copy(edgeTrigger = newEdge)
+    return copy(
+        edgeTrigger = newEdge,
+        launcher = launcher.copy(gestureRules = keptRules + advancedRules),
+    )
 }
 
 private fun advancedHandlesFor(side: PanelSide, settings: AppSettings): List<TriggerHandle> {
