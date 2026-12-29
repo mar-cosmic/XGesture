@@ -24,7 +24,7 @@ data class AdvancedHandleSet(
     val side: PanelSide,
     val title: String,
     val topFraction: Float = defaultTopFraction(side, 0),
-    val heightFraction: Float = defaultHeightFraction(side),
+    val heightFraction: Float = defaultHeightFraction(side, 0),
     val enabled: Boolean = true,
     val rules: List<GestureRule> = emptyList(),
     /** IDs de [GestureTriggerType] desativados neste conjunto (ações preservadas). */
@@ -52,13 +52,14 @@ data class AdvancedHandleSet(
 
     companion object {
         fun defaultTopFraction(side: PanelSide, indexOnSide: Int): Float = when (side) {
-            PanelSide.LEFT, PanelSide.RIGHT -> (0.10f + 0.32f * indexOnSide).coerceAtMost(0.62f)
-            PanelSide.BOTTOM, PanelSide.TOP -> (0.05f + 0.48f * indexOnSide).coerceAtMost(0.53f)
+            PanelSide.LEFT, PanelSide.RIGHT -> (0.30f + 0.24f * indexOnSide).coerceAtMost(0.55f)
+            PanelSide.BOTTOM, PanelSide.TOP ->
+                if (indexOnSide == 0) 0.05f else (0.05f + 0.48f * indexOnSide).coerceAtMost(0.53f)
         }
 
-        fun defaultHeightFraction(side: PanelSide): Float = when (side) {
-            PanelSide.LEFT, PanelSide.RIGHT -> 0.32f
-            PanelSide.BOTTOM, PanelSide.TOP -> 0.42f
+        fun defaultHeightFraction(side: PanelSide, indexOnSide: Int): Float = when (side) {
+            PanelSide.LEFT, PanelSide.RIGHT -> 0.38f
+            PanelSide.BOTTOM, PanelSide.TOP -> if (indexOnSide == 0) 0.90f else 0.42f
         }
     }
 }
@@ -99,7 +100,7 @@ object AdvancedHandlesStore {
                 val title = o.optString("title", id)
                 val enabled = o.optBoolean("enabled", true)
                 val top = o.optDouble("top", AdvancedHandleSet.defaultTopFraction(side, 0).toDouble()).toFloat()
-                val height = o.optDouble("height", AdvancedHandleSet.defaultHeightFraction(side).toDouble()).toFloat()
+                val height = o.optDouble("height", AdvancedHandleSet.defaultHeightFraction(side, 0).toDouble()).toFloat()
                 val disabled = mutableSetOf<Int>()
                 o.optJSONArray("disabled")?.let { arr ->
                     for (j in 0 until arr.length()) disabled.add(arr.optInt(j))
@@ -169,7 +170,7 @@ object AdvancedHandlesStore {
             side = side,
             title = title,
             topFraction = AdvancedHandleSet.defaultTopFraction(side, indexOnSide),
-            heightFraction = AdvancedHandleSet.defaultHeightFraction(side),
+            heightFraction = AdvancedHandleSet.defaultHeightFraction(side, indexOnSide),
             enabled = true,
             rules = defaultRules,
             disabledTriggers = emptySet(),

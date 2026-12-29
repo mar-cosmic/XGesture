@@ -3,6 +3,8 @@ package com.slideindex.app.advancedhandles
 import com.slideindex.app.gesture.GestureAction
 import com.slideindex.app.gesture.GestureRule
 import com.slideindex.app.gesture.GestureTriggerMode
+import com.slideindex.app.gesture.TriggerDesignPreset
+import com.slideindex.app.gesture.TriggerDesignPresets
 import com.slideindex.app.gesture.TriggerHandle
 import com.slideindex.app.overlay.PanelSide
 import com.slideindex.app.settings.AppSettings
@@ -49,6 +51,9 @@ fun AppSettings.withAdvancedHandles(advanced: AdvancedHandlesSettings): AppSetti
     val et = edgeTrigger
     fun handlesFor(side: PanelSide, fallback: List<TriggerHandle>): List<TriggerHandle> {
         if (side !in activeSides) return fallback
+        val classicHandle = fallback.firstOrNull { it.design.isVisible } ?: fallback.firstOrNull()
+        val design = classicHandle?.design?.takeIf { it.isVisible }
+            ?: TriggerDesignPresets.apply(TriggerDesignPreset.BAR)
         return activeSets.filter { it.side == side }.map { set ->
             TriggerHandle(
                 id = set.id,
@@ -58,6 +63,12 @@ fun AppSettings.withAdvancedHandles(advanced: AdvancedHandlesSettings): AppSetti
                 alignOppositeSide = false,
                 alignOppositeDesign = false,
                 alignOppositeGestures = false,
+                shortSwipeDistanceDp = classicHandle?.shortSwipeDistanceDp
+                    ?: TriggerHandle.DEFAULT_SHORT_SWIPE_DISTANCE_DP,
+                longSwipeDistanceDp = classicHandle?.longSwipeDistanceDp
+                    ?: TriggerHandle.DEFAULT_LONG_SWIPE_DISTANCE_DP,
+                edgeWidthDp = classicHandle?.edgeWidthDp?.takeIf { it > 0f },
+                design = design,
                 passthrough = false,
             )
         }
