@@ -47,7 +47,8 @@ data class AdvancedHandleSet(
         get() = rules.count { it.action !is GestureAction.None }
 
     val activeTriggerCount: Int
-        get() = GestureTriggerType.entries.count { it.id !in disabledTriggers }
+        get() = com.slideindex.app.settings.sideGestureSlotTriggersForConfig()
+            .count { it.id !in disabledTriggers }
 
     companion object {
         fun defaultTopFraction(side: PanelSide, indexOnSide: Int): Float = when (side) {
