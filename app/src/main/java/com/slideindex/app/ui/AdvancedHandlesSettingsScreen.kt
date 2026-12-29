@@ -35,6 +35,7 @@ import com.slideindex.app.ui.settings.components.MiuixNavigationRow
 import com.slideindex.app.ui.settings.components.SettingNavigationRow
 import com.slideindex.app.ui.settings.components.SettingSwitchNavigationRow
 import com.slideindex.app.ui.settings.components.SettingSwitchRow
+import com.slideindex.app.ui.settings.components.SettingsCardScope
 import com.slideindex.app.ui.settings.components.SettingsCardScopeContent
 import com.slideindex.app.ui.settings.components.SettingsLazyScreenScaffold
 import com.slideindex.app.ui.settings.components.settingsCardScopeItem
@@ -159,7 +160,7 @@ fun AdvancedHandlesSettingsScreen(
 }
 
 @Composable
-private fun AdvancedSetRow(
+private fun SettingsCardScope.AdvancedSetRow(
     set: AdvancedHandleSet,
     disabledSummary: String,
     onOpen: () -> Unit,
@@ -255,13 +256,17 @@ fun AdvancedHandlesEditorScreen(
         }
     }
 
+    val sectionSetTitle = stringResource(R.string.advanced_handles_section_set)
+    val geometryTitle = stringResource(R.string.advanced_handles_geometry_title)
+    val triggersTitle = stringResource(R.string.advanced_handles_triggers_title)
+
     SettingsLazyScreenScaffold(
         title = set.title,
         onBack = onBack,
     ) {
         settingsLazySmallTitle(
             key = "adv-section-set",
-            title = stringResource(R.string.advanced_handles_section_set),
+            title = sectionSetTitle,
         )
         groupedCardItems(
             keyPrefix = "adv-set-settings",
@@ -296,7 +301,7 @@ fun AdvancedHandlesEditorScreen(
 
         settingsLazySmallTitle(
             key = "adv-section-geometry",
-            title = stringResource(R.string.advanced_handles_geometry_title),
+            title = geometryTitle,
         )
         groupedCardItems(
             keyPrefix = "adv-geometry",
@@ -336,7 +341,7 @@ fun AdvancedHandlesEditorScreen(
 
         settingsLazySmallTitle(
             key = "adv-section-triggers",
-            title = stringResource(R.string.advanced_handles_triggers_title),
+            title = triggersTitle,
         )
         settingsLazyHint(
             key = "adv-triggers-hint",
