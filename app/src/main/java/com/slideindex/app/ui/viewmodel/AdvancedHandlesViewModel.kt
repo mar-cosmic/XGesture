@@ -29,31 +29,39 @@ class AdvancedHandlesViewModel @Inject constructor(
 
     val settings: StateFlow<AdvancedHandlesSettings> = AdvancedHandlesStore.state
 
-    fun setEnabled(enabled: Boolean) {
-        AdvancedHandlesStore.setEnabled(appContext, enabled)
+    fun addSet(side: PanelSide, title: String): String? {
+        return AdvancedHandlesStore.addSet(appContext, side, title)?.id
     }
 
-    fun setSideActive(side: PanelSide, active: Boolean) {
-        AdvancedHandlesStore.setSideActive(appContext, side, active)
+    fun removeSet(setId: String) {
+        AdvancedHandlesStore.removeSet(appContext, setId)
     }
 
-    fun setTriggersEnabled(
-        side: PanelSide,
-        triggers: Collection<GestureTriggerType>,
-        enabled: Boolean,
-    ) {
-        AdvancedHandlesStore.setTriggersEnabled(appContext, side, triggers, enabled)
+    fun setSetEnabled(setId: String, enabled: Boolean) {
+        AdvancedHandlesStore.setSetEnabled(appContext, setId, enabled)
     }
 
-    fun setTriggerAction(side: PanelSide, trigger: GestureTriggerType, action: GestureAction) {
-        AdvancedHandlesStore.setTriggerAction(appContext, side, trigger, action)
+    fun setTopFraction(setId: String, topFraction: Float) {
+        AdvancedHandlesStore.setTopFraction(appContext, setId, topFraction)
     }
 
-    fun copyClassicSide(side: PanelSide) {
+    fun setHeightFraction(setId: String, heightFraction: Float) {
+        AdvancedHandlesStore.setHeightFraction(appContext, setId, heightFraction)
+    }
+
+    fun setTriggerEnabled(setId: String, trigger: GestureTriggerType, enabled: Boolean) {
+        AdvancedHandlesStore.setTriggerEnabled(appContext, setId, trigger, enabled)
+    }
+
+    fun setTriggerAction(setId: String, trigger: GestureTriggerType, action: GestureAction) {
+        AdvancedHandlesStore.setTriggerAction(appContext, setId, trigger, action)
+    }
+
+    fun copyClassicSide(setId: String, side: PanelSide) {
         val classic = settingsRepository.readSnapshot()
         AdvancedHandlesStore.copyFromClassic(
             context = appContext,
-            side = side,
+            setId = setId,
             classicActionFor = { s, t -> classic.actionFor(s, t) },
             classicModeFor = { s, t -> classic.slotTriggerMode(s, t) },
             triggers = sideGestureSlotTriggersForConfig(),

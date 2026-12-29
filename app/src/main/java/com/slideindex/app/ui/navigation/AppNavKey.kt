@@ -430,8 +430,9 @@ sealed interface AppNavKey : NavKey {
     ) : AppNavKey
     /** 实体按键助手设置页。 */
     @Serializable data object AdvancedHandlesSettings : AppNavKey
+    @Serializable data class AdvancedHandlesEditor(val setId: String) : AppNavKey
     @Serializable data class AdvancedHandlesActionPick(
-        val sideOrdinal: Int,
+        val setId: String,
         val triggerId: Int,
     ) : AppNavKey
     @Serializable data object PhysicalKeySettings : AppNavKey

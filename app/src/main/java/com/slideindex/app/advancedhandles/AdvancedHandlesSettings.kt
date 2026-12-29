@@ -12,49 +12,66 @@ import com.slideindex.app.overlay.PanelSide
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
- * Configuração independente do módulo "Alças Avançadas".
- *
- * Quando habilitado, o módulo assume os lados em [activeSides] e suspende as alças clássicas
- * nesses lados (as regras clássicas são descartadas apenas no recorte de runtime passado ao
- * overlay; os dados das alças clássicas no DataStore não são alterados).
+ * Um conjunto de alças avançadas: mesmo modelo de um conjunto clássico (lado, geometria,
+ * ações por gatilho), mas com controle individual de quais gatilhos ficam ativos.
  */
-data class AdvancedHandlesSettings(
-    val enabled: Boolean = false,
-    val activeSides: Set<PanelSide> = setOf(PanelSide.LEFT, PanelSide.RIGHT),
-    /** Chaves "SIDE:triggerId" de gatilhos desativados (ação preservada). */
-    val disabledTriggers: Set<String> = emptySet(),
+data class AdvancedHandleSet(
+    val id: String,
+    val side: PanelSide,
+    val title: String,
+    val topFraction: Float = defaultTopFraction(side, 0),
+    val heightFraction: Float = defaultHeightFraction(side),
+    val enabled: Boolean = true,
     val rules: List<GestureRule> = emptyList(),
+    /** IDs de [GestureTriggerType] desativados neste conjunto (ações preservadas). */
+    val disabledTriggers: Set<Int> = emptySet(),
 ) {
-    private fun key(side: PanelSide, trigger: GestureTriggerType): String =
-        "${side.name}:${trigger.id}"
+    fun isTriggerEnabled(trigger: GestureTriggerType): Boolean = trigger.id !in disabledTriggers
 
-    fun isTriggerEnabled(side: PanelSide, trigger: GestureTriggerType): Boolean =
-        key(side, trigger) !in disabledTriggers
-
-    fun ruleFor(side: PanelSide, trigger: GestureTriggerType): GestureRule? =
+    fun ruleFor(trigger: GestureTriggerType): GestureRule? =
         rules.firstOrNull {
-            it.side == side && it.trigger == trigger && it.handleId == TriggerHandle.DEFAULT_ID
+            it.side == side && it.trigger == trigger && it.handleId == id
         }
 
-    fun actionFor(side: PanelSide, trigger: GestureTriggerType): GestureAction =
-        ruleFor(side, trigger)?.action ?: GestureAction.None
+    fun actionFor(trigger: GestureTriggerType): GestureAction =
+        ruleFor(trigger)?.action ?: GestureAction.None
 
-    fun triggerModeFor(side: PanelSide, trigger: GestureTriggerType): GestureTriggerMode =
-        ruleFor(side, trigger)?.triggerMode ?: GestureTriggerMode.DEFAULT
+    fun triggerModeFor(trigger: GestureTriggerType): GestureTriggerMode =
+        ruleFor(trigger)?.triggerMode ?: GestureTriggerMode.DEFAULT
+
+    val configuredActionCount: Int
+        get() = rules.count { it.action !is GestureAction.None }
+
+    val activeTriggerCount: Int
+        get() = GestureTriggerType.entries.count { it.id !in disabledTriggers }
+
+    companion object {
+        fun defaultTopFraction(side: PanelSide, indexOnSide: Int): Float = when (side) {
+            PanelSide.LEFT, PanelSide.RIGHT -> (0.10f + 0.32f * indexOnSide).coerceAtMost(0.62f)
+            PanelSide.BOTTOM, PanelSide.TOP -> (0.05f + 0.48f * indexOnSide).coerceAtMost(0.53f)
+        }
+
+        fun defaultHeightFraction(side: PanelSide): Float = when (side) {
+            PanelSide.LEFT, PanelSide.RIGHT -> 0.32f
+            PanelSide.BOTTOM, PanelSide.TOP -> 0.42f
+        }
+    }
 }
 
+data class AdvancedHandlesSettings(
+    val sets: List<AdvancedHandleSet> = emptyList(),
+)
+
 /**
- * Store em memória + SharedPreferences próprio ("advanced_handles_settings"), separado das
- * alças clássicas. O processo do app e o host do overlay compartilham a mesma instância.
+ * Store próprio ("advanced_handles_settings"), separado do DataStore das alças clássicas.
  */
 object AdvancedHandlesStore {
-    private const val PREFS_NAME = "advanced_handles_settings"
-    private const val KEY_ENABLED = "enabled"
-    private const val KEY_ACTIVE_SIDES = "active_sides"
-    private const val KEY_DISABLED_TRIGGERS = "disabled_triggers"
-    private const val KEY_RULES = "rules"
+    private const val PREFS_NAME = "advanced_handles_settings_v2"
+    private const val KEY_SETS = "sets_json"
 
     private var prefs: SharedPreferences? = null
     private val _state = MutableStateFlow(AdvancedHandlesSettings())
@@ -68,127 +85,193 @@ object AdvancedHandlesStore {
         _state.value = read(p)
     }
 
-    private fun prefs(): SharedPreferences? = prefs
-
     private fun read(p: SharedPreferences): AdvancedHandlesSettings {
-        val enabled = p.getBoolean(KEY_ENABLED, false)
-        val sides = p.getStringSet(KEY_ACTIVE_SIDES, null)
-            ?.mapNotNull { name -> runCatching { PanelSide.valueOf(name) }.getOrNull() }
-            ?.toSet()
-            ?: setOf(PanelSide.LEFT, PanelSide.RIGHT)
-        val disabled = p.getStringSet(KEY_DISABLED_TRIGGERS, emptySet())?.toSet() ?: emptySet()
-        val rules = GestureRuleCodec.decodeAll(
-            p.getStringSet(KEY_RULES, emptySet())?.toSet() ?: emptySet(),
-        )
-        return AdvancedHandlesSettings(
-            enabled = enabled,
-            activeSides = sides,
-            disabledTriggers = disabled,
-            rules = rules,
-        )
+        val raw = p.getString(KEY_SETS, null)
+        if (raw.isNullOrBlank()) return AdvancedHandlesSettings()
+        return runCatching {
+            val array = JSONArray(raw)
+            val sets = ArrayList<AdvancedHandleSet>(array.length())
+            for (i in 0 until array.length()) {
+                val o = array.optJSONObject(i) ?: continue
+                val side = runCatching { PanelSide.valueOf(o.optString("side")) }.getOrNull() ?: continue
+                val id = o.optString("id").takeIf { it.isNotBlank() } ?: continue
+                val title = o.optString("title", id)
+                val enabled = o.optBoolean("enabled", true)
+                val top = o.optDouble("top", AdvancedHandleSet.defaultTopFraction(side, 0).toDouble()).toFloat()
+                val height = o.optDouble("height", AdvancedHandleSet.defaultHeightFraction(side).toDouble()).toFloat()
+                val disabled = mutableSetOf<Int>()
+                o.optJSONArray("disabled")?.let { arr ->
+                    for (j in 0 until arr.length()) disabled.add(arr.optInt(j))
+                }
+                val rules = mutableListOf<GestureRule>()
+                o.optJSONArray("rules")?.let { arr ->
+                    for (j in 0 until arr.length()) {
+                        val enc = arr.optString(j)
+                        GestureRuleCodec.decode(enc)?.let { rule ->
+                            rules.add(rule.copy(handleId = id, side = side))
+                        }
+                    }
+                }
+                sets.add(
+                    AdvancedHandleSet(
+                        id = id,
+                        side = side,
+                        title = title,
+                        topFraction = top,
+                        heightFraction = height,
+                        enabled = enabled,
+                        rules = rules,
+                        disabledTriggers = disabled,
+                    ),
+                )
+            }
+            AdvancedHandlesSettings(sets = sets)
+        }.getOrDefault(AdvancedHandlesSettings())
     }
 
     private fun persist(p: SharedPreferences, settings: AdvancedHandlesSettings) {
-        p.edit()
-            .putBoolean(KEY_ENABLED, settings.enabled)
-            .putStringSet(KEY_ACTIVE_SIDES, settings.activeSides.map { it.name }.toSet())
-            .putStringSet(KEY_DISABLED_TRIGGERS, settings.disabledTriggers.toSet())
-            .putStringSet(
-                KEY_RULES,
-                settings.rules.map { GestureRuleCodec.encode(it) }.toSet(),
-            )
-            .apply()
+        val array = JSONArray()
+        settings.sets.forEach { set ->
+            val o = JSONObject()
+            o.put("id", set.id)
+            o.put("side", set.side.name)
+            o.put("title", set.title)
+            o.put("enabled", set.enabled)
+            o.put("top", set.topFraction.toDouble())
+            o.put("height", set.heightFraction.toDouble())
+            val disabled = JSONArray()
+            set.disabledTriggers.forEach { disabled.put(it) }
+            o.put("disabled", disabled)
+            val rules = JSONArray()
+            set.rules.forEach { rules.put(GestureRuleCodec.encode(it)) }
+            o.put("rules", rules)
+            array.put(o)
+        }
+        p.edit().putString(KEY_SETS, array.toString()).apply()
         _state.value = settings
     }
 
-    fun setEnabled(context: Context, enabled: Boolean) {
+    fun addSet(context: Context, side: PanelSide, title: String): AdvancedHandleSet? {
         init(context)
-        val p = prefs() ?: return
-        persist(p, _state.value.copy(enabled = enabled))
+        val p = prefs ?: return null
+        val current = _state.value
+        val indexOnSide = current.sets.count { it.side == side }
+        val id = TriggerHandle.newId()
+        val defaultRules = com.slideindex.app.gesture.SideGestureDefaults.rulesFor(side).map { rule ->
+            rule.copy(
+                id = GestureRule.slotId(side, rule.trigger, id),
+                handleId = id,
+            )
+        }
+        val newSet = AdvancedHandleSet(
+            id = id,
+            side = side,
+            title = title,
+            topFraction = AdvancedHandleSet.defaultTopFraction(side, indexOnSide),
+            heightFraction = AdvancedHandleSet.defaultHeightFraction(side),
+            enabled = true,
+            rules = defaultRules,
+            disabledTriggers = emptySet(),
+        )
+        persist(p, current.copy(sets = current.sets + newSet))
+        return newSet
     }
 
-    fun setSideActive(context: Context, side: PanelSide, active: Boolean) {
+    fun removeSet(context: Context, setId: String) {
         init(context)
-        val p = prefs() ?: return
-        val sides = if (active) _state.value.activeSides + side else _state.value.activeSides - side
-        persist(p, _state.value.copy(activeSides = sides))
+        val p = prefs ?: return
+        val current = _state.value
+        persist(p, current.copy(sets = current.sets.filterNot { it.id == setId }))
     }
 
-    fun setTriggersEnabled(
+    fun setSetEnabled(context: Context, setId: String, enabled: Boolean) {
+        updateSet(context, setId) { it.copy(enabled = enabled) }
+    }
+
+    fun setTopFraction(context: Context, setId: String, topFraction: Float) {
+        updateSet(context, setId) { it.copy(topFraction = topFraction.coerceIn(0f, 0.85f)) }
+    }
+
+    fun setHeightFraction(context: Context, setId: String, heightFraction: Float) {
+        updateSet(context, setId) { it.copy(heightFraction = heightFraction.coerceIn(0.10f, 0.80f)) }
+    }
+
+    fun setTriggerEnabled(
         context: Context,
-        side: PanelSide,
-        triggers: Collection<GestureTriggerType>,
+        setId: String,
+        trigger: GestureTriggerType,
         enabled: Boolean,
     ) {
-        init(context)
-        val p = prefs() ?: return
-        val disabled = _state.value.disabledTriggers.toMutableSet()
-        triggers.forEach { trigger ->
-            val key = "${side.name}:${trigger.id}"
-            if (enabled) disabled.remove(key) else disabled.add(key)
+        updateSet(context, setId) { set ->
+            val disabled = set.disabledTriggers.toMutableSet()
+            if (enabled) disabled.remove(trigger.id) else disabled.add(trigger.id)
+            set.copy(disabledTriggers = disabled)
         }
-        persist(p, _state.value.copy(disabledTriggers = disabled))
     }
 
     fun setTriggerAction(
         context: Context,
-        side: PanelSide,
+        setId: String,
         trigger: GestureTriggerType,
         action: GestureAction,
     ) {
-        init(context)
-        val p = prefs() ?: return
-        val current = _state.value
-        val existing = current.ruleFor(side, trigger)
-        val mode = existing?.triggerMode ?: GestureTriggerMode.DEFAULT
-        val others = current.rules.filterNot {
-            it.side == side && it.trigger == trigger && it.handleId == TriggerHandle.DEFAULT_ID
+        updateSet(context, setId) { set ->
+            val existing = set.ruleFor(trigger)
+            val mode = existing?.triggerMode ?: GestureTriggerMode.DEFAULT
+            val others = set.rules.filterNot { it.trigger == trigger }
+            val newRules = if (action is GestureAction.None) {
+                others
+            } else {
+                others + GestureRule(
+                    id = GestureRule.slotId(set.side, trigger, set.id),
+                    side = set.side,
+                    trigger = trigger,
+                    action = action,
+                    priority = 0,
+                    enabled = true,
+                    triggerMode = mode,
+                    handleId = set.id,
+                )
+            }
+            set.copy(rules = newRules)
         }
-        val newRules = if (action is GestureAction.None) {
-            others
-        } else {
-            others + GestureRule(
-                id = GestureRule.slotId(side, trigger, TriggerHandle.DEFAULT_ID),
-                side = side,
-                trigger = trigger,
-                action = action,
-                priority = 0,
-                enabled = true,
-                triggerMode = mode,
-                handleId = TriggerHandle.DEFAULT_ID,
-            )
-        }
-        persist(p, current.copy(rules = newRules))
     }
 
-    /** Copia ações/modos das alças clássicas para um lado do módulo avançado. */
     fun copyFromClassic(
         context: Context,
-        side: PanelSide,
+        setId: String,
         classicActionFor: (PanelSide, GestureTriggerType) -> GestureAction,
         classicModeFor: (PanelSide, GestureTriggerType) -> GestureTriggerMode,
         triggers: List<GestureTriggerType>,
     ) {
+        updateSet(context, setId) { set ->
+            val copied = triggers.mapNotNull { trigger ->
+                val action = classicActionFor(set.side, trigger)
+                if (action is GestureAction.None) return@mapNotNull null
+                GestureRule(
+                    id = GestureRule.slotId(set.side, trigger, set.id),
+                    side = set.side,
+                    trigger = trigger,
+                    action = action,
+                    priority = 0,
+                    enabled = true,
+                    triggerMode = classicModeFor(set.side, trigger),
+                    handleId = set.id,
+                )
+            }
+            set.copy(rules = copied)
+        }
+    }
+
+    private fun updateSet(
+        context: Context,
+        setId: String,
+        transform: (AdvancedHandleSet) -> AdvancedHandleSet,
+    ) {
         init(context)
-        val p = prefs() ?: return
+        val p = prefs ?: return
         val current = _state.value
-        val others = current.rules.filterNot {
-            it.side == side && it.handleId == TriggerHandle.DEFAULT_ID
-        }
-        val copied = triggers.mapNotNull { trigger ->
-            val action = classicActionFor(side, trigger)
-            if (action is GestureAction.None) return@mapNotNull null
-            GestureRule(
-                id = GestureRule.slotId(side, trigger, TriggerHandle.DEFAULT_ID),
-                side = side,
-                trigger = trigger,
-                action = action,
-                priority = 0,
-                enabled = true,
-                triggerMode = classicModeFor(side, trigger),
-                handleId = TriggerHandle.DEFAULT_ID,
-            )
-        }
-        persist(p, current.copy(rules = others + copied))
+        val updated = current.sets.map { if (it.id == setId) transform(it) else it }
+        persist(p, current.copy(sets = updated))
     }
 }
