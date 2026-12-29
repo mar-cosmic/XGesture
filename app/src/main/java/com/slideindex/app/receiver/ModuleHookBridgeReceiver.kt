@@ -3,6 +3,8 @@ package com.slideindex.app.receiver
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.slideindex.app.advancedhandles.AdvancedHandlesStore
+import com.slideindex.app.advancedhandles.withAdvancedHandles
 import com.slideindex.app.di.AppGraphEntryPoint
 import com.slideindex.app.xposed.bridge.ModuleBridgeStatusStore
 import com.slideindex.app.xposed.bridge.ModuleHookBridgeContract
@@ -47,7 +49,13 @@ class ModuleHookBridgeReceiver : BroadcastReceiver() {
           context.applicationContext,
           AppGraphEntryPoint::class.java,
         ).dependencies()
-        ModuleHookConfigWriter.publish(context.applicationContext, deps.settingsRepository.readSnapshot())
+        val appContext = context.applicationContext
+        AdvancedHandlesStore.init(appContext)
+        ModuleHookConfigWriter.publish(
+          appContext,
+          deps.settingsRepository.readSnapshot()
+            .withAdvancedHandles(AdvancedHandlesStore.state.value),
+        )
       } finally {
         pendingResult.finish()
       }

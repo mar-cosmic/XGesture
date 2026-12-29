@@ -5,6 +5,8 @@ import com.slideindex.app.overlay.OverlayDisplayRotationMonitor
 import com.slideindex.app.settings.AppSettings
 import com.slideindex.app.settings.SettingsRepository
 import com.slideindex.app.xposed.bridge.ModuleHookConfigWriter
+import com.slideindex.app.advancedhandles.AdvancedHandlesStore
+import com.slideindex.app.advancedhandles.withAdvancedHandles
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -12,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.map
@@ -32,13 +35,19 @@ class ModuleHookConfigSync @Inject constructor(
 
   private var started = false
 
+  init {
+    AdvancedHandlesStore.init(context)
+  }
+
   @OptIn(FlowPreview::class)
   fun start() {
     if (started) return
     started = true
     rotationMonitor.start()
     scope.launch {
-      settingsRepository.settings
+      combine(settingsRepository.settings, AdvancedHandlesStore.state) { settings, advanced ->
+        settings.withAdvancedHandles(advanced)
+      }
         .map { settings -> settings to takeoverSignature(settings) }
         .distinctUntilChangedBy { it.second }
         .debounce(SYNC_DEBOUNCE_MS)
@@ -47,7 +56,11 @@ class ModuleHookConfigSync @Inject constructor(
   }
 
   fun publish() {
-    scope.launch { publish(settingsRepository.readFreshSnapshot()) }
+    scope.launch {
+      val settings = settingsRepository.readFreshSnapshot()
+        .withAdvancedHandles(AdvancedHandlesStore.state.value)
+      publish(settings)
+    }
   }
 
   private fun publish(settings: AppSettings) {

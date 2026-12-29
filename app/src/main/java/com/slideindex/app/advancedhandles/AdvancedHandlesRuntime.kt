@@ -69,6 +69,10 @@ fun AppSettings.withAdvancedHandles(advanced: AdvancedHandlesSettings): AppSetti
         rightTriggerHandles = handlesFor(PanelSide.RIGHT, et.rightTriggerHandles),
         bottomTriggerHandles = handlesFor(PanelSide.BOTTOM, et.bottomTriggerHandles),
         topTriggerHandles = handlesFor(PanelSide.TOP, et.topTriggerHandles),
+        leftTriggerHandlesLandscape = handlesFor(PanelSide.LEFT, et.leftTriggerHandlesLandscape),
+        rightTriggerHandlesLandscape = handlesFor(PanelSide.RIGHT, et.rightTriggerHandlesLandscape),
+        bottomTriggerHandlesLandscape = handlesFor(PanelSide.BOTTOM, et.bottomTriggerHandlesLandscape),
+        topTriggerHandlesLandscape = handlesFor(PanelSide.TOP, et.topTriggerHandlesLandscape),
         gestureRulesLandscape = et.gestureRulesLandscape.filterNot { it.side in activeSides } + advancedRules,
     )
     return copy(
