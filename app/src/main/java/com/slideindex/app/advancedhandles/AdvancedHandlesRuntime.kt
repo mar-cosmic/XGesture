@@ -3,6 +3,7 @@ package com.slideindex.app.advancedhandles
 import com.slideindex.app.gesture.GestureAction
 import com.slideindex.app.gesture.GestureRule
 import com.slideindex.app.gesture.GestureTriggerMode
+import com.slideindex.app.gesture.GestureTriggerType
 import com.slideindex.app.gesture.TriggerDesignPreset
 import com.slideindex.app.gesture.TriggerDesignPresets
 import com.slideindex.app.gesture.TriggerHandle
@@ -47,6 +48,12 @@ fun AppSettings.withAdvancedHandles(advanced: AdvancedHandlesSettings): AppSetti
         }
     }
 
+    val disabledTriggerKeys = activeSets.flatMap { set ->
+        set.disabledTriggers.map { triggerId ->
+            "${set.side.name}:${set.id}:$triggerId"
+        }
+    }.toSet()
+
     val keptRules = gestureRules.filterNot { it.side in activeSides }
     val et = edgeTrigger
     fun handlesFor(side: PanelSide, fallback: List<TriggerHandle>): List<TriggerHandle> {
@@ -89,5 +96,13 @@ fun AppSettings.withAdvancedHandles(advanced: AdvancedHandlesSettings): AppSetti
     return copy(
         edgeTrigger = newEdge,
         launcher = launcher.copy(gestureRules = keptRules + advancedRules),
+        advancedDisabledTriggerKeys = disabledTriggerKeys,
     )
 }
+
+/** True quando o gatilho está desligado (toggle OFF) num conjunto de Alças Avançadas. */
+fun AppSettings.isAdvancedTriggerDisabled(
+    side: PanelSide,
+    handleId: String,
+    trigger: GestureTriggerType,
+): Boolean = "${side.name}:$handleId:${trigger.id}" in advancedDisabledTriggerKeys

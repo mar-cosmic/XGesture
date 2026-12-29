@@ -181,6 +181,12 @@ data class AppSettings(
      * 一个 App 最多属于一个档；前台命中哪一档，运行时就把哪一档那一片"贴"到全局之上。
      */
     val gestureProfiles: List<GestureProfile> = emptyList(),
+    /**
+     * Apenas em memória: gatilhos desligados em conjuntos de Alças Avançadas.
+     * Chave = "<SIDE>:<handleId>:<triggerId>". Nunca é persistido; preenchido por
+     * `withAdvancedHandles` para o motor não reconhecer/animação esses gestos.
+     */
+    val advancedDisabledTriggerKeys: Set<String> = emptySet(),
 ) {
     /** 单击图片执行的动作（派生字段）。 */
     val pickImageTapAction: PickImageTapAction

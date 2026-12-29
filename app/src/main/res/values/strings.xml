@@ -7425,7 +7425,7 @@ or revoke permanent Root for Shell in APatch.</string>
     <string name="advanced_handles_height_summary">Size of the handle along the edge</string>
     <string name="advanced_handles_percent_value">%1$d%%</string>
     <string name="advanced_handles_triggers_title">Gestures</string>
-    <string name="advanced_handles_triggers_hint">Turn off a gesture to keep it from triggering in this set. The action is kept and comes back when you turn it on again.</string>
+    <string name="advanced_handles_triggers_hint">Turn off a gesture to remove it from the handle (no recognition and no animation). The action is kept; use "None" to keep the gesture with no action.</string>
     <string name="advanced_handles_short_title">Short swipe</string>
     <string name="advanced_handles_long_title">Long swipe</string>
     <string name="advanced_handles_hover_title">Swipe and pause</string>

@@ -7422,7 +7422,7 @@ ou revogue o Root permanente do Shell no APatch.</string>
     <string name="advanced_handles_height_summary">Tamanho da alça ao longo da borda</string>
     <string name="advanced_handles_percent_value">%1$d%%</string>
     <string name="advanced_handles_triggers_title">Gestos</string>
-    <string name="advanced_handles_triggers_hint">Desligue um gesto para que ele não dispare neste conjunto. A ação fica guardada e volta ao religar.</string>
+    <string name="advanced_handles_triggers_hint">Desligue um gesto para removê-lo da alça (não reconhece nem mostra a animação). A ação fica guardada; use "Nenhum" para manter o gesto sem ação.</string>
     <string name="advanced_handles_short_title">Deslizar (curto)</string>
     <string name="advanced_handles_long_title">Deslizar (longo)</string>
     <string name="advanced_handles_hover_title">Deslizar e pausar</string>

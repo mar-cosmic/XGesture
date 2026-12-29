@@ -23,6 +23,7 @@ import com.slideindex.app.settings.AppSettings
 import com.slideindex.app.settings.GestureHintStyle
 import com.slideindex.app.settings.gestureHintStyle
 import com.slideindex.app.settings.actionFor
+import com.slideindex.app.advancedhandles.isAdvancedTriggerDisabled
 
 import kotlin.math.abs
 
@@ -114,11 +115,25 @@ class GestureAnimationCoordinator(
         // A：按下就尝试起动画（不再等"位移超过阈值"）。
         // 组合还没就绪时 startAnimationIfReady() 会自己 post 重试，行为与之前一致；
         // 就绪时就变成"按下即出现"，消除"滑一段才冒出"。
-        startAnimationIfReady()
+        val hasAdvancedDisabled = settings.advancedDisabledTriggerKeys.any {
+            it.startsWith("${side.name}:$handleId:")
+        }
+        if (!hasAdvancedDisabled) {
+            startAnimationIfReady()
+        }
     }
 
     fun onTouchMove(rawX: Float, rawY: Float) {
         if (!settingsProvider().gestureHintEnabled) return
+        if (isAdvancedGestureDisabled(pathRecognizerProvider())) {
+            if (animationStarted) {
+                animationStarted = false
+                clearRetry()
+                overlay.hide()
+                androidBack.hide()
+            }
+            return
+        }
         if (useAndroidBackPanel()) {
             if (shouldDismissDuringSession()) {
                 androidBack.hide()
@@ -142,6 +157,14 @@ class GestureAnimationCoordinator(
     }
 
     fun onTouchUp(rawX: Float, rawY: Float) {
+        if (isAdvancedGestureDisabled(pathRecognizerProvider())) {
+            animationStarted = false
+            clearRetry()
+            overlay.hide()
+            androidBack.hide()
+            OverlaySceneController.onEdgeGestureEnded()
+            return
+        }
         if (useAndroidBackPanel()) {
             val stillTap = pathRecognizerProvider().movementPxFromStart() <
                 pathRecognizerProvider().tapDisqualifyMovementPx(classifyOptions())
@@ -298,9 +321,33 @@ class GestureAnimationCoordinator(
 
 
 
+    /**
+     * Gatilho desligado (toggle OFF) em Alça Avançada: age como se o gesto não existisse
+     * na alça — sem reconhecimento e sem animação de onda/seta.
+     */
+    private fun isAdvancedGestureDisabled(recognizer: SwipePathRecognizer): Boolean {
+        val settings = settingsProvider()
+        if (settings.advancedDisabledTriggerKeys.isEmpty()) return false
+        val session = gestureSessionProvider()
+        val trigger = session.latestClassification()?.trigger
+            ?: recognizer.currentSwipeDirection()?.toTrigger(long = false)
+            ?: return false
+        return settings.isAdvancedTriggerDisabled(side, session.activeHandleId(), trigger)
+    }
+
     private fun handleDrag(state: GestureAnimationState, rawX: Float, rawY: Float) {
 
         if (!settingsProvider().gestureHintEnabled) return
+
+        if (isAdvancedGestureDisabled(pathRecognizerProvider())) {
+            if (state.isActive) {
+                animationStarted = false
+                clearRetry()
+                overlay.hide()
+                androidBack.hide()
+            }
+            return
+        }
 
         if (shouldDismissDuringSession()) {
             if (state.isActive) {
