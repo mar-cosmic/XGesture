@@ -118,6 +118,15 @@ fun PhysicalKeySettingsScreen(
     val volDownLongTitle = stringResource(R.string.physical_key_gesture_vol_down_long)
     val volDownDoubleTitle = stringResource(R.string.physical_key_gesture_vol_down_double)
     val volBothTitle = stringResource(R.string.physical_key_gesture_vol_both_press)
+    val sectionComboTitle = stringResource(R.string.physical_key_section_combos)
+    val volBothLongTitle = stringResource(R.string.physical_key_gesture_vol_both_long)
+    val volBothDoubleTitle = stringResource(R.string.physical_key_gesture_vol_both_double)
+    val powerVolUpComboTitle = stringResource(R.string.physical_key_gesture_power_vol_up_combo)
+    val powerVolUpDoubleTitle = stringResource(R.string.physical_key_gesture_power_vol_up_double)
+    val powerVolDownComboTitle = stringResource(R.string.physical_key_gesture_power_vol_down_combo)
+    val powerVolDownDoubleTitle = stringResource(R.string.physical_key_gesture_power_vol_down_double)
+    val powerVolBothComboTitle = stringResource(R.string.physical_key_gesture_power_vol_both_combo)
+    val powerVolBothDoubleTitle = stringResource(R.string.physical_key_gesture_power_vol_both_double)
 
     val followScreenOnLabel = stringResource(R.string.physical_key_follow_screen_on)
     val powerGestureRows = listOf(
@@ -132,9 +141,19 @@ fun PhysicalKeySettingsScreen(
         PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS to volDownSingleTitle,
         PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS to volDownDoubleTitle,
         PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS to volDownLongTitle,
-        PhysicalKeyGesture.VOLUME_BOTH_PRESS to volBothTitle,
     )
-    val gestureDetailRows = powerGestureRows + volumeGestureRows
+    val comboGestureRows = listOf(
+        PhysicalKeyGesture.VOLUME_BOTH_PRESS to volBothTitle,
+        PhysicalKeyGesture.VOLUME_BOTH_LONG_PRESS to volBothLongTitle,
+        PhysicalKeyGesture.VOLUME_BOTH_DOUBLE_PRESS to volBothDoubleTitle,
+        PhysicalKeyGesture.POWER_VOLUME_UP_CHORD to powerVolUpComboTitle,
+        PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD to powerVolUpDoubleTitle,
+        PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD to powerVolDownComboTitle,
+        PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD to powerVolDownDoubleTitle,
+        PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD to powerVolBothComboTitle,
+        PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD to powerVolBothDoubleTitle,
+    )
+    val gestureDetailRows = powerGestureRows + volumeGestureRows + comboGestureRows
     val stateTabTitle = stringResource(R.string.physical_key_tab_title)
     val tabUnlocked = stringResource(R.string.physical_key_tab_unlocked)
     val tabLocked = stringResource(R.string.physical_key_tab_locked)
@@ -340,6 +359,50 @@ fun PhysicalKeySettingsScreen(
         )
 
         // 高级与灵敏度
+        // Combinações de teclas (Power + Volume, segurar, toque duplo)
+        settingsLazySmallTitle(
+            key = "section-combos",
+            title = sectionComboTitle,
+        )
+        groupedCardItems(
+            keyPrefix = "physicalkey-combo",
+            items = comboGestureRows.map { (gesture, title) ->
+                settingsCardScopeItem("combo-${gesture.ordinal}") {
+                    val entry = settings.entries[gesture]
+                    val specific = when (selectedState) {
+                        PhysicalKeyScreenState.UNLOCKED -> entry?.action
+                        PhysicalKeyScreenState.LOCKED -> entry?.lockedAction
+                        PhysicalKeyScreenState.SCREEN_OFF -> entry?.screenOffAction
+                    } ?: GestureAction.None
+                    val effective = entry?.actionForState(selectedState) ?: GestureAction.None
+                    val followsActive = selectedState != PhysicalKeyScreenState.UNLOCKED &&
+                        specific is GestureAction.None
+                    val summary = when {
+                        followsActive && entry?.action !is GestureAction.None -> fallbackLabel
+                        else -> gestureActionLabel(effective)
+                    }
+                    val badge = if (entry != null && entry.hasAnyAction && !entry.enabled) {
+                        " · $disabledBadge"
+                    } else {
+                        ""
+                    }
+                    MiuixNavigationRow(
+                        title = title,
+                        summary = summary + badge,
+                        enabled = true,
+                        onClick = {
+                            onOpenActionPick(
+                                gesture,
+                                selectedState == PhysicalKeyScreenState.SCREEN_OFF,
+                                selectedState == PhysicalKeyScreenState.LOCKED,
+                            )
+                        },
+                        onLongClick = { contextGesture = gesture },
+                    )
+                }
+            },
+        )
+
         settingsLazySmallTitle(
             key = "section-advanced",
             title = sectionAdvancedTitle,

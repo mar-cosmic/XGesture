@@ -514,9 +514,17 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
     private fun applyPowerKeySuppression(suppress: Boolean) {
         val service = observingService ?: rootService ?: return
         val state = settingsStore.state.value
-        val hasPowerMapping = state.entries[PhysicalKeyGesture.POWER_LONG_PRESS]?.hasAnyAction == true ||
-            state.entries[PhysicalKeyGesture.POWER_DOUBLE_PRESS]?.hasAnyAction == true ||
-            state.entries[PhysicalKeyGesture.POWER_SINGLE_PRESS]?.hasAnyAction == true
+        val hasPowerMapping = listOf(
+            PhysicalKeyGesture.POWER_LONG_PRESS,
+            PhysicalKeyGesture.POWER_DOUBLE_PRESS,
+            PhysicalKeyGesture.POWER_SINGLE_PRESS,
+            PhysicalKeyGesture.POWER_VOLUME_UP_CHORD,
+            PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD,
+            PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD,
+            PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD,
+            PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD,
+            PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD,
+        ).any { state.entries[it]?.hasAnyAction == true }
         val shouldSuppress = suppress && state.enabled && state.interceptNativeEvents && hasPowerMapping
 
         runCatching {
@@ -592,6 +600,35 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
         val bothPress = state.entries[PhysicalKeyGesture.VOLUME_BOTH_PRESS]
         val hasBothPress = bothPress != null && bothPress.enabled
 
+        fun chordActive(gesture: PhysicalKeyGesture): Boolean =
+            state.entries[gesture]?.let { it.enabled && it.hasAnyAction } == true
+        val volBothLong = chordActive(PhysicalKeyGesture.VOLUME_BOTH_LONG_PRESS)
+        val volBothDouble = chordActive(PhysicalKeyGesture.VOLUME_BOTH_DOUBLE_PRESS)
+        val powerVolUp = chordActive(PhysicalKeyGesture.POWER_VOLUME_UP_CHORD)
+        val powerVolUpDouble = chordActive(PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD)
+        val powerVolDown = chordActive(PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD)
+        val powerVolDownDouble = chordActive(PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD)
+        val powerVolBoth = chordActive(PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD)
+        val powerVolBothDouble = chordActive(PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD)
+        val anyPowerChord = powerVolUp || powerVolUpDouble || powerVolDown ||
+            powerVolDownDouble || powerVolBoth || powerVolBothDouble
+        val anyExtendedChord = volBothLong || volBothDouble || anyPowerChord
+        val anyChordDouble = volBothDouble || powerVolUpDouble || powerVolDownDouble || powerVolBothDouble
+        val chordUsesVolUp = hasBothPress || volBothLong || volBothDouble ||
+            powerVolUp || powerVolUpDouble || powerVolBoth || powerVolBothDouble
+        val chordUsesVolDown = hasBothPress || volBothLong || volBothDouble ||
+            powerVolDown || powerVolDownDouble || powerVolBoth || powerVolBothDouble
+
+        if (anyPowerChord) {
+            mappedKeys.add(EvdevPhysicalKeyObserver.KEY_POWER)
+        }
+        if (anyExtendedChord) {
+            doublePressKeys.add(EvdevPhysicalKeyObserver.TARGET_FLAG_EXTENDED_CHORDS)
+        }
+        if (anyChordDouble) {
+            doublePressKeys.add(EvdevPhysicalKeyObserver.TARGET_FLAG_CHORD_DOUBLE_PRESS)
+        }
+
         // 音量键是否独占拦截驱动（加入 mappedKeys）：
         // 彻底取决于用户是否开启了“拦截原生按键响应”（interceptNativeEvents）。
         // 若关闭“拦截原生按键响应”（默认）：音量键事件完全直通原生系统（长按连续调音、短按即刻调音），
@@ -599,10 +636,10 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
         // 若开启“拦截原生按键响应”：配置了手势的音量键被底层独占拦截，彻底阻止原生调音和音量条弹出。
         val shouldInterceptVolume = state.interceptNativeEvents
         if (shouldInterceptVolume) {
-            if (hasVolUpSingle || hasVolUpDouble || hasVolUpLong || hasBothPress) {
+            if (hasVolUpSingle || hasVolUpDouble || hasVolUpLong || chordUsesVolUp) {
                 mappedKeys.add(EvdevPhysicalKeyObserver.KEY_VOLUMEUP)
             }
-            if (hasVolDownSingle || hasVolDownDouble || hasVolDownLong || hasBothPress) {
+            if (hasVolDownSingle || hasVolDownDouble || hasVolDownLong || chordUsesVolDown) {
                 mappedKeys.add(EvdevPhysicalKeyObserver.KEY_VOLUMEDOWN)
             }
         }
@@ -657,7 +694,16 @@ class PhysicalKeyGestureCoordinator @Inject constructor(
                 PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS,
                 PhysicalKeyGesture.VOLUME_DOWN_DOUBLE_PRESS,
                 PhysicalKeyGesture.VOLUME_DOWN_SINGLE_PRESS -> isVolumeDown
-                PhysicalKeyGesture.VOLUME_BOTH_PRESS -> true
+                PhysicalKeyGesture.VOLUME_BOTH_PRESS,
+                PhysicalKeyGesture.VOLUME_BOTH_LONG_PRESS,
+                PhysicalKeyGesture.VOLUME_BOTH_DOUBLE_PRESS,
+                PhysicalKeyGesture.POWER_VOLUME_UP_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD,
+                -> true
                 else -> false
             }
         }

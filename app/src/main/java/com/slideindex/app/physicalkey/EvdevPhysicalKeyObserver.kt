@@ -50,11 +50,16 @@ class EvdevPhysicalKeyObserver(
 
     fun updateTargets(mapped: Set<Int>, doublePress: Set<Int>, singlePress: Set<Int>) {
         mappedKeyCodes = mapped
-        doublePressKeyCodes = doublePress
+        val extendedChords = TARGET_FLAG_EXTENDED_CHORDS in doublePress
+        val chordDoublePress = TARGET_FLAG_CHORD_DOUBLE_PRESS in doublePress
+        val cleanDoublePress = doublePress.filter { it > 0 }.toSet()
+        doublePressKeyCodes = cleanDoublePress
         singlePressKeyCodes = singlePress
         synchronized(recognizer) {
-            recognizer.doublePressKeyCodes = doublePress
+            recognizer.doublePressKeyCodes = cleanDoublePress
             recognizer.singlePressKeyCodes = singlePress
+            recognizer.extendedChordsEnabled = extendedChords
+            recognizer.chordDoublePressEnabled = chordDoublePress
         }
     }
 
@@ -270,6 +275,32 @@ class EvdevPhysicalKeyObserver(
                 PhysicalKeyGesture.POWER_LONG_PRESS -> longPressConsumedKeys.add(KEY_POWER)
                 PhysicalKeyGesture.VOLUME_UP_LONG_PRESS -> longPressConsumedKeys.add(KEY_VOLUMEUP)
                 PhysicalKeyGesture.VOLUME_DOWN_LONG_PRESS -> longPressConsumedKeys.add(KEY_VOLUMEDOWN)
+                PhysicalKeyGesture.VOLUME_BOTH_PRESS,
+                PhysicalKeyGesture.VOLUME_BOTH_LONG_PRESS,
+                PhysicalKeyGesture.VOLUME_BOTH_DOUBLE_PRESS,
+                -> {
+                    longPressConsumedKeys.add(KEY_VOLUMEUP)
+                    longPressConsumedKeys.add(KEY_VOLUMEDOWN)
+                }
+                PhysicalKeyGesture.POWER_VOLUME_UP_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD,
+                -> {
+                    longPressConsumedKeys.add(KEY_POWER)
+                    longPressConsumedKeys.add(KEY_VOLUMEUP)
+                }
+                PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD,
+                -> {
+                    longPressConsumedKeys.add(KEY_POWER)
+                    longPressConsumedKeys.add(KEY_VOLUMEDOWN)
+                }
+                PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD,
+                PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD,
+                -> {
+                    longPressConsumedKeys.add(KEY_POWER)
+                    longPressConsumedKeys.add(KEY_VOLUMEUP)
+                    longPressConsumedKeys.add(KEY_VOLUMEDOWN)
+                }
                 else -> {}
             }
             log("recognized physical key gesture: $gesture")
@@ -492,5 +523,11 @@ class EvdevPhysicalKeyObserver(
 
         const val TICK_INTERVAL_MS = 40L
         const val DOUBLE_TAP_DISAMBIGUATION_MS = 280L
+
+        /** Sentinela interno em doublePressKeyCodes: ativa os acordes estendidos no reconhecedor. */
+        const val TARGET_FLAG_EXTENDED_CHORDS = -1001
+
+        /** Sentinela interno em doublePressKeyCodes: adia o acorde simples para detectar toque duplo. */
+        const val TARGET_FLAG_CHORD_DOUBLE_PRESS = -1002
     }
 }

@@ -90,4 +90,13 @@
     <string name="physical_key_refresh">Refresh</string>
 
     <string name="physical_key_hint">Tip: Privileged services will automatically reconnect and resume observation.\nRegular single clicks pass through to system immediately.\nTo suppress physical key gestures in specific apps (e.g. camera, games), configure per-app scopes in Excluded Apps.</string>
+    <string name="physical_key_section_combos">Key Combinations</string>
+    <string name="physical_key_gesture_vol_both_long">Volume + and − Held</string>
+    <string name="physical_key_gesture_vol_both_double">Volume + and − Double Tap</string>
+    <string name="physical_key_gesture_power_vol_up_combo">Power + Volume + Combo</string>
+    <string name="physical_key_gesture_power_vol_up_double">Power + Volume + Double Tap</string>
+    <string name="physical_key_gesture_power_vol_down_combo">Power + Volume − Combo</string>
+    <string name="physical_key_gesture_power_vol_down_double">Power + Volume − Double Tap</string>
+    <string name="physical_key_gesture_power_vol_both_combo">Power + Volume + and − Combo</string>
+    <string name="physical_key_gesture_power_vol_both_double">Power + Volume + and − Double Tap</string>
 </resources>

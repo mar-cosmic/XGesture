@@ -88,4 +88,13 @@
     <string name="physical_key_refresh">Atualizar</string>
 
     <string name="physical_key_hint">Dica: os serviços privilegiados se reconectam automaticamente e retomam a observação.\nCliques simples são repassados imediatamente ao sistema.\nPara desativar gestos das teclas físicas em apps específicos (ex.: câmera, jogos), configure escopos por app em Apps excluídos.</string>
+    <string name="physical_key_section_combos">Combinações de teclas</string>
+    <string name="physical_key_gesture_vol_both_long">Volume + e −: segurando</string>
+    <string name="physical_key_gesture_vol_both_double">Volume + e −: toque duplo</string>
+    <string name="physical_key_gesture_power_vol_up_combo">Ligar + Volume +: combinação</string>
+    <string name="physical_key_gesture_power_vol_up_double">Ligar + Volume +: toque duplo</string>
+    <string name="physical_key_gesture_power_vol_down_combo">Ligar + Volume −: combinação</string>
+    <string name="physical_key_gesture_power_vol_down_double">Ligar + Volume −: toque duplo</string>
+    <string name="physical_key_gesture_power_vol_both_combo">Ligar + Volume + e −: combinação</string>
+    <string name="physical_key_gesture_power_vol_both_double">Ligar + Volume + e −: toque duplo</string>
 </resources>

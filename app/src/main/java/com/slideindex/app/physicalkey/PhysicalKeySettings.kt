@@ -115,6 +115,46 @@ data class PhysicalKeySettings(
                     enabled = true,
                     action = GestureAction.SearchPanel,
                 ),
+                PhysicalKeyGesture.VOLUME_BOTH_LONG_PRESS to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.VOLUME_BOTH_LONG_PRESS,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.VOLUME_BOTH_DOUBLE_PRESS to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.VOLUME_BOTH_DOUBLE_PRESS,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.POWER_VOLUME_UP_CHORD to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.POWER_VOLUME_UP_CHORD,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.POWER_VOLUME_UP_DOUBLE_CHORD,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.POWER_VOLUME_DOWN_CHORD,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.POWER_VOLUME_DOWN_DOUBLE_CHORD,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.POWER_VOLUME_BOTH_CHORD,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
+                PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD to PhysicalKeyEntry(
+                    gesture = PhysicalKeyGesture.POWER_VOLUME_BOTH_DOUBLE_CHORD,
+                    enabled = false,
+                    action = GestureAction.None,
+                ),
             )
         }
     }
